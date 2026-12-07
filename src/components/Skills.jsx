@@ -1,18 +1,19 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "framer-motion";
-import { useTranslation } from "react-i18next";
+import content from "../i18n/content.json";
 import useT from "../i18n/useT";
 
 const SKILL_ICONS = {
   Python: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
   FastAPI: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg",
-  PostgreSQL: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg",
-  Redis: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/redis/redis-original.svg",
-  LangChain: "https://cdn.simpleicons.org/langchain/1C3C3C",
+  PostgreSQL: "/skills/postgresql.svg",
+  Redis: "/skills/redis.svg",
+  LangChain: "/skills/langchain.svg",
   OpenCV: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg",
-  TensorFlow: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/tensorflow/tensorflow-original.svg",
+  TensorFlow: "/skills/tensorflow.svg",
   Git: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
   Docker: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
   "Next.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
@@ -49,15 +50,14 @@ const itemVariants = {
  */
 export default function Skills() {
   const txt = useT();
-  const { t, i18n } = useTranslation();
+
   const skillsRef = useRef(null);
   const inView = useInView(skillsRef, { once: true, margin: "-80px" });
   const prefersReducedMotion = useReducedMotion();
 
-  const skills = t("skills.skillList", { returnObjects: true });
+  const skills = content.skills.skillList;
   if (!Array.isArray(skills) || skills.length === 0) return null;
 
-  const lang = i18n.language;
 
   return (
     <section
@@ -87,9 +87,9 @@ export default function Skills() {
       >
         {skills.map(({ name, focus, desc }) => {
           const enName = name.en;
-          const label = name[lang] || enName;
+          const label = enName;
           const detail = focus ?? desc;
-          const titleHint = detail ? detail[lang] || detail.en : label;
+          const titleHint = detail ? detail.en : label;
           const iconSrc = SKILL_ICONS[enName];
           const shouldInvert = INVERT_IN_DARK.has(enName);
 
@@ -119,9 +119,12 @@ export default function Skills() {
                 </svg>
               ) : (
                 iconSrc && (
-                  <img
+                  <Image
                     src={iconSrc}
-                    alt={label}
+                    alt=""
+                    width={36}
+                    height={36}
+                    unoptimized
                     loading="lazy"
                     className={`mb-2.5 h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-110 ${
                       shouldInvert ? "dark:invert" : ""

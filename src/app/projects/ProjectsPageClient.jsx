@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useMemo } from "react";
 import content from "../../i18n/content.json";
-import { useTranslation } from "react-i18next";
+import useT from "../../i18n/useT";
 import Link from "next/link";
 import {
   Search,
@@ -14,7 +14,7 @@ import {
   X,
   RotateCcw
 } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import ProjectCard from "../../components/ProjectCard";
@@ -34,7 +34,8 @@ for (const project of projects) {
 }
 
 export default function ProjectsPage() {
-  const { t, i18n } = useTranslation();
+  const txt = useT();
+  const reduceMotion = useReducedMotion();
 
   // Force scroll to top on page load
   useEffect(() => {
@@ -55,27 +56,6 @@ export default function ProjectsPage() {
       clearTimeout(timeout3);
     };
   }, []);
-
-  // Dynamic document title
-  useEffect(() => {
-    if (typeof document !== "undefined") {
-      const pageTitle = txt("projects.title");
-      const siteTitle = txt("site.title");
-      document.title = `${pageTitle} | ${siteTitle}`;
-    }
-  }, [i18n.language]);
-
-  // --- ROBUST TRANSLATION HANDLER ---
-  const txt = (key) => {
-    const val = t(key, { returnObjects: true });
-    if (!val) return "";
-
-    if (typeof val === 'object' && val !== null) {
-      return val[i18n.language] || val.en || Object.values(val)[0];
-    }
-
-    return typeof val === 'string' && val !== key ? val : "";
-  };
 
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
@@ -101,18 +81,18 @@ export default function ProjectsPage() {
           case "featured":
             return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
           case "name-asc":
-            const titleA = typeof a.title === 'object' ? a.title[i18n.language] || a.title.en : a.title;
-            const titleB = typeof b.title === 'object' ? b.title[i18n.language] || b.title.en : b.title;
+            const titleA = typeof a.title === 'object' ? a.title.en : a.title;
+            const titleB = typeof b.title === 'object' ? b.title.en : b.title;
             return titleA.localeCompare(titleB);
           case "name-desc":
-            const titleA2 = typeof a.title === 'object' ? a.title[i18n.language] || a.title.en : a.title;
-            const titleB2 = typeof b.title === 'object' ? b.title[i18n.language] || b.title.en : b.title;
+            const titleA2 = typeof a.title === 'object' ? a.title.en : a.title;
+            const titleB2 = typeof b.title === 'object' ? b.title.en : b.title;
             return titleB2.localeCompare(titleA2);
           default:
             return 0;
         }
       });
-  }, [search, category, sortBy, i18n.language]);
+  }, [search, category, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProjects.length / ITEMS_PER_PAGE));
 
@@ -149,8 +129,8 @@ export default function ProjectsPage() {
         <section className="px-4 sm:px-6 max-w-7xl mx-auto py-12 md:py-20">
           <div className="mt-12 mb-7 text-center sm:mb-9">
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.1 }}
               className="text-3xl sm:text-4xl md:text-5xl font-bold mb-4"
             >
@@ -160,8 +140,8 @@ export default function ProjectsPage() {
             </motion.h1>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
               transition={{ duration: 0.5, delay: 0.2 }}
               className="text-[#021C49]/70 dark:text-[#FAF6F0]/70 max-w-2xl mx-auto text-base sm:text-lg"
             >
@@ -171,8 +151,8 @@ export default function ProjectsPage() {
 
           {/* Search Bar with Instant Clear Button */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.35, delay: 0.15 }}
             className="relative mb-5"
           >
@@ -206,12 +186,12 @@ export default function ProjectsPage() {
 
           {/* Controls Bar */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.35, delay: 0.2 }}
             className="mb-4 flex flex-col justify-between gap-3 lg:flex-row lg:items-center"
           >
-            <div role="group" aria-label={txt("projects.ui.filterBy")} className="flex w-fit max-w-full flex-wrap gap-1 rounded-2xl border border-royal-navy/10 bg-soft-ivory p-1.5 dark:border-champagne-gold/25 dark:bg-royal-navy">
+            <div role="group" aria-label={txt("projects.ui.filterBy")} className="flex w-fit max-w-full flex-wrap gap-2">
               {categories.map(([key, count]) => (
                 <button
                   key={key}
@@ -221,7 +201,7 @@ export default function ProjectsPage() {
                     setCategory(key);
                     setPage(1);
                   }}
-                  className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl px-3 text-sm font-semibold text-royal-navy hover:bg-royal-navy/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-navy motion-safe:transition-colors aria-pressed:bg-royal-navy aria-pressed:text-soft-ivory dark:text-soft-ivory dark:hover:bg-white/10 dark:focus-visible:outline-champagne-gold dark:aria-pressed:bg-champagne-gold dark:aria-pressed:text-deep-navy"
+                  className="group inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-xl bg-soft-ivory px-3 text-sm font-semibold dark:bg-royal-navy text-royal-navy hover:bg-royal-navy/5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-navy motion-safe:transition-colors aria-pressed:bg-royal-navy aria-pressed:text-soft-ivory dark:text-soft-ivory dark:hover:bg-white/10 dark:focus-visible:outline-champagne-gold dark:aria-pressed:bg-champagne-gold dark:aria-pressed:text-deep-navy"
                 >
                   <span>{key === "All" ? txt("projects.filters.all") : key}</span>
                   <span className="rounded-full bg-royal-navy/10 px-1.5 py-0.5 font-mono text-xs leading-none group-aria-pressed:bg-white/15 dark:bg-white/10 dark:group-aria-pressed:bg-deep-navy/10">{count}</span>
@@ -239,7 +219,7 @@ export default function ProjectsPage() {
                     setSortBy(e.target.value);
                     setPage(1);
                   }}
-                  className="min-h-11 cursor-pointer appearance-none rounded-xl border border-royal-navy/15 bg-white py-2 pl-3.5 pr-9 text-xs font-medium shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-navy dark:border-champagne-gold/25 dark:bg-royal-navy dark:focus-visible:outline-champagne-gold sm:text-sm"
+                  className="min-h-11 cursor-pointer appearance-none [-webkit-appearance:none] [-moz-appearance:none] rounded-xl border border-royal-navy/15 bg-white py-2 pl-3.5 pr-9 text-xs font-medium shadow-xs focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-navy dark:border-champagne-gold/25 dark:bg-royal-navy dark:focus-visible:outline-champagne-gold sm:text-sm"
                 >
                   {sortOptions.map(({ key, label }) => (
                     <option key={key} value={key} className="bg-white dark:bg-[#021C49] text-[#021C49] dark:text-[#FAF6F0]">{label}</option>
@@ -318,7 +298,7 @@ export default function ProjectsPage() {
                 >
                   {/* Floating merged unDraw illustration */}
                   <motion.div
-                    animate={{ y: [0, -6, 0] }}
+                    animate={reduceMotion ? undefined : { y: [0, -6, 0] }}
                     transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
                     className="flex justify-center mb-4 sm:mb-6"
                   >
@@ -352,8 +332,8 @@ export default function ProjectsPage() {
               {/* Pagination with Smooth Auto Scroll */}
               {totalPages > 1 && visibleProjects.length > 0 && (
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   transition={{ duration: 0.5 }}
                   className="flex flex-col sm:flex-row items-center justify-between gap-4 mt-12 pt-8 border-t border-[#021C49]/10 dark:border-[#D4B98C]/15"
                 >
@@ -433,7 +413,7 @@ export default function ProjectsPage() {
         {/* CTA Section */}
         {visibleProjects.length > 0 && (
           <motion.section
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="px-4 sm:px-6 max-w-4xl mx-auto py-16 text-center"
@@ -447,14 +427,14 @@ export default function ProjectsPage() {
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
                 <Link
-                  href={i18n.language === "ta" ? "/தொடர்பு" : "/contact"}
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-[#021C49] hover:bg-[#031334] text-[#F3E8DC] dark:bg-[#D4B98C] dark:hover:bg-[#B99A68] dark:text-[#021C49] font-semibold rounded-full shadow-sm hover:scale-[1.02] transition-all"
                 >
                   {txt("projects.ui.cta.start")}
                   <ExternalLink size={16} />
                 </Link>
                 <Link
-                  href={i18n.language === "ta" ? "/தொடர்பு" : "/contact"}
+                  href="/contact"
                   className="inline-flex items-center justify-center gap-2 px-8 py-3.5 border-2 border-[#021C49]/30 dark:border-[#D4B98C]/40 text-[#021C49] dark:text-[#FAF6F0] font-semibold rounded-full hover:bg-[#021C49]/5 dark:hover:bg-white/5 transition-colors"
                 >
                   {txt("projects.ui.cta.contact")}

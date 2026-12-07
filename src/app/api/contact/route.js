@@ -3,11 +3,9 @@ import { contactEmail } from "../../../lib/contact";
 import { getContactTransport } from "../../../lib/nodemailer";
 import { profile } from "../../../lib/profile";
 import { applyRateLimit, getRateLimitHeaders } from "../../../lib/rateLimit";
+import { CONTACT_LIMITS, trimText, validateContactForm } from "../../../lib/validation";
 
 export const runtime = "nodejs";
-
-const emailPattern = /^[^\s@<>,;:"\\]+@[a-z0-9.-]+\.[a-z0-9]+$/i;
-const trimText = (value) => typeof value === "string" ? value.trim() : "";
 
 function reject(error, status, headers) {
   return NextResponse.json({ success: false, error }, { status, headers });
@@ -33,15 +31,8 @@ export async function POST(request) {
   const phone = trimText(body.phone);
   const company = trimText(body.company);
 
-  if (name.length < 2) return reject("Please provide a valid name (at least 2 characters).", 400);
-  if (name.length > 100) return reject("Name cannot exceed 100 characters.", 400);
-  if (email.length > 120 || !emailPattern.test(email)) return reject("Please provide a valid email address.", 400);
-  if (message.length < 5) return reject("Please provide a message with at least 5 characters.", 400);
-  if (message.length > 3000) return reject("Message cannot exceed 3000 characters.", 400);
-  if (phone && (phone.length > 30 || phone.replace(/\D/g, "").length < 7)) {
-    return reject("Please provide a valid phone number (at least 7 digits).", 400);
-  }
-  if (company.length > 100) return reject("Company name cannot exceed 100 characters.", 400);
+  const validation = validateContactForm({ name, email, message, phone, company });
+  if (!validation.isValid) return reject(Object.values(validation.errors)[0], 400);
 
   const transport = getContactTransport();
   if (!transport) {
@@ -58,7 +49,7 @@ export async function POST(request) {
     }, { status: 429, headers });
   }
 
-  const subject = trimText(body.subject).replace(/[\r\n]+/g, " ").slice(0, 150) || "Portfolio inquiry";
+  const subject = trimText(body.subject).replace(/[\r\n]+/g, " ").slice(0, CONTACT_LIMITS.subject.max) || "Portfolio inquiry";
   const details = ["Name: " + name, "Email: " + email];
   if (phone) details.push("Phone: " + phone);
   if (company) details.push("Company: " + company);

@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ExternalLink, Github } from "lucide-react";
+import { ChevronRight, ExternalLink, Github } from "lucide-react";
 import useT from "../i18n/useT";
 
 const imageSizes = {
@@ -73,7 +73,7 @@ export default function ProjectCard({ project, viewMode = "grid", showExternalLi
               className="inline-flex min-h-9 items-center gap-2 font-semibold underline decoration-transparent underline-offset-4 after:absolute after:inset-0 after:content-[''] hover:decoration-current focus-visible:decoration-current"
             >
               {txt("projects.ui.viewDetails")} <span className="sr-only">{"for " + title}</span>
-              <ArrowRight
+              <ChevronRight
                 aria-hidden="true"
                 size={16}
                 className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-within:translate-x-0.5"

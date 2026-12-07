@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { ArrowUpRight, Copy, Github, Linkedin, Mail, MapPin } from "lucide-react";
 import useT from "../../i18n/useT";
+import { CONTACT_LIMITS } from "../../lib/validation";
 import { contactEmail } from "../../lib/contact";
 
 const secondaryLink = "inline-flex min-h-11 items-center gap-2 rounded-md py-2 font-medium underline decoration-current/35 underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4";
@@ -82,19 +83,19 @@ export default function ContactPageClient() {
               <div className="grid gap-4 sm:grid-cols-2">
                 <label className="text-sm font-semibold">
                   Name
-                  <input name="name" autoComplete="name" required minLength={2} maxLength={100} className={field} />
+                  <input name="name" autoComplete="name" required minLength={CONTACT_LIMITS.name.min} maxLength={CONTACT_LIMITS.name.max} className={field} />
                 </label>
                 <label className="text-sm font-semibold">
                   Email
-                  <input name="email" type="email" autoComplete="email" required maxLength={120} className={field} />
+                  <input name="email" type="email" autoComplete="email" required maxLength={CONTACT_LIMITS.email.max} className={field} />
                 </label>
                 <label className="text-sm font-semibold sm:col-span-2">
                   Subject <span className="font-normal text-[#021C49]/70 dark:text-[#FAF6F0]/75">(optional)</span>
-                  <input name="subject" maxLength={150} className={field} />
+                  <input name="subject" maxLength={CONTACT_LIMITS.subject.max} className={field} />
                 </label>
                 <label className="text-sm font-semibold sm:col-span-2">
                   Message
-                  <textarea name="message" rows={5} required minLength={5} maxLength={3000} className={field + " resize-y"} />
+                  <textarea name="message" rows={5} required minLength={CONTACT_LIMITS.message.min} maxLength={CONTACT_LIMITS.message.max} className={field + " resize-y"} />
                 </label>
               </div>
               <div hidden aria-hidden="true">

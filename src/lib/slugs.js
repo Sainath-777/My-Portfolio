@@ -78,7 +78,9 @@ export function getCanonicalPath(pathname) {
   let decoded = pathname;
   try {
     decoded = decodeURIComponent(pathname);
-  } catch {}
+  } catch {
+    return pathname;
+  }
 
   const clean = decoded.length > 1 ? decoded.replace(/\/$/, "") : decoded;
 

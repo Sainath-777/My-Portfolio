@@ -7,22 +7,21 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "lint": "eslint src",
     "test": "vitest run"
   },
   "dependencies": {
     "@tailwindcss/postcss": "^4.3.3",
     "framer-motion": "^12.23.26",
-    "gsap": "^3.12.5",
-    "i18next": "^26.3.4",
     "lucide-react": "^0.562.0",
     "next": "^16.4.5",
     "nodemailer": "^10.1.4",
     "react": "^19.3.0",
-    "react-dom": "^19.3.0",
-    "react-i18next": "^13.5.0"
+    "react-dom": "^19.3.0"
   },
   "devDependencies": {
-    "eslint": "^8.57.0",
+    "@next/eslint-plugin-next": "^16.4.5",
+    "eslint": "^9.39.5",
     "postcss": "^8.5.29",
     "tailwindcss": "^4.3.3",
     "vitest": "^5.0.5"

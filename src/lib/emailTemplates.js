@@ -72,7 +72,6 @@ export function generateAdminNotificationEmail({
     }
     .header {
       background: #021C49;
-      border-top: 4px solid #D4B98C;
       padding: 32px 28px;
       color: #FAF6F0;
       text-align: left;
@@ -80,8 +79,6 @@ export function generateAdminNotificationEmail({
     .brand {
       font-size: 11px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 2px;
       color: #D4B98C;
       margin-bottom: 8px;
     }
@@ -127,7 +124,6 @@ export function generateAdminNotificationEmail({
     }
     .message-box {
       background-color: #FAF6F0;
-      border-left: 4px solid #D4B98C;
       border-radius: 10px;
       padding: 20px;
       margin: 20px 0 28px 0;
@@ -138,8 +134,6 @@ export function generateAdminNotificationEmail({
     .message-title {
       font-size: 11px;
       font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
       color: #B99A68;
       margin-bottom: 8px;
     }
@@ -169,7 +163,7 @@ export function generateAdminNotificationEmail({
       border: 1px solid #D4B98C;
     }
     .btn-whatsapp {
-      background-color: #10B981;
+      background-color: #021C49;
       color: #ffffff !important;
     }
     .footer {
@@ -236,7 +230,7 @@ export function generateAdminNotificationEmail({
             Reply to ${safeName}
           </a>
           ${whatsappUrl ? `
-          <a href="${whatsappUrl}" target="_blank" class="btn btn-whatsapp">
+          <a href="${whatsappUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp">
             Chat on WhatsApp
           </a>
           ` : ""}
@@ -290,7 +284,6 @@ export function generateClientAutoReplyEmail({ name, service }) {
     }
     .header {
       background: #021C49;
-      border-top: 4px solid #D4B98C;
       padding: 32px 26px;
       color: #FAF6F0;
       text-align: center;
@@ -298,8 +291,6 @@ export function generateClientAutoReplyEmail({ name, service }) {
     .brand {
       font-size: 11px;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 2px;
       color: #D4B98C;
       margin-bottom: 6px;
     }
@@ -320,7 +311,6 @@ export function generateClientAutoReplyEmail({ name, service }) {
       border-radius: 12px;
       padding: 18px 20px;
       margin: 22px 0;
-      border-left: 4px solid #D4B98C;
       border-top: 1px solid rgba(212, 185, 140, 0.2);
       border-right: 1px solid rgba(212, 185, 140, 0.2);
       border-bottom: 1px solid rgba(212, 185, 140, 0.2);
@@ -328,7 +318,7 @@ export function generateClientAutoReplyEmail({ name, service }) {
     }
     .btn-whatsapp {
       display: inline-block;
-      background-color: #10B981;
+      background-color: #021C49;
       color: #ffffff !important;
       padding: 12px 26px;
       text-decoration: none;

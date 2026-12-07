@@ -1,4 +1,3 @@
-import "./i18n";
 import content from "./content.json";
 
 function getText(key) {

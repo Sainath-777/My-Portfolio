@@ -26,7 +26,7 @@ export default function RootLayout({ children }) {
       <head>
         <link rel="preload" href="/fonts/English.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
       </head>
-      <body className="english-text min-h-screen bg-[#F3E8DC] text-[#021C49] dark:bg-[#031334] dark:text-[#FAF6F0]">
+      <body id="top" className="english-text min-h-screen bg-[#F3E8DC] text-[#021C49] dark:bg-[#031334] dark:text-[#FAF6F0]">
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[9999] focus:rounded-lg focus:bg-[#021C49] focus:px-4 focus:py-3 focus:text-white focus:outline-2 focus:outline-offset-2">
           Skip to main content
         </a>

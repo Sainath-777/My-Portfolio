@@ -285,7 +285,6 @@ html.dark .pointer-overlay {
   width: 35px;
   height: 35px;
   border: 1.5px solid var(--color-accent);
-  box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent) 65%, transparent);
 }
 
 /* =========================================

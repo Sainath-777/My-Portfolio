@@ -3,19 +3,17 @@
 import { useParams } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
-import { useTranslation } from "react-i18next";
+import useT from "../../../i18n/useT";
+import content from "../../../i18n/content.json";
 import { motion } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 import Navbar from "../../../components/Navbar";
 import Footer from "../../../components/Footer";
 import ProjectCard from "../../../components/ProjectCard";
 import BlurImage from "../../../components/BlurImage";
-import NoProjectsIllustration from "../../../icons/NoProjectsIllustration";
-import { useTheme } from "../../../context/ThemeContext";
-import { getProjectSlug, toEnglishProjectSlug } from "../../../lib/slugs";
+import { toEnglishProjectSlug } from "../../../lib/slugs";
 import {
   ArrowLeft,
-  ArrowRight,
   Mail,
   Calendar,
   Code,
@@ -23,30 +21,26 @@ import {
   Github,
   ChevronLeft,
   ChevronRight,
-  Tag,
   Globe,
   Share2,
   Twitter,
   Linkedin,
   Facebook,
   Link as LinkIcon,
-  Check,
-  Sparkles
 } from "lucide-react";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
   const canonicalSlug = toEnglishProjectSlug(slug);
   const prevSlugRef = useRef(canonicalSlug);
-  const { t, i18n } = useTranslation();
-  const { dark } = useTheme();
+  const txt = useT();
   const topRef = useRef(null);
 
   // Share Functionality State
   const [copied, setCopied] = useState(false);
   const [currentUrl, setCurrentUrl] = useState("");
 
-  // Set Current URL & Scroll to top only on genuine project navigation (not on language toggle)
+  // Keep sharing links in sync with project navigation.
   useEffect(() => {
     setCurrentUrl(typeof window !== "undefined" ? window.location.href : "");
 
@@ -67,22 +61,10 @@ export default function ProjectDetail() {
     }
   };
 
-  const txt = (key) => {
-    const val = t(key, { returnObjects: true });
-    if (!val) return "";
-
-    if (typeof val === 'object' && val !== null) {
-      return val[i18n.language] || val.en || Object.values(val)[0];
-    }
-
-    return typeof val === 'string' && val !== key ? val : "";
-  };
-
   const getProjectText = (field) => {
     if (!project) return "";
     const value = project[field];
     if (!value) return "";
-    if (typeof value === 'object' && value[i18n.language]) return value[i18n.language];
     if (typeof value === 'object') return value.en || Object.values(value)[0];
     return value;
   };
@@ -92,7 +74,7 @@ export default function ProjectDetail() {
     try {
       const d = new Date(dateString);
       if (isNaN(d.getTime())) return dateString;
-      return d.toLocaleDateString(i18n.language === "ta" ? "ta-IN" : "en-US", {
+      return d.toLocaleDateString("en-US", {
         year: "numeric",
         month: "long",
         day: "numeric"
@@ -102,127 +84,31 @@ export default function ProjectDetail() {
     }
   };
 
-  const getCategoryLabel = (cat) => {
-    if (!cat) return "";
-    if (typeof cat === 'object') {
-      return cat[i18n.language] || cat.en || Object.values(cat)[0];
-    }
-    const normalizedKey = String(cat).toLowerCase().replace(/[^a-z0-9]/g, "");
-    const filters = t("projects.filters", { returnObjects: true });
-    if (filters && filters[normalizedKey]) {
-      const entry = filters[normalizedKey];
-      return typeof entry === 'object' ? (entry[i18n.language] || entry.en) : entry;
-    }
-    return cat;
-  };
+  const getCategoryLabel = category => category?.en || category || "";
 
   const getTechLabel = (item) => {
     if (!item) return "";
     if (typeof item === 'object') {
-      return item[i18n.language] || item.en;
+      return item.en;
     }
     const normalizedKey = String(item).toLowerCase().replace(/[^a-z0-9]/g, "");
-    const techDict = t("projects.tech", { returnObjects: true });
+    const techDict = content.projects.tech;
     if (techDict && techDict[normalizedKey]) {
       const entry = techDict[normalizedKey];
       if (typeof entry === 'object') {
-        return entry[i18n.language] || entry.en || item;
+        return entry.en || item;
       }
       return entry;
     }
     return item;
   };
 
-  const rawProjects = t("projects.projectList", { returnObjects: true }) || [];
+  const rawProjects = content.projects.projectList;
   const projects = [...rawProjects].sort((a, b) => new Date(b.date) - new Date(a.date));
   const index = projects.findIndex(p => p.slug === canonicalSlug || p.slug === slug);
   const project = projects[index];
 
-  // Dynamic document title
-  useEffect(() => {
-    if (typeof document !== "undefined" && project) {
-      const title = typeof project.title === 'object' ? (project.title[i18n.language] || project.title.en) : project.title;
-      const site = txt("site.title");
-      document.title = `${title} | ${site}`;
-    }
-  }, [project, i18n.language]);
-
-  // Auto-normalize address bar if visiting with alternate language slug
-  useEffect(() => {
-    if (typeof window !== "undefined" && project) {
-      try {
-        const decodedPath = decodeURIComponent(window.location.pathname);
-        const isTamil = i18n.language === "ta";
-        if (isTamil && (decodedPath === `/திட்டங்கள்/${project.slug}` || decodedPath.startsWith("/திட்டங்கள்/"))) {
-          const tamilSlug = getProjectSlug(project.slug, "ta");
-          const expectedPath = `/திட்டங்கள்/${tamilSlug}`;
-          if (decodedPath !== expectedPath) {
-            window.history.replaceState(null, "", expectedPath + window.location.search + window.location.hash);
-            setCurrentUrl(window.location.href);
-          }
-        } else if (!isTamil && decodedPath.startsWith("/projects/")) {
-          const expectedPath = `/projects/${project.slug}`;
-          if (decodedPath !== expectedPath) {
-            window.history.replaceState(null, "", expectedPath + window.location.search + window.location.hash);
-            setCurrentUrl(window.location.href);
-          }
-        }
-      } catch { }
-    }
-  }, [project, i18n.language]);
-
-  if (!project) {
-    return (
-      <div className="min-h-screen flex flex-col justify-between bg-[#F3E8DC] dark:bg-[#031334] text-[#021C49] dark:text-[#FAF6F0] transition-colors duration-300 relative overflow-hidden">
-        {/* Ambient background glow */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[320px] sm:w-[550px] h-[320px] sm:h-[550px] bg-[#D4B98C]/15 dark:bg-[#D4B98C]/10 rounded-full blur-[100px] sm:blur-[120px] pointer-events-none" />
-        <div className="absolute top-1/2 right-1/4 w-[280px] sm:w-[400px] h-[280px] sm:h-[400px] bg-[#021C49]/10 dark:bg-[#021C49]/40 rounded-full blur-[90px] pointer-events-none" />
-
-        <Navbar />
-
-        <main className="flex-1 flex items-center justify-center px-4 py-20 sm:py-28 md:py-32 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4 }}
-            className="max-w-2xl w-full text-center space-y-5 sm:space-y-6"
-          >
-            {/* Themed Illustration */}
-            <motion.div
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
-              className="flex justify-center -my-2 sm:my-0"
-            >
-              <div className="relative">
-                <div className="absolute inset-0 bg-[#D4B98C]/20 dark:bg-[#D4B98C]/15 rounded-full blur-2xl -z-10 transform scale-75" />
-                <NoProjectsIllustration className="w-48 sm:w-64 md:w-80 h-auto drop-shadow-sm select-none mx-auto" />
-              </div>
-            </motion.div>
-
-            <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-[#021C49] dark:text-[#FAF6F0] break-words">
-              {txt("projects.detail.notFound")}
-            </h1>
-
-            <p className="text-[#021C49]/75 dark:text-[#FAF6F0]/75 text-xs sm:text-sm md:text-base max-w-md mx-auto leading-relaxed">
-              {txt("projects.detail.ui.notFoundDesc")}
-            </p>
-
-            <div className="pt-2">
-              <Link
-                href={i18n.language === "ta" ? "/திட்டங்கள்" : "/projects"}
-                className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-[#021C49] hover:bg-[#031334] text-[#F3E8DC] dark:bg-[#D4B98C] dark:hover:bg-[#B99A68] dark:text-[#021C49] rounded-xl font-semibold text-xs sm:text-sm shadow-md hover:shadow-lg active:scale-95 transition-all"
-              >
-                <ArrowLeft size={16} />
-                <span>{txt("projects.detail.back")}</span>
-              </Link>
-            </div>
-          </motion.div>
-        </main>
-
-        <Footer />
-      </div>
-    );
-  }
+  if (!project) return null;
 
   const prevProject = projects[index - 1];
   const nextProject = projects[index + 1];
@@ -240,6 +126,10 @@ export default function ProjectDetail() {
   const projectShortDesc = getProjectText('shortDesc');
   const projectImageNote = getProjectText('imageNote') || getProjectText('imageCaption');
   const caseStudySections = project.caseStudySections ?? [];
+  const candidateCover = project.cover || (project.image && { src: project.image });
+  const cover = candidateCover && !caseStudySections.some(({ figure }) => figure?.src === candidateCover.src)
+    ? candidateCover
+    : null;
 
   const projectCategory = getCategoryLabel(project.category);
 
@@ -248,8 +138,8 @@ export default function ProjectDetail() {
 
   const statusStyles = {
     "completed": {
-      color: "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20",
-      dot: "bg-emerald-500"
+      color: "bg-warm-ivory text-royal-navy dark:bg-deep-navy dark:text-champagne-gold border-muted-gold/35",
+      dot: "bg-muted-gold"
     },
     "in-processing": {
       color: "bg-[#D4B98C]/15 text-[#B99A68] dark:text-[#D4B98C] border-[#D4B98C]/30",
@@ -279,7 +169,7 @@ export default function ProjectDetail() {
 
       <Navbar />
 
-      <main className="min-h-screen bg-[#F3E8DC] dark:bg-[#031334] text-[#021C49] dark:text-[#FAF6F0] overflow-x-hidden">
+      <main id="main-content" tabIndex={-1} className="min-h-screen bg-[#F3E8DC] dark:bg-[#031334] text-[#021C49] dark:text-[#FAF6F0] overflow-x-hidden">
         {/* Hero Section */}
         <section className="relative overflow-hidden px-4 sm:px-6 lg:px-8 pt-20 pb-12 sm:pt-24 sm:pb-16 md:py-20 lg:py-24">
           {/* Ambient Background Glows */}
@@ -301,7 +191,7 @@ export default function ProjectDetail() {
                 {txt("nav.home")}
               </Link>
               <ChevronRight size={14} className="text-[#D4B98C]/70 shrink-0" />
-              <Link href={i18n.language === "ta" ? "/திட்டங்கள்" : "/projects"} className="hover:text-[#021C49] dark:hover:text-[#D4B98C] transition-colors shrink-0">
+              <Link href="/projects" className="hover:text-[#021C49] dark:hover:text-[#D4B98C] transition-colors shrink-0">
                 {txt("nav.projects")}
               </Link>
               <ChevronRight size={14} className="text-[#D4B98C]/70 shrink-0" />
@@ -314,16 +204,13 @@ export default function ProjectDetail() {
               {/* Main Content */}
               <div className="lg:col-span-2 min-w-0">
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.1 }}
                 >
                   {/* Category, Status & Date Header */}
                   <div className="flex flex-wrap items-center gap-2.5 sm:gap-3.5 mb-4 sm:mb-6">
-                    <div className="inline-flex items-center gap-1.5 sm:gap-2 px-3 py-1.5 sm:px-4 sm:py-2 rounded-full text-xs sm:text-sm font-medium shadow-xs bg-white/80 dark:bg-[#021C49]/90 border border-[#D4B98C]/30 text-[#021C49] dark:text-[#D4B98C]">
-                      <Tag size={13} className="text-[#B99A68] dark:text-[#D4B98C]" />
-                      <span>{projectCategory}</span>
-                    </div>
+                    <p className="font-semibold text-royal-navy/75 dark:text-soft-ivory/75">{projectCategory}{project.categoryContext && " (" + project.categoryContext + ")"}</p>
 
                     {rawStatus && (<span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border ${statusData.color}`}>
                       <span className={`w-1.5 h-1.5 rounded-full ${statusData.dot}`} />
@@ -346,48 +233,20 @@ export default function ProjectDetail() {
                     {projectShortDesc}
                   </p>
 
-                  {/* Browser Mockup Image Frame */}
-                  {project.image && (
-                    <div className="mb-8 sm:mb-12">
-                      <motion.div
-                        initial={{ opacity: 0, scale: 0.96 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.5, delay: 0.2 }}
-                        className="rounded-xl sm:rounded-2xl overflow-hidden shadow-2xl border border-[#021C49]/15 dark:border-[#D4B98C]/25 bg-[#FAF6F0] dark:bg-[#021C49]"
-                      >
-                        {/* Window Top Bar */}
-                        <div className="flex items-center justify-between gap-2 px-3 sm:px-4 py-2.5 sm:py-3 bg-white dark:bg-[#031334] border-b border-[#021C49]/10 dark:border-[#D4B98C]/20">
-                          <div className="flex items-center gap-1.5 shrink-0">
-                            <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-red-500/80 inline-block" />
-                            <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-amber-500/80 inline-block" />
-                            <span className="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-emerald-500/80 inline-block" />
-                          </div>
-                          <div className="mx-auto flex items-center justify-center px-2.5 sm:px-4 py-0.5 sm:py-1 rounded-md bg-[#FAF6F0] dark:bg-[#021C49] border border-[#021C49]/10 dark:border-[#D4B98C]/20 text-[10px] sm:text-[11px] font-mono text-[#021C49]/60 dark:text-[#FAF6F0]/60 max-w-[150px] xs:max-w-[200px] sm:max-w-xs md:max-w-md truncate">
-                            {txt("site.title")} / {txt("projects.title")} / {getProjectSlug(project.slug, i18n.language)}
-                          </div>
-                          <div className="w-8 sm:w-10 shrink-0" aria-hidden="true" />
-                        </div>
-
-                        <div className="relative w-full aspect-video bg-[#031334]">
-                          <BlurImage
-                            src={project.image}
-                            alt={projectTitle}
-                            fill
-                            priority
-                            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 800px"
-                            className="object-cover object-top"
-                          />
-                        </div>
-                      </motion.div>
-
-                      {/* AI Image Disclosure / Caption */}
-                      {projectImageNote && (
-                        <p className={`mt-2.5 sm:mt-3 text-center text-xs text-[#021C49]/60 dark:text-[#FAF6F0]/60 flex items-center justify-center gap-1.5 ${i18n.language === "ta" ? "tamil-text" : ""}`}>
-                          <Sparkles size={13} className="text-[#B99A68] dark:text-[#D4B98C] shrink-0" aria-hidden="true" />
-                          <span>{projectImageNote}</span>
-                        </p>
-                      )}
-                    </div>
+                  {cover && (
+                    <figure className="mb-8 sm:mb-12">
+                      <div className="relative aspect-video overflow-hidden rounded-xl border border-royal-navy/15 bg-soft-ivory dark:border-champagne-gold/25 dark:bg-deep-navy">
+                        <Image
+                          src={cover.src}
+                          alt={cover.alt || projectTitle}
+                          fill
+                          preload
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 90vw, 800px"
+                          className="object-contain"
+                        />
+                      </div>
+                      {projectImageNote && <figcaption className="mt-2 text-sm text-royal-navy/75 dark:text-soft-ivory/75">{projectImageNote}</figcaption>}
+                    </figure>
                   )}
 
                   {/* Full Description */}
@@ -404,10 +263,10 @@ export default function ProjectDetail() {
                   {caseStudySections.map(({ id, title, body, workflow, figure }) => (
                     <section key={id} aria-labelledby={`case-${id}`} className="mb-8 border-t border-[#021C49]/10 pt-5 dark:border-[#D4B98C]/20 sm:mb-10 sm:pt-6">
                       <h2 id={`case-${id}`} className="mb-3 text-xl font-bold text-[#021C49] dark:text-[#FAF6F0] sm:text-2xl">
-                        {title[i18n.language] || title.en}
+                        {title.en}
                       </h2>
                       <p className="text-base leading-relaxed text-[#021C49]/80 dark:text-[#FAF6F0]/80 sm:text-lg">
-                        {body[i18n.language] || body.en}
+                        {body.en}
                       </p>
                       {figure && (
                         <figure className="mt-5">
@@ -429,13 +288,13 @@ export default function ProjectDetail() {
                           {workflow.map(({ title: label, detail: summary }, index) => (
                             <li key={label.en} className="relative border-t border-[#B99A68]/60 py-3 pr-7">
                               <span className="mb-1 block font-semibold text-[#021C49] dark:text-[#FAF6F0]">
-                                {label[i18n.language] || label.en}
+                                {label.en}
                               </span>
                               <span className="block text-sm leading-relaxed text-[#021C49]/80 dark:text-[#FAF6F0]/80">
-                                {summary[i18n.language] || summary.en}
+                                {summary.en}
                               </span>
                               {index < workflow.length - 1 && (
-                                <ArrowRight aria-hidden="true" size={14} className="absolute right-2 top-4 rotate-90 text-[#021C49]/55 dark:text-[#D4B98C] md:rotate-0" />
+                                <ChevronRight aria-hidden="true" size={14} className="absolute right-2 top-4 rotate-90 text-[#021C49]/55 dark:text-[#D4B98C] md:rotate-0" />
                               )}
                             </li>
                           ))}
@@ -508,7 +367,7 @@ export default function ProjectDetail() {
                         <button onClick={handleCopyLink}
                           className="h-10 px-3.5 sm:px-4 flex items-center gap-2 rounded-full font-medium text-xs sm:text-sm border border-[#021C49]/10 dark:border-[#D4B98C]/20 bg-[#FAF6F0] dark:bg-[#021C49] text-[#021C49] dark:text-[#FAF6F0] hover:border-[#D4B98C]/50 transition-all duration-300 cursor-pointer"
                           aria-label={txt("projects.detail.ui.copyLink")}>
-                          {copied ? <Check size={15} className="text-emerald-500" /> : <LinkIcon size={15} className="text-[#B99A68] dark:text-[#D4B98C]" />}
+                          <LinkIcon size={15} aria-hidden="true" className="text-muted-gold dark:text-champagne-gold" />
                           <span>
                             {copied ? txt("projects.detail.ui.copied") : txt("projects.detail.ui.copyLink")}
                           </span>
@@ -551,7 +410,7 @@ export default function ProjectDetail() {
                       </a>
                     ) : caseStudySections.length === 0 ? (
                       <Link
-                        href={i18n.language === "ta" ? "/தொடர்பு" : "/contact"}
+                        href="/contact"
                         className="group w-full sm:w-auto sm:flex-1 inline-flex items-center justify-center gap-2.5 px-6 sm:px-7 py-3.5
                                    rounded-xl bg-[#021C49]/10 text-[#021C49] dark:bg-[#D4B98C]/15 dark:text-[#D4B98C]
                                    border border-[#021C49]/20 dark:border-[#D4B98C]/30 hover:bg-[#021C49] hover:text-[#F3E8DC]
@@ -560,7 +419,7 @@ export default function ProjectDetail() {
                       >
                         <Mail size={16} />
                         <span>{txt("projects.detail.ui.inquire")}</span>
-                        <ArrowRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                        <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
                       </Link>
                     ) : null}
                   </div>
@@ -570,10 +429,10 @@ export default function ProjectDetail() {
               {/* Sidebar */}
               <div className="lg:col-span-1 min-w-0">
                 <motion.div
-                  initial={{ opacity: 0, y: 20 }}
+                  initial={{ opacity: 0 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.3 }}
-                  className="lg:sticky lg:top-28 rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-7 border shadow-xl bg-[#FAF6F0] dark:bg-[#021C49] border-[#021C49]/10 dark:border-[#D4B98C]/20"
+                  className="lg:sticky lg:top-28 rounded-2xl sm:rounded-3xl p-5 sm:p-6 lg:p-7 border bg-[#FAF6F0] dark:bg-[#021C49] border-[#021C49]/10 dark:border-[#D4B98C]/20"
                 >
                   <h3 className="text-base sm:text-lg font-bold mb-4 sm:mb-5 flex items-center gap-2 border-b pb-3.5 sm:pb-4 text-[#021C49] dark:text-[#FAF6F0] border-[#021C49]/10 dark:border-[#D4B98C]/15">
                     <span>{txt("projects.detail.ui.details.title")}</span>
@@ -583,7 +442,7 @@ export default function ProjectDetail() {
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-4 sm:gap-5">
                     {/* Status */}
                     {rawStatus && <div>
-                      <h4 className="text-[11px] sm:text-xs uppercase tracking-wider font-semibold mb-1 sm:mb-1.5 text-[#B99A68] dark:text-[#D4B98C]">
+                      <h4 className="text-[11px] sm:text-xs  font-semibold mb-1 sm:mb-1.5 text-[#B99A68] dark:text-[#D4B98C]">
                         {txt("projects.detail.ui.details.status")}
                       </h4>
                       <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border ${statusData.color}`}>
@@ -594,7 +453,7 @@ export default function ProjectDetail() {
 
                     {/* Category */}
                     <div>
-                      <h4 className="text-[11px] sm:text-xs uppercase tracking-wider font-semibold mb-1 text-[#B99A68] dark:text-[#D4B98C]">
+                      <h4 className="text-[11px] sm:text-xs  font-semibold mb-1 text-[#B99A68] dark:text-[#D4B98C]">
                         {txt("projects.detail.ui.details.category")}
                       </h4>
                       <p className="font-semibold text-sm sm:text-base text-[#021C49] dark:text-[#FAF6F0]">
@@ -604,7 +463,7 @@ export default function ProjectDetail() {
 
                     {/* Date */}
                     {project.date && <div>
-                      <h4 className="text-[11px] sm:text-xs uppercase tracking-wider font-semibold mb-1 text-[#B99A68] dark:text-[#D4B98C]">
+                      <h4 className="text-[11px] sm:text-xs  font-semibold mb-1 text-[#B99A68] dark:text-[#D4B98C]">
                         {txt("projects.detail.ui.details.date")}
                       </h4>
                       <p className="font-medium flex items-center gap-2 text-xs sm:text-sm text-[#021C49] dark:text-[#FAF6F0]">
@@ -616,7 +475,7 @@ export default function ProjectDetail() {
                     {/* Quick CTA inside sidebar */}
                     {caseStudySections.length === 0 && <div className="pt-3.5 sm:pt-4 border-t border-[#021C49]/10 dark:border-[#D4B98C]/15 sm:col-span-2 lg:col-span-1">
                       <Link
-                        href={i18n.language === "ta" ? "/தொடர்பு" : "/contact"}
+                        href="/contact"
                         className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#021C49] hover:bg-[#031334] text-[#F3E8DC] dark:bg-[#D4B98C] dark:hover:bg-[#B99A68] dark:text-[#021C49] font-medium text-xs sm:text-sm shadow-sm transition-colors text-center"
                       >
                         <Mail size={14} />
@@ -635,8 +494,8 @@ export default function ProjectDetail() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             {prevProject ? (
               <Link
-                href={i18n.language === "ta" ? `/திட்டங்கள்/${getProjectSlug(prevProject.slug, "ta")}` : `/projects/${prevProject.slug}`}
-                className="group flex items-center gap-3 sm:gap-4 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 bg-[#FAF6F0] dark:bg-[#021C49] border-[#021C49]/10 dark:border-[#D4B98C]/20 hover:border-[#D4B98C]/40 min-w-0"
+                href={`/projects/${prevProject.slug}`}
+                className="group flex items-center gap-3 sm:gap-4 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border transition-all duration-300 bg-[#FAF6F0] dark:bg-[#021C49] border-[#021C49]/10 dark:border-[#D4B98C]/20 hover:border-[#D4B98C]/40 min-w-0"
               >
                 <div className="p-2 sm:p-2.5 rounded-lg sm:rounded-xl shrink-0 transition-colors bg-white dark:bg-[#031334] text-[#021C49] dark:text-[#FAF6F0] group-hover:bg-[#D4B98C]/20 group-hover:text-[#021C49] dark:group-hover:text-[#D4B98C]">
                   <ChevronLeft size={18} />
@@ -647,12 +506,12 @@ export default function ProjectDetail() {
                   </div>
                 )}
                 <div className="flex-1 min-w-0">
-                  <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-0.5 text-[#B99A68] dark:text-[#D4B98C]">
+                  <p className="text-[10px] sm:text-[11px] font-bold  mb-0.5 text-[#B99A68] dark:text-[#D4B98C]">
                     {txt("projects.detail.previous")}
                   </p>
                   <h3 className="font-bold text-xs sm:text-sm md:text-base truncate text-[#021C49] dark:text-[#FAF6F0] group-hover:text-[#B99A68] dark:group-hover:text-[#D4B98C] transition-colors">
                     {typeof prevProject.title === 'object'
-                      ? prevProject.title[i18n.language] || prevProject.title.en || prevProject.title
+                      ? prevProject.title.en || prevProject.title
                       : prevProject.title}
                   </h3>
                 </div>
@@ -661,16 +520,16 @@ export default function ProjectDetail() {
 
             {nextProject ? (
               <Link
-                href={i18n.language === "ta" ? `/திட்டங்கள்/${getProjectSlug(nextProject.slug, "ta")}` : `/projects/${nextProject.slug}`}
-                className="group flex items-center justify-end gap-3 sm:gap-4 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border transition-all duration-300 hover:shadow-xl hover:-translate-y-0.5 text-right bg-[#FAF6F0] dark:bg-[#021C49] border-[#021C49]/10 dark:border-[#D4B98C]/20 hover:border-[#D4B98C]/40 min-w-0"
+                href={`/projects/${nextProject.slug}`}
+                className="group flex items-center justify-end gap-3 sm:gap-4 p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border transition-all duration-300 text-right bg-[#FAF6F0] dark:bg-[#021C49] border-[#021C49]/10 dark:border-[#D4B98C]/20 hover:border-[#D4B98C]/40 min-w-0"
               >
                 <div className="flex-1 min-w-0">
-                  <p className="text-[10px] sm:text-[11px] font-bold uppercase tracking-wider mb-0.5 text-[#B99A68] dark:text-[#D4B98C]">
+                  <p className="text-[10px] sm:text-[11px] font-bold  mb-0.5 text-[#B99A68] dark:text-[#D4B98C]">
                     {txt("projects.detail.next")}
                   </p>
                   <h3 className="font-bold text-xs sm:text-sm md:text-base truncate text-[#021C49] dark:text-[#FAF6F0] group-hover:text-[#B99A68] dark:group-hover:text-[#D4B98C] transition-colors">
                     {typeof nextProject.title === 'object'
-                      ? nextProject.title[i18n.language] || nextProject.title.en || nextProject.title
+                      ? nextProject.title.en || nextProject.title
                       : nextProject.title}
                   </h3>
                 </div>

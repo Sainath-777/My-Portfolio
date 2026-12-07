@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import Link from "next/link";
 import content from "../i18n/content.json";
 import useT from "../i18n/useT";
@@ -37,7 +37,7 @@ export default function Projects() {
               className="group inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-royal-navy px-5 py-2.5 font-semibold text-white hover:bg-deep-navy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-navy dark:bg-champagne-gold dark:text-deep-navy dark:hover:bg-warm-ivory dark:focus-visible:outline-champagne-gold"
             >
               {txt("projects.ui.viewAllProjects")}
-              <ArrowRight aria-hidden="true" size={16} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5" />
+              <ChevronRight aria-hidden="true" size={16} className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5" />
             </Link>
           </div>
         </>

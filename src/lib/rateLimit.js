@@ -1,4 +1,5 @@
-import crypto from "crypto";
+import crypto from "node:crypto";
+import { isIP } from "node:net";
 
 /**
  * In-memory sliding-window rate limit store.
@@ -127,28 +128,10 @@ const globalStore = new RateLimitStore();
  * Extracts client IP securely from headers or fallback
  */
 export function getClientIp(request) {
-  const headers = request.headers;
-
-  // Cloudflare
-  const cfIp = headers.get("cf-connecting-ip");
-  if (cfIp) return cfIp.trim();
-
-  // Standard proxy headers
-  const realIp = headers.get("x-real-ip");
-  if (realIp) return realIp.trim();
-
-  // Forwarded For (take the right-most client IP appended by closest trusted proxy)
-  const forwardedFor = headers.get("x-forwarded-for");
-  if (forwardedFor) {
-    const parts = forwardedFor.split(",").map((p) => p.trim()).filter(Boolean);
-    const clientIp = parts[parts.length - 1];
-    if (clientIp) return clientIp;
-  }
-
-  const clientIpHeader = headers.get("x-client-ip");
-  if (clientIpHeader) return clientIpHeader.trim();
-
-  return "127.0.0.1";
+  const ip = process.env.PORTFOLIO_NETLIFY === "true"
+    ? request.headers.get("x-nf-client-connection-ip")?.trim()
+    : "";
+  return ip && isIP(ip) ? ip : "unidentified";
 }
 
 /**

@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Mail } from "lucide-react";
+import { ChevronRight, Mail } from "lucide-react";
 import Link from "next/link";
 import useT from "../i18n/useT";
 
@@ -20,7 +20,7 @@ export default function Contact() {
         >
           <Mail size={17} aria-hidden="true" />
           Contact me
-          <ArrowRight size={16} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5" />
+          <ChevronRight size={16} aria-hidden="true" className="motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-focus-visible:translate-x-0.5" />
         </Link>
       </div>
     </section>

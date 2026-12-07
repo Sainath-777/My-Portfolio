@@ -13,10 +13,10 @@ import {
   Code2,
   FolderKanban,
   Briefcase,
-  Trophy,
+
   Mail,
-  ChevronDown,
-  ArrowRight,
+
+
   Menu,
   X,
   Sun,
@@ -31,13 +31,10 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
   const setDark = propSetDark || themeContext?.setDark;
 
   const [open, setOpen] = useState(false);
-  const [moreOpen, setMoreOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("/");
 
   const mobileMenuRef = useRef(null);
-  const moreDropdownRef = useRef(null);
-  const moreTimeoutRef = useRef(null);
 
   // Scroll detection for backdrop styling
   useEffect(() => {
@@ -74,35 +71,9 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
     };
   }, [open]);
 
-  // Close More dropdown on click outside or Escape
-  useEffect(() => {
-    if (!moreOpen) return;
-
-    const handleClickOutside = (e) => {
-      if (moreDropdownRef.current && !moreDropdownRef.current.contains(e.target)) {
-        setMoreOpen(false);
-      }
-    };
-
-    const handleKeyDown = (e) => {
-      if (e.key === "Escape") setMoreOpen(false);
-    };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    document.addEventListener("touchstart", handleClickOutside);
-    window.addEventListener("keydown", handleKeyDown);
-
-    return () => {
-      document.removeEventListener("mousedown", handleClickOutside);
-      document.removeEventListener("touchstart", handleClickOutside);
-      window.removeEventListener("keydown", handleKeyDown);
-    };
-  }, [moreOpen]);
-
   // Close menus on route change
   useEffect(() => {
     setOpen(false);
-    setMoreOpen(false);
   }, [pathname]);
 
   // ScrollSpy for all 8 index page section IDs
@@ -173,27 +144,12 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
     { to: "/", label: txt("nav.home"), icon: Home },
     { to: "/#about", label: txt("nav.about"), icon: User },
     { to: "/#projects", label: txt("nav.projects"), icon: FolderKanban },
+    { to: "/projects", label: "All projects", icon: FolderKanban },
     { to: "/#skills", label: txt("nav.skills"), icon: Code2 },
     { to: "/#experience", label: txt("nav.experience"), icon: Briefcase },
     { to: "/#education", label: txt("nav.education"), icon: GraduationCap },
     { to: "/contact", label: txt("nav.contact"), icon: Mail }
   ];
-
-  // 2. Dedicated Standalone Page Links for "More" Submenu
-  const pageNavItems = [
-    {
-      to: "/projects",
-      canonical: "/projects",
-      label: txt("nav.projects"),
-      desc: txt("nav.projectsDesc"),
-      icon: FolderKanban
-    }
-  ];
-
-  let currentPath = pathname;
-  try {
-    currentPath = decodeURIComponent(currentPath);
-  } catch { }
 
   const isItemActive = (to) => {
     if (pathname === "/") {
@@ -203,23 +159,12 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
     if (to.startsWith("/#")) return false;
     return (
       pathname === to ||
-      pathname.startsWith(to + "/") ||
-      currentPath === to ||
-      currentPath.startsWith(to + "/")
+      pathname.startsWith(to + "/")
     );
   };
 
-  const isMoreActive =
-    currentPath === "/projects" ||
-    currentPath.startsWith("/projects/") ||
-    currentPath.startsWith("/திட்டங்கள்/") ||
-    currentPath === "/services" ||
-    currentPath.startsWith("/services/") ||
-    currentPath.startsWith("/சேவைகள்/");
-
   const handleNavClick = (e, to) => {
     setOpen(false);
-    setMoreOpen(false);
 
     if (pathname === "/") {
       if (to === "/") {
@@ -260,8 +205,8 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
             onClick={(e) => handleNavClick(e, "/")}
             data-magnetic
             className={`pointer-events-auto flex items-center gap-2.5 px-3.5 py-2 rounded-full transition-all duration-300 ${scrolled
-              ? "bg-white/90 dark:bg-[#021C49]/90 backdrop-blur-xl border border-[#021C49]/10 dark:border-[#D4B98C]/20 shadow-sm"
-              : "bg-white/70 dark:bg-[#021C49]/70 backdrop-blur-md border border-[#021C49]/10 dark:border-[#D4B98C]/15"
+              ? "bg-white dark:bg-[#021C49] border border-[#021C49]/10 dark:border-[#D4B98C]/20 shadow-sm"
+              : "bg-white dark:bg-[#021C49] border border-[#021C49]/10 dark:border-[#D4B98C]/15"
               }`}
           >
             <div
@@ -278,11 +223,11 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
             </span>
           </Link>
 
-          {/* Center Navigation Pill (Desktop: All Section IDs + More Submenu) */}
+          {/* Center Navigation Pill (Desktop: Homepage sections and project index) */}
           <nav
             className={`pointer-events-auto hidden lg:flex items-center gap-0.5 xl:gap-1 p-1.5 rounded-full transition-all duration-300 ${scrolled
-              ? "bg-white/85 dark:bg-[#021C49]/85 backdrop-blur-xl border border-[#021C49]/10 dark:border-[#D4B98C]/20 shadow-sm"
-              : "bg-white/65 dark:bg-[#021C49]/65 backdrop-blur-md border border-[#021C49]/10 dark:border-[#D4B98C]/15"
+              ? "bg-white dark:bg-[#021C49] border border-[#021C49]/10 dark:border-[#D4B98C]/20 shadow-sm"
+              : "bg-white dark:bg-[#021C49] border border-[#021C49]/10 dark:border-[#D4B98C]/15"
               }`}
           >
             {/* All Section IDs */}
@@ -294,7 +239,7 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
                   href={to}
                   onClick={(e) => handleNavClick(e, to)}
                   data-magnetic
-                  aria-current={to === "/contact" && active ? "page" : undefined}
+                  aria-current={!to.includes("#") && active ? "page" : undefined}
                   aria-label={to.startsWith("/#") ? `${label} ${"section"}` : label}
                   className={`relative px-2.5 xl:px-3 py-1.5 rounded-full text-[11px] xl:text-xs font-medium transition-colors ${active
                     ? "text-[#021C49] dark:text-[#031334] font-semibold"
@@ -313,107 +258,13 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
               );
             })}
 
-            {/* "More" Submenu Dropdown for Standalone Projects page */}
-            <div
-              ref={moreDropdownRef}
-              className="relative"
-              onMouseEnter={() => {
-                if (moreTimeoutRef.current) clearTimeout(moreTimeoutRef.current);
-                setMoreOpen(true);
-              }}
-              onMouseLeave={() => {
-                moreTimeoutRef.current = setTimeout(() => setMoreOpen(false), 200);
-              }}
-            >
-              <button
-                onClick={(e) => {
-                  e.preventDefault();
-                  setMoreOpen((prev) => !prev);
-                }}
-                data-magnetic
-                className={`relative inline-flex items-center gap-1 px-2.5 xl:px-3 py-1.5 rounded-full text-[11px] xl:text-xs font-medium transition-colors cursor-pointer ${isMoreActive
-                  ? "text-[#021C49] dark:text-[#031334] font-semibold"
-                  : "text-[#021C49]/70 dark:text-[#FAF6F0]/75 hover:text-[#021C49] dark:hover:text-[#D4B98C]"
-                  }`}
-              >
-                {isMoreActive && (
-                  <motion.div
-                    layoutId="navActivePill"
-                    className="absolute inset-0 bg-[#F3E8DC] dark:bg-[#D4B98C] rounded-full border border-[#D4B98C]/50 dark:border-[#D4B98C] shadow-xs"
-                    transition={springConfig}
-                  />
-                )}
-                <span className="relative z-10">{txt("nav.more")}</span>
-                <ChevronDown
-                  size={12}
-                  className={`relative z-10 transition-transform duration-200 ${moreOpen ? "rotate-180" : ""
-                    }`}
-                />
-              </button>
-
-              {/* Submenu Dropdown Floating Card */}
-              <AnimatePresence>
-                {moreOpen && (
-                  <motion.div
-                    initial={{ opacity: 0, y: 8, scale: 0.96 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: 6, scale: 0.96 }}
-                    transition={{ duration: 0.16, ease: "easeOut" }}
-                    className="absolute right-0 top-full mt-2 w-60 rounded-2xl bg-white/95 dark:bg-[#021C49]/95 backdrop-blur-2xl border border-[#021C49]/10 dark:border-[#D4B98C]/20 shadow-2xl p-2 z-50 overflow-hidden"
-                  >
-                    <div className="px-3 py-1.5 text-[10px] uppercase tracking-wider text-[#021C49]/50 dark:text-[#FAF6F0]/50 font-semibold border-b border-[#021C49]/10 dark:border-[#D4B98C]/15 mb-1">
-                      {txt("nav.morePages")}
-                    </div>
-                    <div className="flex flex-col gap-1">
-                      {pageNavItems.map(({ to, canonical, label, desc, icon: PageIcon }) => {
-                        const isPageActive =
-                          pathname === to ||
-                          pathname.startsWith(to + "/") ||
-                          currentPath === to ||
-                          currentPath.startsWith(to + "/") ||
-                          (canonical && (currentPath === canonical || currentPath.startsWith(canonical + "/")));
-                        return (
-                          <Link
-                            key={to}
-                            href={to}
-                            onClick={() => setMoreOpen(false)}
-                            aria-label={`${label} - ${desc}`}
-                            className={`flex items-center gap-3 px-3 py-2 rounded-xl transition-all ${isPageActive
-                              ? "bg-[#D4B98C]/20 text-[#021C49] dark:text-[#D4B98C] font-semibold"
-                              : "text-[#021C49]/80 dark:text-[#FAF6F0]/80 hover:bg-[#FAF6F0] dark:hover:bg-[#031334]/80 hover:text-[#021C49] dark:hover:text-[#D4B98C]"
-                              }`}
-                          >
-                            <div
-                              className={`p-1.5 rounded-lg flex-shrink-0 ${isPageActive
-                                ? "bg-[#021C49] dark:bg-[#D4B98C] text-white dark:text-[#031334]"
-                                : "bg-[#FAF6F0] dark:bg-[#031334] text-[#021C49] dark:text-[#D4B98C]"
-                                }`}
-                            >
-                              <PageIcon size={14} />
-                            </div>
-                            <div className="flex flex-col text-left min-w-0">
-                              <span className="text-xs font-semibold truncate">{label}</span>
-                              {desc && (
-                                <span className="text-[10px] text-[#021C49]/70 dark:text-[#FAF6F0]/75 truncate">
-                                  {desc}
-                                </span>
-                              )}
-                            </div>
-                          </Link>
-                        );
-                      })}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
           </nav>
 
           {/* Right Action Tools Pill */}
           <div
             className={`pointer-events-auto flex items-center gap-1 p-1 rounded-full transition-all duration-300 ${scrolled
-              ? "bg-white/80 dark:bg-[#021C49]/80 backdrop-blur-xl border border-[#021C49]/10 dark:border-[#D4B98C]/20 shadow-sm"
-              : "bg-white/60 dark:bg-[#021C49]/60 backdrop-blur-md border border-[#021C49]/10 dark:border-[#D4B98C]/15"
+              ? "bg-white dark:bg-[#021C49] border border-[#021C49]/10 dark:border-[#D4B98C]/20 shadow-sm"
+              : "bg-white dark:bg-[#021C49] border border-[#021C49]/10 dark:border-[#D4B98C]/15"
               }`}
           >
             {/* Dark / Light Mode Toggle */}
@@ -454,6 +305,8 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
             <button
               onClick={() => setOpen(!open)}
               data-menu-toggle="true"
+              aria-expanded={open}
+              aria-controls="mobile-navigation"
               className="lg:hidden p-2 rounded-full text-[#021C49] dark:text-[#FAF6F0] hover:bg-[#F3E8DC] dark:hover:bg-[#031334] transition-colors cursor-pointer"
               aria-label={txt("nav.ariaToggleMenu")}
             >
@@ -475,21 +328,22 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
               exit={{ opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={() => setOpen(false)}
-              className="fixed inset-0 z-40 lg:hidden bg-black/25 dark:bg-black/50 backdrop-blur-[2px]"
+              className="fixed inset-0 z-40 lg:hidden bg-black/25 dark:bg-black/50"
               aria-hidden="true"
             />
 
             {/* Drawer */}
             <motion.div
               ref={mobileMenuRef}
+              id="mobile-navigation"
               initial={{ opacity: 0, y: -20, scale: 0.97 }}
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -20, scale: 0.97 }}
               transition={{ duration: 0.22, ease: "easeOut" }}
-              className="fixed top-20 left-4 right-4 z-50 lg:hidden p-5 rounded-3xl bg-white/95 dark:bg-[#021C49]/95 backdrop-blur-2xl border border-[#021C49]/10 dark:border-[#D4B98C]/20 shadow-2xl max-h-[82vh] overflow-y-auto"
+              className="fixed top-20 left-4 right-4 z-50 lg:hidden p-5 rounded-3xl bg-white dark:bg-royal-navy border border-[#021C49]/10 dark:border-[#D4B98C]/20 shadow-2xl max-h-[82vh] overflow-y-auto"
             >
               {/* Index Page Section IDs (2-Column Responsive Grid) */}
-              <div className="px-2 py-1 text-[10px] uppercase tracking-wider text-[#021C49]/70 dark:text-[#FAF6F0]/75 font-semibold mb-2">
+              <div className="px-2 py-1 text-xs text-[#021C49]/70 dark:text-[#FAF6F0]/75 font-semibold mb-2">
                 {txt("nav.sections")}
               </div>
               <div className="grid grid-cols-2 gap-1.5 mb-4">
@@ -513,54 +367,6 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
                 })}
               </div>
 
-              {/* Dedicated Standalone Pages Submenu in Mobile Drawer */}
-              <div className="pt-3 border-t border-[#021C49]/10 dark:border-[#D4B98C]/15">
-                <div className="px-2 py-1 text-[10px] uppercase tracking-wider text-[#021C49]/70 dark:text-[#FAF6F0]/75 font-semibold mb-2">
-                  {txt("nav.morePages")}
-                </div>
-                <div className="space-y-1.5">
-                  {pageNavItems.map(({ to, canonical, label, desc, icon: PageIcon }) => {
-                    const isPageActive =
-                      pathname === to ||
-                      pathname.startsWith(to + "/") ||
-                      currentPath === to ||
-                      currentPath.startsWith(to + "/") ||
-                      (canonical && (currentPath === canonical || currentPath.startsWith(canonical + "/")));
-                    return (
-                      <Link
-                        key={to}
-                        href={to}
-                        onClick={() => setOpen(false)}
-                        aria-label={`${label} - ${desc}`}
-                        className={`flex items-center justify-between px-3.5 py-2.5 rounded-2xl text-xs font-medium transition-colors ${isPageActive
-                          ? "bg-[#D4B98C]/20 text-[#021C49] dark:text-[#D4B98C] font-semibold border border-[#D4B98C]/40"
-                          : "text-[#021C49]/80 dark:text-[#FAF6F0]/80 hover:bg-[#FAF6F0] dark:hover:bg-[#031334] border border-transparent"
-                          }`}
-                      >
-                        <div className="flex items-center gap-3">
-                          <div
-                            className={`p-1.5 rounded-lg ${isPageActive
-                              ? "bg-[#021C49] dark:bg-[#D4B98C] text-white dark:text-[#031334]"
-                              : "bg-[#FAF6F0] dark:bg-[#031334] text-[#021C49] dark:text-[#D4B98C]"
-                              }`}
-                          >
-                            <PageIcon size={16} />
-                          </div>
-                          <div className="flex flex-col text-left">
-                            <span className="font-semibold">{label}</span>
-                            {desc && (
-                              <span className="text-[10px] text-[#021C49]/70 dark:text-[#FAF6F0]/75">
-                                {desc}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                        <ArrowRight size={14} className="opacity-40" />
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
             </motion.div>
           </>
         )}

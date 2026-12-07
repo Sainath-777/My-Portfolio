@@ -2,7 +2,6 @@
 
 import useT from "../i18n/useT";
 import { contactEmail } from "../lib/contact";
-import { useTranslation } from "react-i18next";
 import Link from "next/link";
 import {
   Mail,
@@ -11,10 +10,11 @@ import {
   Linkedin,
   Twitter,
   Home,
+  ArrowUp,
   FolderKanban,
   Briefcase,
   MessageSquare,
-  Sparkles,
+  User,
   Code2,
   GraduationCap,
   Trophy,
@@ -25,18 +25,15 @@ import FooterClock from "./FooterClock";
 
 export default function Footer() {
   const txt = useT();
-  const { i18n } = useTranslation();
-
-  const isTamil = i18n.language === "ta";
 
   const quickLinks = [
     { label: txt("nav.home"), to: "/", icon: Home },
-    { label: txt("nav.about"), to: "/#about", icon: Sparkles },
-    { label: txt("nav.projects"), to: isTamil ? "/திட்டங்கள்" : "/projects", icon: FolderKanban },
+    { label: txt("nav.about"), to: "/#about", icon: User },
+    { label: txt("nav.projects"), to: "/projects", icon: FolderKanban },
     { label: txt("nav.skills"), to: "/#skills", icon: Code2 },
     { label: txt("nav.experience"), to: "/#experience", icon: Briefcase },
     { label: txt("nav.education"), to: "/#education", icon: GraduationCap },
-    { label: txt("nav.contact"), to: isTamil ? "/தொடர்பு" : "/contact", icon: MessageSquare },
+    { label: txt("nav.contact"), to: "/contact", icon: MessageSquare },
   ];
 
   const socialLinks = [
@@ -74,7 +71,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative border-t border-[#021C49]/10 dark:border-[#D4B98C]/20 bg-white/60 dark:bg-[#031334]/80 backdrop-blur-md">
+    <footer className="relative border-t border-[#021C49]/10 dark:border-[#D4B98C]/20 bg-white/60 dark:bg-[#031334]/80">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-8 sm:pb-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 lg:gap-12">
 
@@ -86,20 +83,14 @@ export default function Footer() {
               className="inline-block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B99A68] rounded-lg"
             >
               <h2
-                className={`font-bold tracking-tight text-[#021C49] dark:text-[#FAF6F0] group-hover:text-[#B99A68] dark:group-hover:text-[#D4B98C] transition-colors ${
-                  isTamil
-                    ? "text-2xl sm:text-3xl lg:text-4xl tamil-text leading-tight"
-                    : "text-2xl sm:text-3xl english-text"
-                }`}
+                className={`font-bold tracking-tight text-[#021C49] dark:text-[#FAF6F0] group-hover:text-[#B99A68] dark:group-hover:text-[#D4B98C] transition-colors text-2xl sm:text-3xl english-text`}
               >
                 {txt("site.title")}
               </h2>
             </Link>
 
             <p
-              className={`text-[#021C49]/80 dark:text-[#FAF6F0]/80 leading-relaxed max-w-sm ${
-                isTamil ? "text-sm sm:text-base tamil-text" : "text-xs sm:text-sm"
-              }`}
+              className={`text-[#021C49]/80 dark:text-[#FAF6F0]/80 leading-relaxed max-w-sm text-xs sm:text-sm`}
             >
               {txt("footer.tagline")}
             </p>
@@ -110,7 +101,7 @@ export default function Footer() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#D4B98C] opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-[#D4B98C]" />
               </span>
-              <span className={isTamil ? "text-xs sm:text-sm tamil-text font-medium" : "text-xs font-medium"}>
+              <span className="text-xs font-medium">
                 {txt("footer.location")}
               </span>
               <FooterClock />
@@ -137,9 +128,7 @@ export default function Footer() {
           {/* Quick Navigation (4 cols - organized 2-column list) */}
           <div className="md:col-span-4 space-y-4">
             <h3
-              className={`font-bold text-[#021C49]/70 dark:text-[#D4B98C] ${
-                isTamil ? "text-sm sm:text-base tamil-text" : "text-xs uppercase tracking-wider"
-              }`}
+              className={`font-bold text-[#021C49]/70 dark:text-[#D4B98C] text-xs `}
             >
               {txt("footer.quickLinks")}
             </h3>
@@ -152,14 +141,12 @@ export default function Footer() {
                       href={link.to}
                       aria-label={
                         link.to.startsWith("/#")
-                          ? `${link.label} ${isTamil ? "பகுதி" : "section"}`
+                          ? `${link.label} section`
                           : link.to !== "/"
-                          ? `${link.label} ${isTamil ? "பக்கம்" : "page"}`
+                          ? `${link.label} page`
                           : link.label
                       }
-                      className={`inline-flex items-center gap-2 text-[#021C49]/80 dark:text-[#FAF6F0]/85 hover:text-[#B99A68] dark:hover:text-[#D4B98C] transition-colors py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B99A68] rounded ${
-                        isTamil ? "text-sm sm:text-base tamil-text" : "text-xs sm:text-sm"
-                      }`}
+                      className={`inline-flex items-center gap-2 text-[#021C49]/80 dark:text-[#FAF6F0]/85 hover:text-[#B99A68] dark:hover:text-[#D4B98C] transition-colors py-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B99A68] rounded text-xs sm:text-sm`}
                     >
                       <IconComponent size={14} className="text-[#021C49]/60 dark:text-[#FAF6F0]/60 flex-shrink-0" aria-hidden="true" />
                       <span className="truncate">{link.label}</span>
@@ -173,9 +160,7 @@ export default function Footer() {
           {/* Contact Details (3 cols) */}
           <div className="md:col-span-3 space-y-4">
             <h3
-              className={`font-bold text-[#021C49]/70 dark:text-[#D4B98C] ${
-                isTamil ? "text-sm sm:text-base tamil-text" : "text-xs uppercase tracking-wider"
-              }`}
+              className={`font-bold text-[#021C49]/70 dark:text-[#D4B98C] text-xs `}
             >
               {txt("footer.contact")}
             </h3>
@@ -183,9 +168,7 @@ export default function Footer() {
               {contactInfo.map((info, idx) => (
                 <div
                   key={idx}
-                  className={`flex items-start gap-2.5 text-[#021C49]/80 dark:text-[#FAF6F0]/85 ${
-                    isTamil ? "text-sm sm:text-[15px] tamil-text leading-snug" : "text-xs sm:text-sm"
-                  }`}
+                  className={`flex items-start gap-2.5 text-[#021C49]/80 dark:text-[#FAF6F0]/85 text-xs sm:text-sm`}
                 >
                   <div className="mt-0.5 text-[#021C49]/60 dark:text-[#FAF6F0]/60 flex-shrink-0">
                     {info.icon}
@@ -209,12 +192,13 @@ export default function Footer() {
 
         </div>
 
-        {/* Bottom Bar: Centered copyright, leaving room for floating sticky ScrollToTop */}
+
         <div
-          className={`mt-10 sm:mt-12 pt-6 border-t border-[#021C49]/10 dark:border-[#D4B98C]/20 flex flex-col items-center justify-center text-center gap-1.5 text-[#021C49]/80 dark:text-[#FAF6F0]/85 ${
-            isTamil ? "text-xs sm:text-sm tamil-text" : "text-xs"
-          }`}
+          className={`mt-10 sm:mt-12 pt-6 border-t border-[#021C49]/10 dark:border-[#D4B98C]/20 flex flex-col items-center justify-center text-center gap-1.5 text-[#021C49]/80 dark:text-[#FAF6F0]/85 text-xs`}
         >
+          <a href="#top" className="mb-2 inline-flex min-h-11 items-center gap-2 rounded-lg px-3 font-semibold underline underline-offset-4 lg:hidden">
+            <ArrowUp size={15} aria-hidden="true" /> {txt("footer.backToTop")}
+          </a>
           <p>
             © {new Date().getFullYear()} {txt("site.title")}. {txt("footer.allRightsReserved")}
           </p>

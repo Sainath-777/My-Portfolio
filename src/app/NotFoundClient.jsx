@@ -1,18 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useTranslation } from "react-i18next";
 import { motion } from "framer-motion";
-import { Home, FolderKanban, Briefcase, Mail, ArrowRight, Compass } from "lucide-react";
+import { Home, FolderKanban, Mail, ChevronRight, Compass } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import useT from "../i18n/useT";
 import NotFoundIllustration from "../icons/NotFoundIllustration";
 
 export default function NotFoundClient() {
-  const { i18n } = useTranslation();
   const txt = useT();
-  const isTamil = i18n?.language === "ta";
 
   // Quick portal navigation items localized based on active language
   const quickLinks = [
@@ -25,19 +22,13 @@ export default function NotFoundClient() {
     {
       title: txt("notFound.projectsBtn"),
       desc: txt("notFound.projectsDesc"),
-      href: isTamil ? "/திட்டங்கள்" : "/projects",
+      href: "/projects",
       icon: FolderKanban,
-    },
-    {
-      title: txt("notFound.servicesBtn"),
-      desc: txt("notFound.servicesDesc"),
-      href: isTamil ? "/சேவைகள்" : "/services",
-      icon: Briefcase,
     },
     {
       title: txt("notFound.contactBtn"),
       desc: txt("notFound.contactDesc"),
-      href: isTamil ? "/தொடர்பு" : "/contact",
+      href: "/contact",
       icon: Mail,
     },
   ];
@@ -55,9 +46,9 @@ export default function NotFoundClient() {
           {/* Status Badge */}
           <motion.div
             initial={{ opacity: 0, y: -12 }}
-            animate={{ opacity: 1, y: 0 }}
+            animate={{ opacity: 1 }}
             transition={{ duration: 0.4 }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-white/80 dark:bg-[#021C49]/70 text-[#021C49] dark:text-[#D4B98C] border border-[#021C49]/15 dark:border-[#D4B98C]/30 shadow-xs backdrop-blur-md"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-white/80 dark:bg-[#021C49]/70 text-[#021C49] dark:text-[#D4B98C] border border-[#021C49]/15 dark:border-[#D4B98C]/30 shadow-xs"
           >
             <span className="w-2 h-2 rounded-full bg-[#B99A68] dark:bg-[#D4B98C] animate-pulse" />
             <span>{txt("notFound.badge")}</span>
@@ -88,7 +79,7 @@ export default function NotFoundClient() {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="space-y-3"
           >
-            <h1 className="text-7xl sm:text-9xl font-black tracking-tight bg-gradient-to-b from-[#021C49] via-[#021C49]/90 to-[#B99A68] dark:from-[#FAF6F0] dark:via-[#FAF6F0]/90 dark:to-[#D4B98C] bg-clip-text text-transparent select-none drop-shadow-xs">
+            <h1 className="text-7xl sm:text-9xl font-black tracking-tight text-royal-navy dark:text-soft-ivory select-none drop-shadow-xs">
               404
             </h1>
 
@@ -103,12 +94,12 @@ export default function NotFoundClient() {
 
           {/* Quick Portals Grid */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
             className="pt-4"
           >
-            <div className="text-xs uppercase tracking-wider text-[#021C49]/60 dark:text-[#D4B98C] font-semibold mb-3">
+            <div className="text-xs text-[#021C49]/60 dark:text-[#D4B98C] font-semibold mb-3">
               {txt("notFound.quickNavTitle")}
             </div>
 
@@ -119,7 +110,7 @@ export default function NotFoundClient() {
                   <Link
                     key={idx}
                     href={item.href}
-                    className="group p-4 rounded-2xl bg-white/80 dark:bg-[#021C49]/70 border border-[#021C49]/10 dark:border-[#D4B98C]/20 hover:border-[#D4B98C] dark:hover:border-[#D4B98C] shadow-xs hover:shadow-md transition-all duration-200 backdrop-blur-md flex items-center justify-between"
+                    className="group p-4 rounded-2xl bg-white/80 dark:bg-[#021C49]/70 border border-[#021C49]/10 dark:border-[#D4B98C]/20 hover:border-[#D4B98C] dark:hover:border-[#D4B98C] shadow-xs hover:shadow-md transition-all duration-200 flex items-center justify-between"
                   >
                     <div className="flex items-center gap-3.5 min-w-0">
                       <div className="w-10 h-10 rounded-xl bg-[#021C49]/5 dark:bg-[#D4B98C]/15 text-[#021C49] dark:text-[#D4B98C] group-hover:bg-[#021C49] group-hover:text-[#F3E8DC] dark:group-hover:bg-[#D4B98C] dark:group-hover:text-[#021C49] flex items-center justify-center flex-shrink-0 transition-colors">
@@ -134,7 +125,7 @@ export default function NotFoundClient() {
                         </div>
                       </div>
                     </div>
-                    <ArrowRight
+                    <ChevronRight
                       size={15}
                       className="text-[#021C49]/40 dark:text-[#FAF6F0]/40 group-hover:text-[#021C49] dark:group-hover:text-[#D4B98C] group-hover:translate-x-1 transition-all flex-shrink-0 ml-2"
                     />

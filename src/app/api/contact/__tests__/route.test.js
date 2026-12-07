@@ -11,12 +11,12 @@ import { POST } from "../route";
 let requestCounter = 1;
 function createMockRequest(body, headers = {}) {
   requestCounter += 1;
-  const clientIp = headers["x-forwarded-for"] || `192.168.1.${requestCounter}`;
+  const clientIp = headers["x-nf-client-connection-ip"] || `192.168.1.${requestCounter}`;
   return new Request("http://localhost:3000/api/contact", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
-      "x-forwarded-for": clientIp,
+      "x-nf-client-connection-ip": clientIp,
       "user-agent": "Vitest-Test-Agent",
       ...headers,
     },
@@ -26,6 +26,7 @@ function createMockRequest(body, headers = {}) {
 
 describe("/api/contact route handler", () => {
   beforeEach(() => {
+    vi.stubEnv("PORTFOLIO_NETLIFY", "true");
     vi.stubEnv("GMAIL_SMTP_USER", contactEmail);
     vi.stubEnv("GMAIL_APP_PASSWORD", "test-only-app-password");
     sendMail.mockReset().mockResolvedValue({ accepted: [contactEmail] });
@@ -46,7 +47,7 @@ describe("/api/contact route handler", () => {
 
       expect(res.status).toBe(400);
       expect(data.success).toBe(false);
-      expect(data.error).toContain("valid name");
+      expect(data.error).toBe("Name is required.");
     });
 
     it("should reject invalid email formats", async () => {
@@ -139,12 +140,12 @@ describe("/api/contact route handler", () => {
       };
 
       // Request 1: Succeeds and registers timestamp
-      const req1 = createMockRequest(validPayload, { "x-forwarded-for": sharedIp });
+      const req1 = createMockRequest(validPayload, { "x-nf-client-connection-ip": sharedIp });
       const res1 = await POST(req1);
       expect(res1.status).toBe(200);
 
       // Request 2: Immediate follow-up from same IP within burst window (< 15s)
-      const req2 = createMockRequest(validPayload, { "x-forwarded-for": sharedIp });
+      const req2 = createMockRequest(validPayload, { "x-nf-client-connection-ip": sharedIp });
       const res2 = await POST(req2);
       const data2 = await res2.json();
 
@@ -154,7 +155,7 @@ describe("/api/contact route handler", () => {
       expect(res2.headers.get("retry-after")).toBeTruthy();
     });
 
-    it("should prevent rate limit bypass by extracting the rightmost trusted proxy hop from X-Forwarded-For", async () => {
+    it("uses the Netlify connection IP instead of client-supplied proxy headers", async () => {
       const trustedProxyIp = "10.0.0.99";
       const validPayload = {
         name: "Spoof Tester",
@@ -163,16 +164,18 @@ describe("/api/contact route handler", () => {
         formStartTime: Date.now() - 6000,
       };
 
-      // Request 1 with spoofed client IP prepended: "attacker-ip-1, 10.0.0.99"
       const req1 = createMockRequest(validPayload, {
-        "x-forwarded-for": `198.51.100.1, ${trustedProxyIp}`,
+        "x-nf-client-connection-ip": trustedProxyIp,
+        "x-forwarded-for": "198.51.100.1",
+        "cf-connecting-ip": "198.51.100.1",
       });
       const res1 = await POST(req1);
       expect(res1.status).toBe(200);
 
-      // Request 2 with different spoofed IP prepended but identical rightmost trusted hop: "attacker-ip-2, 10.0.0.99"
       const req2 = createMockRequest(validPayload, {
-        "x-forwarded-for": `198.51.100.2, ${trustedProxyIp}`,
+        "x-nf-client-connection-ip": trustedProxyIp,
+        "x-forwarded-for": "198.51.100.2",
+        "cf-connecting-ip": "198.51.100.2",
       });
       const res2 = await POST(req2);
       expect(res2.status).toBe(429);

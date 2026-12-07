@@ -35,7 +35,7 @@ export default function ScrollToTop() {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
   };
 
   return (
@@ -49,7 +49,7 @@ export default function ScrollToTop() {
           whileHover={{ scale: 1.12, y: -4 }}
           whileTap={{ scale: 0.92 }}
           transition={{ duration: 0.25 }}
-          className="fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-50 w-12 h-12 rounded-full bg-[#021C49] hover:bg-[#031334] text-[#F3E8DC] dark:bg-[#D4B98C] dark:hover:bg-[#B99A68] dark:text-[#021C49] shadow-xl shadow-[#021C49]/20 dark:shadow-[#D4B98C]/20 ring-4 ring-[#021C49]/15 dark:ring-[#D4B98C]/25 flex items-center justify-center group cursor-pointer transition-all"
+          className="hidden fixed bottom-6 right-6 sm:bottom-8 sm:right-8 z-50 w-12 h-12 rounded-full bg-[#021C49] hover:bg-[#031334] text-[#F3E8DC] dark:bg-[#D4B98C] dark:hover:bg-[#B99A68] dark:text-[#021C49] shadow-lg ring-4 ring-[#021C49]/15 dark:ring-[#D4B98C]/25 lg:flex items-center justify-center group cursor-pointer transition-all"
           aria-label={txt("footer.backToTop")}
         >
           <ArrowUp size={20} className="text-[#F3E8DC] dark:text-[#021C49] group-hover:-translate-y-1 transition-transform stroke-[2.5]" />
