@@ -5,3 +5,6 @@
 
 [context.production.environment]
   NEXT_PUBLIC_ALLOW_INDEXING = "true"
+
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
