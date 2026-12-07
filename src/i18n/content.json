@@ -1,0 +1,2481 @@
+{
+  "site": {
+    "title": {
+      "en": "G Sainath Reddy"
+    },
+    "shortTitle": {
+      "en": "G"
+    }
+  },
+  "footer": {
+    "tagline": {
+      "en": "I build Python backends, document retrieval systems, and few-shot image classifiers."
+    },
+    "location": {
+      "en": "Hyderabad, India"
+    },
+    "quickLinks": {
+      "en": "Quick Links"
+    },
+    "contact": {
+      "en": "Contact Info"
+    },
+    "allRightsReserved": {
+      "en": "All rights reserved."
+    },
+    "copyright": {
+      "en": ""
+    },
+    "backToTop": {
+      "en": "Back to top"
+    }
+  },
+  "seo": {
+    "home": {
+      "title": {
+        "en": "G Sainath Reddy | Portfolio"
+      },
+      "description": {
+        "en": "I build Python backends, document retrieval systems, and few-shot image classifiers."
+      }
+    },
+    "projects": {
+      "title": {
+        "en": "Projects | G Sainath Reddy"
+      },
+      "description": {
+        "en": "Projects in applied engineering, retrieval-augmented generation (RAG), and machine learning."
+      }
+    },
+    "services": {
+      "title": {
+        "en": "Services - Professional Solutions | G Sainath Reddy"
+      },
+      "description": {
+        "en": "Explore my professional services and solutions for your digital needs."
+      }
+    },
+    "contact": {
+      "title": {
+        "en": "Contact - Get in Touch for Web Development Services"
+      },
+      "description": {
+        "en": "For AI/ML roles or engineering inquiries, reach out by email."
+      }
+    }
+  },
+  "loader": {
+    "title": {
+      "en": "G Sainath Reddy"
+    },
+    "name": {
+      "en": "G Sainath Reddy"
+    },
+    "role": {
+      "en": "Full Stack Developer & Computer Science Engineer"
+    },
+    "welcome": {
+      "en": "Welcome to our site"
+    }
+  },
+  "nav": {
+    "home": {
+      "en": "Home"
+    },
+    "about": {
+      "en": "About"
+    },
+    "skills": {
+      "en": "Skills"
+    },
+    "services": {
+      "en": "Services"
+    },
+    "projects": {
+      "en": "Projects"
+    },
+    "experience": {
+      "en": "Experience"
+    },
+    "education": {
+      "en": "Education"
+    },
+    "achievements": {
+      "en": "Achievements"
+    },
+    "contact": {
+      "en": "Contact"
+    },
+    "ariaToggleMenu": {
+      "en": "Toggle menu"
+    },
+    "ariaToggleTheme": {
+      "en": "Toggle theme"
+    },
+    "more": {
+      "en": "More"
+    },
+    "morePages": {
+      "en": "Dedicated Pages"
+    },
+    "sections": {
+      "en": "Sections"
+    },
+    "projectsDesc": {
+      "en": "All Works Archive"
+    },
+    "servicesDesc": {
+      "en": "Client Solutions"
+    },
+    "contactDesc": {
+      "en": "Direct Channels"
+    },
+    "breadcrumb": {
+      "en": "Breadcrumb"
+    }
+  },
+  "home": {
+    "greeting": {
+      "en": "Hello, I’m"
+    },
+    "role": {
+      "en": "AI Engineer"
+    },
+    "resume": {
+      "en": "Résumé"
+    },
+    "intro": {
+      "en": "I build Python backends, document retrieval systems, and few-shot image classifiers."
+    },
+    "work": {
+      "en": "Selected projects"
+    },
+    "alternateRole": {
+      "en": "ML Engineer"
+    }
+  },
+  "about": {
+    "title": {
+      "en": "About Me"
+    },
+    "subtitle": {
+      "en": "About Me"
+    },
+    "description": {
+      "en": "I’m an AI/ML engineer pursuing an M.E. in Computer Science and Engineering. At Doc2U, I led the team behind a teleconsultation platform that brought doctor discovery, appointment booking, and practice management into one workflow."
+    },
+    "projectFocus": {
+      "en": "I built the hybrid retrieval pipeline for DocuMind Enterprise, combining keyword search, vector search, and reranking to find relevant passages for document questions. In DermProto-EDL, I explored few-shot image classification, using a small set of labeled examples to test how the model reports uncertainty alongside its predictions. The projects below show what I built and the choices behind it."
+    }
+  },
+  "education": {
+    "badge": {
+      "en": "Academic Milestones"
+    },
+    "title": {
+      "en": "Education"
+    },
+    "items": [
+      {
+        "type": "education",
+        "level": "degree",
+        "year": {
+          "en": "In progress"
+        },
+        "title": {
+          "en": "M.E. in Computer Science and Engineering"
+        },
+        "place": {
+          "en": "IFET College of Engineering, Villupuram"
+        }
+      },
+      {
+        "type": "education",
+        "level": "degree",
+        "year": {
+          "en": "2021 – 2025"
+        },
+        "title": {
+          "en": "B.Tech in Artificial Intelligence and Machine Learning"
+        },
+        "place": {
+          "en": "IFET College of Engineering, Villupuram"
+        },
+        "score": {
+          "en": "CGPA: 8.0"
+        }
+      },
+      {
+        "type": "education",
+        "level": "intermediate",
+        "year": {
+          "en": "2019 – 2021"
+        },
+        "title": {
+          "en": "Intermediate"
+        },
+        "place": {
+          "en": "Narayana Junior College"
+        },
+        "score": {
+          "en": "88.6%"
+        }
+      },
+      {
+        "type": "education",
+        "level": "school",
+        "title": {
+          "en": "High School"
+        },
+        "place": {
+          "en": "Nirmala High School"
+        },
+        "score": {
+          "en": "CGPA: 9.3"
+        }
+      }
+    ]
+  },
+  "skills": {
+    "title": {
+      "en": "Technical skills"
+    },
+    "subtitle": {
+      "en": "Tools I use for machine learning, retrieval, and Python backends."
+    },
+    "toptitle": {
+      "en": "Technical skills"
+    },
+    "skillList": [
+      {
+        "name": {
+          "en": "Python"
+        },
+        "category": "backend",
+        "focus": {
+          "en": "Backend development and automation"
+        }
+      },
+      {
+        "name": {
+          "en": "FastAPI"
+        },
+        "category": "backend",
+        "focus": {
+          "en": "Python API development"
+        }
+      },
+      {
+        "name": {
+          "en": "PostgreSQL"
+        },
+        "category": "database",
+        "focus": {
+          "en": "Relational data and queries"
+        }
+      },
+      {
+        "name": {
+          "en": "Redis"
+        },
+        "category": "database",
+        "focus": {
+          "en": "Caching"
+        }
+      },
+      {
+        "name": {
+          "en": "LangChain"
+        },
+        "category": "retrieval",
+        "focus": {
+          "en": "Retrieval and LLM workflows"
+        }
+      },
+      {
+        "name": {
+          "en": "OpenCV"
+        },
+        "category": "ml",
+        "focus": {
+          "en": "Computer vision"
+        }
+      },
+      {
+        "name": {
+          "en": "TensorFlow"
+        },
+        "category": "ml",
+        "focus": {
+          "en": "Machine learning"
+        }
+      },
+      {
+        "name": {
+          "en": "Git"
+        },
+        "category": "tools",
+        "focus": {
+          "en": "Version control"
+        }
+      },
+      {
+        "name": {
+          "en": "Docker"
+        },
+        "category": "tools",
+        "focus": {
+          "en": "Containerized development"
+        }
+      },
+      {
+        "name": {
+          "en": "Next.js"
+        },
+        "category": "frontend",
+        "focus": {
+          "en": "React applications and routing"
+        }
+      },
+      {
+        "name": {
+          "en": "React"
+        },
+        "category": "frontend",
+        "focus": {
+          "en": "Component-based interfaces"
+        }
+      },
+      {
+        "name": {
+          "en": "Pinecone"
+        },
+        "category": "retrieval",
+        "focus": {
+          "en": "Vector storage and retrieval"
+        }
+      },
+      {
+        "name": {
+          "en": "Hugging Face"
+        },
+        "category": "tools",
+        "focus": {
+          "en": "Model and demo tooling"
+        }
+      },
+      {
+        "name": {
+          "en": "Scikit-learn"
+        },
+        "category": "ml",
+        "focus": {
+          "en": "Machine learning and evaluation"
+        }
+      },
+      {
+        "name": {
+          "en": "MongoDB"
+        },
+        "category": "database",
+        "focus": {
+          "en": "Document storage"
+        }
+      },
+      {
+        "name": {
+          "en": "Flask"
+        },
+        "category": "backend",
+        "focus": {
+          "en": "Python web applications"
+        }
+      }
+    ]
+  },
+  "projects": {
+    "title": {
+      "en": "Projects"
+    },
+    "indextoptitle": {
+      "en": "Recent Works"
+    },
+    "readyCollab": {
+      "en": "Ready to collaborate?"
+    },
+    "subtitle": {
+      "en": "Applied engineering, retrieval-augmented generation (RAG), and machine learning."
+    },
+    "viewAll": {
+      "en": "View All Projects"
+    },
+    "startProojects": {
+      "en": "Start a Project"
+    },
+    "questionline": {
+      "en": "Interested in seeing more of my work or collaborating on a project?"
+    },
+    "rocketline": {
+      "en": "All projects are built with modern technologies and best practices"
+    },
+    "totleproject": {
+      "en": "Total Projects"
+    },
+    "clientsatisfaction": {
+      "en": "Client Satisfaction"
+    },
+    "yearexperience": {
+      "en": "Years Experience"
+    },
+    "lineCode": {
+      "en": "Lines of Code"
+    },
+    "search": {
+      "en": "Search projects..."
+    },
+    "card": {
+      "untitled": {
+        "en": "Untitled Project"
+      },
+      "completed": {
+        "en": "Completed"
+      },
+      "featured": {
+        "en": "Featured"
+      },
+      "live": {
+        "en": "Live"
+      },
+      "liveDemo": {
+        "en": "Live Demo"
+      },
+      "techStack": {
+        "en": "Tech Stack"
+      },
+      "builtWith": {
+        "en": "Built With"
+      },
+      "contributors": {
+        "en": "contributors"
+      },
+      "viewSource": {
+        "en": "View source code"
+      },
+      "viewLive": {
+        "en": "View live demo"
+      },
+      "code": {
+        "en": "Code"
+      },
+      "details": {
+        "en": "Details"
+      }
+    },
+    "status": {
+      "completed": {
+        "en": "Completed"
+      },
+      "in-processing": {
+        "en": "In Progress"
+      },
+      "planned": {
+        "en": "Planned"
+      },
+      "active": {
+        "en": "In Progress"
+      },
+      "archived": {
+        "en": "Archive"
+      }
+    },
+    "ui": {
+      "portfolioBadge": {
+        "en": "Project Portfolio"
+      },
+      "noProjects": {
+        "en": "No projects available at the moment. Check back soon!"
+      },
+      "recent": {
+        "en": "Recent"
+      },
+      "githubSource": {
+        "en": "GitHub Source"
+      },
+      "liveDemo": {
+        "en": "Live Demo"
+      },
+      "completedProject": {
+        "en": "Completed Project"
+      },
+      "viewDetails": {
+        "en": "View case study"
+      },
+      "viewAllProjects": {
+        "en": "Browse all projects"
+      },
+      "live": {
+        "en": "Live"
+      },
+      "collaborators": {
+        "en": "collaborators"
+      },
+      "stats": {
+        "total": {
+          "en": "Total Projects"
+        },
+        "frontend": {
+          "en": "Frontend"
+        },
+        "backend": {
+          "en": "Backend"
+        },
+        "featured": {
+          "en": "Featured"
+        }
+      },
+      "filterBy": {
+        "en": "Filter projects by category"
+      },
+      "sort": {
+        "newest": {
+          "en": "Newest First"
+        },
+        "oldest": {
+          "en": "Oldest First"
+        },
+        "featured": {
+          "en": "Featured"
+        },
+        "nameAsc": {
+          "en": "Name (A-Z)"
+        },
+        "nameDesc": {
+          "en": "Name (Z-A)"
+        }
+      },
+      "results": {
+        "showing": {
+          "en": "Showing"
+        },
+        "of": {
+          "en": "of"
+        },
+        "projects": {
+          "en": "projects"
+        }
+      },
+      "loading": {
+        "en": "Loading projects..."
+      },
+      "noResults": {
+        "title": {
+          "en": "No projects found"
+        },
+        "desc": {
+          "en": "Try adjusting your search or filter to find what you're looking for."
+        },
+        "reset": {
+          "en": "Reset Filters"
+        }
+      },
+      "pagination": {
+        "previous": {
+          "en": "Previous"
+        },
+        "next": {
+          "en": "Next"
+        },
+        "page": {
+          "en": "Page"
+        },
+        "of": {
+          "en": "of"
+        }
+      },
+      "cta": {
+        "title": {
+          "en": "Have a project in mind?"
+        },
+        "desc": {
+          "en": "Let's collaborate and bring your ideas to life with cutting-edge solutions."
+        },
+        "start": {
+          "en": "Start a Project"
+        },
+        "contact": {
+          "en": "Contact Me"
+        }
+      },
+      "view": {
+        "grid": {
+          "en": "Grid view"
+        },
+        "list": {
+          "en": "List view"
+        }
+      }
+    },
+    "filters": {
+      "all": {
+        "en": "All"
+      },
+      "frontend": {
+        "en": "Frontend"
+      },
+      "backend": {
+        "en": "Backend"
+      },
+      "fullstack": {
+        "en": "Full Stack"
+      },
+      "mobileapp": {
+        "en": "Mobile App"
+      },
+      "utility": {
+        "en": "Utility"
+      },
+      "developertools": {
+        "en": "Developer Tools"
+      },
+      "aiml": {
+        "en": "AI / ML"
+      }
+    },
+    "buttons": {
+      "github": {
+        "en": "GitHub"
+      },
+      "view": {
+        "en": "View"
+      }
+    },
+    "detail": {
+      "back": {
+        "en": "Back to Projects"
+      },
+      "previous": {
+        "en": "Previous Project"
+      },
+      "next": {
+        "en": "Next Project"
+      },
+      "related": {
+        "en": "Related Projects"
+      },
+      "notFound": {
+        "en": "Project not found"
+      },
+      "github": {
+        "en": "GitHub"
+      },
+      "live": {
+        "en": "View Live"
+      },
+      "ui": {
+        "notFoundDesc": {
+          "en": "The project you're looking for doesn't exist or has been moved."
+        },
+        "overview": {
+          "en": "Project Overview"
+        },
+        "viewDetails": {
+          "en": "View Details"
+        },
+        "techStack": {
+          "en": "Technology Stack"
+        },
+        "share": {
+          "en": "Share this project"
+        },
+        "copied": {
+          "en": "Copied!"
+        },
+        "copyLink": {
+          "en": "Copy Link"
+        },
+        "inquire": {
+          "en": "Inquire About This Project"
+        },
+        "details": {
+          "title": {
+            "en": "Project Details"
+          },
+          "status": {
+            "en": "Project Status"
+          },
+          "category": {
+            "en": "Category"
+          },
+          "date": {
+            "en": "Date Completed"
+          },
+          "technologies": {
+            "en": "Technologies Used"
+          },
+          "startSimilar": {
+            "en": "Start Similar Project"
+          }
+        },
+        "relatedDesc": {
+          "en": "Explore other projects in the same category"
+        }
+      }
+    },
+    "projectList": [
+      {
+        "slug": "doc2u",
+        "title": {
+          "en": "Doc2U"
+        },
+        "category": {
+          "en": "Applied Engineering"
+        },
+        "shortDesc": {
+          "en": "I led the team behind a teleconsultation platform for doctor discovery, appointment booking, and practice management."
+        },
+        "description": {
+          "en": "Doc2U set out to connect tasks often handled separately: finding a doctor, booking a visit, and keeping track of the schedule and invoice that follow. The case study traces the booking workflow described in the June 2026 technical handover."
+        },
+        "caseStudySections": [
+          {
+            "id": "contribution",
+            "title": {
+              "en": "My role"
+            },
+            "body": {
+              "en": "I led the Doc2U project team. The booking and architecture details below describe the team’s handover implementation."
+            }
+          },
+          {
+            "id": "architecture",
+            "title": {
+              "en": "One API for web and Android"
+            },
+            "body": {
+              "en": "A shared Express API sits between the public website, the Android app, and the patient, doctor, and admin portals. Each portal uses the same API boundary, with access scoped to the user’s role. PostgreSQL stores the records, and shared Zod schemas define the shape of requests and responses."
+            }
+          },
+          {
+            "id": "booking",
+            "title": {
+              "en": "From booking to invoice"
+            },
+            "body": {
+              "en": "The handover traces POST /api/appointments from patient authorization and booking validation to three records in PostgreSQL. The client refreshes appointment and invoice data after the API responds."
+            },
+            "figure": {
+              "src": "/projects/doc2u/booking-records.webp",
+              "width": 1080,
+              "height": 678,
+              "alt": "A booking request passes a patient-role check and field validation before the system writes an appointment, linked invoice, and audit event.",
+              "caption": "Booking and billing records in the documented Doc2U handover."
+            }
+          },
+          {
+            "id": "security-tradeoff",
+            "title": {
+              "en": "Session security across clients"
+            },
+            "body": {
+              "en": "The documented design moved browser tokens into HttpOnly cookies, which keep browser JavaScript from reading them. Android clients could send a bearer token. Supporting both meant maintaining separate rules for how credentials are sent. The migration also upgraded older password hashes on successful sign-in, allowing users to keep their existing passwords."
+            }
+          },
+          {
+            "id": "verification",
+            "title": {
+              "en": "What the handover verified"
+            },
+            "body": {
+              "en": "The June 2026 review records 14 passing checks across functionality, role-based access, security, and Android integration. Those are handover QA results."
+            }
+          }
+        ],
+        "status": "",
+        "tech": [
+          "TypeScript",
+          "Node.js",
+          "Express",
+          "PostgreSQL",
+          "Drizzle ORM",
+          "Zod",
+          "React",
+          "Vite",
+          "Tailwind CSS",
+          "shadcn/ui",
+          "TanStack Query",
+          "Wouter",
+          "JWT",
+          "Argon2id / bcrypt",
+          "Pino",
+          "pnpm",
+          "AWS (hosting target)"
+        ],
+        "skills": [
+          "Role-based access control (RBAC)",
+          "REST API design",
+          "JWT cookie authentication",
+          "Schema validation",
+          "Relational data modeling",
+          "Password hash migration",
+          "Rate limiting and audit logging",
+          "Web and Android API integration",
+          "Technical team leadership"
+        ],
+        "cover": {
+          "src": "/projects/doc2u/cover.png",
+          "alt": "Doc2U doctor-search interface alongside a summary of the booking backend."
+        }
+      },
+      {
+        "slug": "documind-enterprise",
+        "title": {
+          "en": "DocuMind Enterprise"
+        },
+        "category": {
+          "en": "RAG"
+        },
+        "categoryContext": "document retrieval",
+        "shortDesc": {
+          "en": "I built a document Q&A system that searches each organization’s own files, reranks relevant passages, and streams answers with page references."
+        },
+        "description": {
+          "en": "DocuMind Enterprise lets teams ask questions about their uploaded documents. The service looks up relevant passages within the requesting organization’s collection and uses that context to generate an answer with source references."
+        },
+        "caseStudySections": [
+          {
+            "id": "contribution",
+            "title": {
+              "en": "My role"
+            },
+            "body": {
+              "en": "I built the hybrid retrieval pipeline and streaming query endpoint in FastAPI. The pipeline combines PostgreSQL full-text search and Pinecone vector search, then uses a reranker to select the passages that go into the answer prompt."
+            }
+          },
+          {
+            "id": "query-path",
+            "title": {
+              "en": "From question to cited answer"
+            },
+            "body": {
+              "en": "On a Redis cache miss, POST /api/v1/query/stream runs these four stages. On a cache hit, it reuses passages for the same organization and normalized query, then generates a fresh answer."
+            },
+            "workflow": [
+              {
+                "title": {
+                  "en": "Scope the query"
+                },
+                "detail": {
+                  "en": "Resolve the organization and its document collection."
+                }
+              },
+              {
+                "title": {
+                  "en": "Search in parallel"
+                },
+                "detail": {
+                  "en": "Run PostgreSQL full-text and Pinecone vector search."
+                }
+              },
+              {
+                "title": {
+                  "en": "Rank passages"
+                },
+                "detail": {
+                  "en": "Fuse the lists, rerank with Cohere, and fetch full passages."
+                }
+              },
+              {
+                "title": {
+                  "en": "Stream the answer"
+                },
+                "detail": {
+                  "en": "Send Gemini’s response and page references via server-sent events."
+                }
+              }
+            ]
+          },
+          {
+            "id": "retrieval",
+            "title": {
+              "en": "Why combine two kinds of search?"
+            },
+            "body": {
+              "en": "Full-text search helps with exact terms such as a product code. Vector search helps when the question uses different wording from the document. Each search returns up to 20 candidates. Weighted reciprocal rank fusion uses their positions to build a shortlist, because PostgreSQL and Pinecone scores use different scales. Cohere reranks up to 20 fused candidates. That extra call adds work on cache misses, so the service falls back to fusion order if the reranker is unavailable."
+            },
+            "figure": {
+              "src": "/projects/documind-enterprise/streaming-cover.png",
+              "alt": "DocuMind searches Pinecone and PostgreSQL in parallel within each tenant. Rank fusion and Cohere reranking select passages for a Gemini answer streamed with page references. A Groq evaluator runs afterward.",
+              "width": 1600,
+              "height": 900,
+              "caption": "Tenant-scoped retrieval, reranking, answer streaming, and background evaluation in DocuMind."
+            }
+          },
+          {
+            "id": "organization-scope",
+            "title": {
+              "en": "Keeping each search in scope"
+            },
+            "body": {
+              "en": "Each organization uses a separate Pinecone namespace. The PostgreSQL keyword search and full-text lookup filter by organization ID. Redis cache keys include that same ID and the requested result count, so the query path does not reuse cached passages across organizations."
+            }
+          },
+          {
+            "id": "streaming",
+            "title": {
+              "en": "Streaming and background scoring"
+            },
+            "body": {
+              "en": "The FastAPI endpoint streams answer tokens and source references as server-sent events. A separate background task uses a Groq-hosted model to score grounding, completeness, and formatting after the response stream ends. Those scores are diagnostic signals."
+            }
+          },
+          {
+            "id": "evaluation",
+            "title": {
+              "en": "What I would verify next"
+            },
+            "body": {
+              "en": "I would give both search paths the same passage identifier. Today they return a database row ID and a Pinecone vector ID, which can leave a passage listed twice instead of combining its ranks. The next step is a repeatable evaluation with labeled queries, retrieval baselines, and separate timings for cache hits and misses."
+            }
+          }
+        ],
+        "github": "https://github.com/Sainath-777/documind-enterprise",
+        "status": "",
+        "tech": [
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "SQLAlchemy",
+          "Alembic",
+          "Pinecone",
+          "Redis",
+          "Google Gemini",
+          "Cohere Rerank",
+          "Groq (Llama 3.1)",
+          "Langfuse",
+          "LangChain Text Splitters",
+          "PyMuPDF",
+          "Next.js 16",
+          "TypeScript",
+          "Tailwind CSS",
+          "shadcn/ui",
+          "Zustand",
+          "Docker"
+        ],
+        "skills": [
+          "Multi-tenant data isolation",
+          "Hybrid retrieval (vector and full-text)",
+          "Reciprocal rank fusion (RRF)",
+          "Cross-encoder reranking",
+          "Query-keyed chunk caching",
+          "Server-sent events (SSE)",
+          "Async Python concurrency",
+          "LLM-as-a-judge evaluation",
+          "Prompt grounding and citations",
+          "Rate limiting and quota tracking"
+        ],
+        "cover": {
+          "src": "/projects/documind-enterprise/streaming-cover.png",
+          "alt": "DocuMind searches Pinecone and PostgreSQL in parallel within each tenant. Rank fusion and Cohere reranking select passages for a Gemini answer streamed with page references. A Groq evaluator runs afterward."
+        }
+      },
+      {
+        "slug": "dermproto-edl",
+        "title": {
+          "en": "DermProto-EDL"
+        },
+        "category": {
+          "en": "Machine Learning"
+        },
+        "categoryContext": "research",
+        "shortDesc": {
+          "en": "I built a few-shot image classifier using frozen DINOv2 embeddings and an evidential head that estimates uncertainty alongside each prediction."
+        },
+        "description": {
+          "en": "DermProto-EDL is a research project about classifying skin lesion images with only a few labeled examples per class. I used it to study how the model’s uncertainty changes when the available examples vary or the dataset changes."
+        },
+        "caseStudySections": [
+          {
+            "id": "contribution",
+            "title": {
+              "en": "My contribution"
+            },
+            "body": {
+              "en": "I built the few-shot classification pipeline and compared variations of the model across research datasets. I kept the DINOv2 backbone frozen and trained a 257-parameter head, so each experiment could change how the model combines evidence without retraining the image encoder."
+            }
+          },
+          {
+            "id": "model-path",
+            "title": {
+              "en": "From image to uncertainty estimate"
+            },
+            "body": {
+              "en": "The pipeline compares a query image with prototypes built from labeled examples. It reports class probabilities and an uncertainty estimate derived from the total evidence."
+            },
+            "workflow": [
+              {
+                "title": {
+                  "en": "Encode images"
+                },
+                "detail": {
+                  "en": "Extract normalized features with frozen DINOv2."
+                }
+              },
+              {
+                "title": {
+                  "en": "Build prototypes"
+                },
+                "detail": {
+                  "en": "Average each class’s examples and measure their spread."
+                }
+              },
+              {
+                "title": {
+                  "en": "Estimate evidence"
+                },
+                "detail": {
+                  "en": "The head combines distance and spread for each class."
+                }
+              },
+              {
+                "title": {
+                  "en": "Report uncertainty"
+                },
+                "detail": {
+                  "en": "Return Dirichlet class probabilities and an uncertainty score."
+                }
+              }
+            ]
+          },
+          {
+            "id": "design-decision",
+            "title": {
+              "en": "Why measure the spread of examples?"
+            },
+            "body": {
+              "en": "Distance to a class center tells me how close a query is to the average example. Measuring spread adds context about how tightly the labeled examples cluster. I compared the full model with a version that removed spread, a plain prototypical baseline, and a cosine-distance variant. Training gradually increased the weight of the evidential loss’s regularization term."
+            },
+            "figure": {
+              "src": "/projects/dermproto-edl/uncertainty-cover.png",
+              "alt": "Illustrated prototype clusters show a query and its distance to each class center. Reported mean uncertainty was 0.7128 on HAM10000, 0.8200 on ISIC 2019, and 0.8883 on SD-198 in separate research runs.",
+              "width": 1600,
+              "height": 900,
+              "caption": "Illustrative prototype space and reported mean uncertainty from retrospective runs with different episode setups."
+            }
+          },
+          {
+            "id": "evaluation",
+            "title": {
+              "en": "Research evaluation"
+            },
+            "body": {
+              "en": "I used episodic evaluation on HAM10000 and examined cross-dataset transfer on ISIC 2019 and SD-198. I tracked episode accuracy, expected calibration error, and how accuracy changed as more uncertain predictions were withheld."
+            }
+          },
+          {
+            "id": "limitations",
+            "title": {
+              "en": "What I would verify next"
+            },
+            "body": {
+              "en": "I would rerun the final checkpoint and each baseline on the same saved episodes and publish the raw results with the evaluation settings. The current experiments use retrospective research datasets. Clinical use would require separate, prospective validation."
+            }
+          }
+        ],
+        "status": "",
+        "tech": [
+          "Python",
+          "PyTorch",
+          "DINOv2",
+          "ResNet-18",
+          "Albumentations",
+          "NumPy",
+          "pandas",
+          "Matplotlib",
+          "Weights & Biases",
+          "Gradio",
+          "PyYAML"
+        ],
+        "skills": [
+          "Transfer learning",
+          "Few-shot episodic learning",
+          "Prototype-based classification",
+          "Evidential deep learning",
+          "Uncertainty quantification",
+          "Ablation study design",
+          "Calibration analysis (ECE)",
+          "Cross-dataset evaluation under distribution shift",
+          "Selective prediction",
+          "Image preprocessing and augmentation"
+        ],
+        "cover": {
+          "src": "/projects/dermproto-edl/uncertainty-cover.png",
+          "alt": "Illustrated prototype clusters show a query and its distance to each class center. Reported mean uncertainty was 0.7128 on HAM10000, 0.8200 on ISIC 2019, and 0.8883 on SD-198 in separate research runs."
+        }
+      },
+      {
+        "slug": "rag-clinical-decision-support",
+        "title": {
+          "en": "RAG Clinical Decision Support"
+        },
+        "category": {
+          "en": "RAG"
+        },
+        "categoryContext": "research prototype",
+        "shortDesc": {
+          "en": "I built RareDx, a Streamlit research prototype that searches Orphanet reference records using vector similarity, symptom-term overlap, and a language-model reranker."
+        },
+        "description": {
+          "en": "RareDx explores how free-text queries can surface relevant rare-disease reference records. I built a pipeline that parses Orphanet exports, indexes 1,500 records in FAISS, and presents a ranked shortlist in Streamlit."
+        },
+        "caseStudySections": [
+          {
+            "id": "contribution",
+            "title": {
+              "en": "Building the reference index"
+            },
+            "body": {
+              "en": "I parsed and joined Orphanet XML exports, prepared records with reference terms and associated findings, and encoded them with all-MiniLM-L6-v2. The same model embeds incoming queries for the FAISS index."
+            }
+          },
+          {
+            "id": "retrieval",
+            "title": {
+              "en": "Narrowing the search"
+            },
+            "body": {
+              "en": "Vector search returns ten records. A second pass weighs vector similarity at 70% and symptom-term overlap at 30%, then keeps five records for the language model. The overlap signal gives an exact term a way to affect the shortlist even when the embedding places it lower."
+            },
+            "figure": {
+              "src": "/projects/raredx/retrieval-cover.png",
+              "alt": "RareDx retrieves ten records, shortlists five, and asks the model for three ranked entries. An illustrated synthetic test case shows the expected reference record.",
+              "width": 1600,
+              "height": 900,
+              "caption": "RareDx’s candidate counts and an illustration of synthetic test case RMD0052. The graph shows the expected reference record."
+            }
+          },
+          {
+            "id": "structured-output",
+            "title": {
+              "en": "Ranking and presenting the shortlist"
+            },
+            "body": {
+              "en": "I passed the five records to Llama 3.1 8B via Groq and asked for three ranked entries in JSON. The app blends each model score with its retrieval similarity and normalizes scores within the returned list. These values express relative ranking within that list. The candidate restriction is part of the prompt, so I would add validation against the shortlist before displaying a result."
+            }
+          },
+          {
+            "id": "scope",
+            "title": {
+              "en": "What the evaluation measures"
+            },
+            "body": {
+              "en": "The repository includes 100 synthetic queries derived from the same reference collection. The evaluation script compares the expected record with its position in the shortlist and runs with the language model disabled. That setup measures retrieval on in-collection examples. The prototype has no clinical validation."
+            }
+          },
+          {
+            "id": "next",
+            "title": {
+              "en": "What I would verify next"
+            },
+            "body": {
+              "en": "I would build an independent evaluation set and measure vector search, overlap scoring, and language-model reranking separately. That would show which stages help under the same test conditions and where the shortlist misses the expected record."
+            }
+          }
+        ],
+        "github": "https://github.com/Sainath-777/rare-disease-prediction-using-rag",
+        "status": "",
+        "tech": [
+          "Python",
+          "Streamlit",
+          "FAISS",
+          "SentenceTransformers",
+          "Groq (Llama 3.1)",
+          "Langfuse",
+          "RAGAS",
+          "PyMuPDF",
+          "PyVis",
+          "NetworkX",
+          "Plotly",
+          "fpdf2"
+        ],
+        "skills": [
+          "Dense vector retrieval",
+          "Hybrid similarity and term-overlap scoring",
+          "Candidate-constrained prompting",
+          "Confidence score normalization",
+          "XML knowledge base curation",
+          "Semantic caching",
+          "Ranking signal explanations",
+          "Knowledge graph visualization",
+          "Retrieval and faithfulness evaluation"
+        ],
+        "cover": {
+          "src": "/projects/raredx/retrieval-cover.png",
+          "alt": "RareDx retrieves ten records, shortlists five, and asks the model for three ranked entries. An illustrated synthetic test case shows the expected reference record."
+        }
+      },
+      {
+        "slug": "real-time-face-detection",
+        "title": {
+          "en": "Real-time Face Detection"
+        },
+        "category": {
+          "en": "Machine Learning"
+        },
+        "categoryContext": "computer vision",
+        "shortDesc": {
+          "en": "An early computer vision project exploring live webcam face detection. The original source and demo were lost during a system migration."
+        },
+        "description": {
+          "en": "I built this 2022 student prototype to explore face detection on a live camera feed. This archive reconstructs the camera-to-output concept from my earlier project notes."
+        },
+        "caseStudySections": [
+          {
+            "id": "camera-pipeline",
+            "title": {
+              "en": "Conceptual camera workflow"
+            },
+            "body": {
+              "en": "The earlier project notes list OpenCV, YOLOv5, TensorFlow, and NumPy. The illustrated workflow shows how a video frame can be captured, resized for detection, and displayed with a bounding-box overlay."
+            },
+            "figure": {
+              "src": "/projects/face-detection/archive-cover.png",
+              "alt": "Conceptual illustration of the 2022 face-detection prototype. Webcam frames are captured, faces detected, predictions filtered by confidence, and bounding boxes overlaid.",
+              "width": 1600,
+              "height": 900,
+              "caption": "Conceptual webcam pipeline reconstructed from the 2022 project notes."
+            }
+          },
+          {
+            "id": "trade-off",
+            "title": {
+              "en": "Working frame by frame"
+            },
+            "body": {
+              "en": "A smaller input frame reduces the work needed for each inference pass, but can lose detail when a face occupies only a small part of the image. Confidence thresholds provide another control over which detections appear in the overlay."
+            }
+          },
+          {
+            "id": "archive-note",
+            "title": {
+              "en": "Archive note"
+            },
+            "body": {
+              "en": "The original code, demo assets, and evaluation logs were lost during a machine migration before I adopted GitHub. The surviving notes document the detection concept and list attendance as a possible application."
+            }
+          }
+        ],
+        "status": "archived",
+        "tech": [
+          "Python",
+          "OpenCV",
+          "YOLOv5",
+          "TensorFlow",
+          "NumPy"
+        ],
+        "skills": [
+          "Webcam capture",
+          "Real-time video frame processing",
+          "Face detection",
+          "Confidence thresholding",
+          "Bounding-box visualization",
+          "Computer vision prototyping"
+        ],
+        "archiveYear": 2022,
+        "cover": {
+          "src": "/projects/face-detection/archive-cover.png",
+          "alt": "Conceptual illustration of the 2022 face-detection prototype. Webcam frames are captured, faces detected, predictions filtered by confidence, and bounding boxes overlaid."
+        }
+      }
+    ],
+    "tech": {
+      "responsivedesign": {
+        "en": "Responsive Design"
+      },
+      "sportsuix": {
+        "en": "Sports UI/UX"
+      },
+      "sportsuiux": {
+        "en": "Sports UI/UX"
+      },
+      "machinelearning": {
+        "en": "Machine Learning"
+      },
+      "computervision": {
+        "en": "Computer Vision"
+      },
+      "realtimedatabase": {
+        "en": "Realtime Database"
+      },
+      "mobileappdevelopment": {
+        "en": "Mobile App Development"
+      },
+      "cronjobs": {
+        "en": "Cron Jobs"
+      },
+      "randomforest": {
+        "en": "Random Forest"
+      },
+      "pwa": {
+        "en": "PWA"
+      },
+      "lucideicons": {
+        "en": "Lucide Icons"
+      },
+      "framermotion": {
+        "en": "Framer Motion"
+      },
+      "jupyternotebook": {
+        "en": "Jupyter Notebook"
+      },
+      "android": {
+        "en": "Android"
+      },
+      "apachecordova": {
+        "en": "Apache Cordova"
+      },
+      "reactcdn": {
+        "en": "React CDN"
+      }
+    }
+  },
+  "services": {
+    "title": {
+      "en": "Services"
+    },
+    "buttontitle": {
+      "en": "Professional Services"
+    },
+    "subtitle": {
+      "en": "Professional Web Solutions Tailored For You"
+    },
+    "cta": {
+      "en": "Let's Get Started"
+    },
+    "info": {
+      "en": "Learn More"
+    },
+    "include": {
+      "en": "What's included:"
+    },
+    "price": {
+      "en": "Starting Price"
+    },
+    "browse": {
+      "en": "Browse Services"
+    },
+    "consultation": {
+      "en": "Get a new service for your purpose"
+    },
+    "chooseservices": {
+      "en": "Why Choose My Services?"
+    },
+    "chooseservicespara": {
+      "en": "Delivering exceptional value through quality, reliability, and expertise"
+    },
+    "Testimonials": {
+      "en": "Client Testimonials"
+    },
+    "clientsSay": {
+      "en": "What Clients Say"
+    },
+    "clientsSayPara": {
+      "en": "Hear from businesses that have transformed their digital presence with my services"
+    },
+    "transform": {
+      "en": "Ready to Transform Your Digital Presence?"
+    },
+    "transformPara": {
+      "en": "Let's discuss your project and create something amazing together."
+    },
+    "transformProject": {
+      "en": "Start Your Project"
+    },
+    "transformCall": {
+      "en": "Schedule a Call"
+    },
+    "customPricing": {
+      "en": "Custom Pricing"
+    },
+    "contactForQuote": {
+      "en": "Contact us for a quote"
+    },
+    "ui": {
+      "learnMore": {
+        "en": "View Details"
+      },
+      "customScope": {
+        "en": "Custom Scope"
+      },
+      "startingAt": {
+        "en": "Starting at"
+      },
+      "timeline": {
+        "en": "Timeline"
+      },
+      "technologies": {
+        "en": "Core Tech"
+      },
+      "features": {
+        "en": "Key Highlights"
+      },
+      "popular": {
+        "en": "Popular"
+      },
+      "estimate": {
+        "en": "Estimate"
+      },
+      "pricing": {
+        "en": "Pricing"
+      },
+      "quoteOnRequest": {
+        "en": "Quote on Request"
+      }
+    },
+    "form": {
+      "title": {
+        "en": "Request a Quote"
+      },
+      "name": {
+        "en": "Your Name"
+      },
+      "email": {
+        "en": "Your Email"
+      },
+      "phone": {
+        "en": "Your Phone"
+      },
+      "company": {
+        "en": "Your Company"
+      },
+      "message": {
+        "en": "Your Message"
+      },
+      "send_request": {
+        "en": "Sending Request..."
+      },
+      "send": {
+        "en": "Send Request to Developer"
+      },
+      "policy": {
+        "en": "By submitting, you agree to our terms and privacy policy."
+      },
+      "24hr": {
+        "en": "We'll contact you within 24 hours."
+      },
+      "success": {
+        "en": "Your request has been sent successfully to the Developer!"
+      },
+      "sent": {
+        "en": "Successfully Sent!"
+      },
+      "plan": {
+        "en": "Plan"
+      },
+      "error": {
+        "en": "There was an error sending your request. Please try again later."
+      },
+      "placeholders": {
+        "name": {
+          "en": "Enter your name"
+        },
+        "email": {
+          "en": "Enter your email address"
+        },
+        "phone": {
+          "en": "Enter your phone number"
+        },
+        "company": {
+          "en": "Enter your company name"
+        },
+        "message": {
+          "en": "Tell us about your project requirements, timeline, and any specific needs..."
+        }
+      }
+    },
+    "detail": {
+      "premiumService": {
+        "en": "Premium Service"
+      },
+      "startingFrom": {
+        "en": "Starting From"
+      },
+      "deliveryTime": {
+        "en": "Delivery Time"
+      },
+      "quality": {
+        "en": "Quality Guarantee"
+      },
+      "satisfaction": {
+        "en": "Satisfaction"
+      },
+      "startProject": {
+        "en": "Start Your Project"
+      },
+      "learnMore": {
+        "en": "Learn More"
+      },
+      "popular": {
+        "en": "Popular Choice"
+      },
+      "whatYouGet": {
+        "en": "What You'll Get"
+      },
+      "tabs": {
+        "overview": {
+          "en": "Overview"
+        },
+        "features": {
+          "en": "Features"
+        },
+        "deliverables": {
+          "en": "Deliverables"
+        },
+        "technologies": {
+          "en": "Technologies"
+        }
+      },
+      "overview": {
+        "en": "Service Overview"
+      },
+      "techStack": {
+        "en": "Technology Stack"
+      },
+      "techStackItems": {
+        "web-development": [
+          {
+            "name": {
+              "en": "React.js"
+            },
+            "description": {
+              "en": "Modern frontend library for interactive UIs"
+            }
+          },
+          {
+            "name": {
+              "en": "Tailwind CSS"
+            },
+            "description": {
+              "en": "Utility-first CSS framework for rapid design"
+            }
+          },
+          {
+            "name": {
+              "en": "PHP"
+            },
+            "description": {
+              "en": "Server-side scripting for dynamic content"
+            }
+          },
+          {
+            "name": {
+              "en": "MySQL"
+            },
+            "description": {
+              "en": "Relational database for data storage"
+            }
+          }
+        ],
+        "fullstack": [
+          {
+            "name": {
+              "en": "React.js + Node.js"
+            },
+            "description": {
+              "en": "Full JavaScript stack development"
+            }
+          },
+          {
+            "name": {
+              "en": "Express.js"
+            },
+            "description": {
+              "en": "Backend framework for building APIs"
+            }
+          },
+          {
+            "name": {
+              "en": "MongoDB"
+            },
+            "description": {
+              "en": "NoSQL database for flexible data storage"
+            }
+          },
+          {
+            "name": {
+              "en": "REST APIs"
+            },
+            "description": {
+              "en": "Architecture for web services communication"
+            }
+          }
+        ],
+        "cms": [
+          {
+            "name": {
+              "en": "WordPress"
+            },
+            "description": {
+              "en": "Most popular CMS platform"
+            }
+          },
+          {
+            "name": {
+              "en": "Custom Themes"
+            },
+            "description": {
+              "en": "Tailored designs for your brand"
+            }
+          },
+          {
+            "name": {
+              "en": "SEO Plugins"
+            },
+            "description": {
+              "en": "Optimization tools for better ranking"
+            }
+          },
+          {
+            "name": {
+              "en": "Security Plugins"
+            },
+            "description": {
+              "en": "Protection against vulnerabilities"
+            }
+          }
+        ],
+        "custom": [
+          {
+            "name": {
+              "en": "Custom Solutions"
+            },
+            "description": {
+              "en": "Tailored to your specific requirements"
+            }
+          },
+          {
+            "name": {
+              "en": "Scalable Architecture"
+            },
+            "description": {
+              "en": "Grows with your business needs"
+            }
+          },
+          {
+            "name": {
+              "en": "Modern Technologies"
+            },
+            "description": {
+              "en": "Latest frameworks and libraries"
+            }
+          },
+          {
+            "name": {
+              "en": "Long-term Support"
+            },
+            "description": {
+              "en": "Ongoing maintenance and updates"
+            }
+          }
+        ],
+        "maintenance": [
+          {
+            "name": {
+              "en": "Regular Updates"
+            },
+            "description": {
+              "en": "Keep software current and secure"
+            }
+          },
+          {
+            "name": {
+              "en": "Security Monitoring"
+            },
+            "description": {
+              "en": "24/7 protection against threats"
+            }
+          },
+          {
+            "name": {
+              "en": "Performance Optimization"
+            },
+            "description": {
+              "en": "Speed and efficiency improvements"
+            }
+          },
+          {
+            "name": {
+              "en": "Backup Solutions"
+            },
+            "description": {
+              "en": "Data protection and recovery"
+            }
+          }
+        ],
+        "default": [
+          {
+            "name": {
+              "en": "Modern Web Technologies"
+            },
+            "description": {
+              "en": "Latest industry-standard tools"
+            }
+          },
+          {
+            "name": {
+              "en": "Responsive Design"
+            },
+            "description": {
+              "en": "Works on all devices and screen sizes"
+            }
+          },
+          {
+            "name": {
+              "en": "Performance Focus"
+            },
+            "description": {
+              "en": "Fast loading and optimal user experience"
+            }
+          },
+          {
+            "name": {
+              "en": "SEO Best Practices"
+            },
+            "description": {
+              "en": "Optimized for search engines"
+            }
+          }
+        ]
+      },
+      "choosePlan": {
+        "en": "Choose Your Plan"
+      },
+      "completeFeatures": {
+        "en": "Complete Feature List"
+      },
+      "youllReceive": {
+        "en": "What You'll Receive"
+      },
+      "technologiesUsed": {
+        "en": "Technologies Used"
+      },
+      "readyToStart": {
+        "en": "Ready to Get Started?"
+      },
+      "readyDesc": {
+        "en": "Transform your idea into reality with professional development services. Let's create something amazing together."
+      },
+      "startingPrice": {
+        "en": "Starting Price"
+      },
+      "startNow": {
+        "en": "Start Project Now"
+      },
+      "explore": {
+        "en": "Explore Other Services"
+      },
+      "exploreDesc": {
+        "en": "Check out other services that might interest you"
+      },
+      "customPricing": {
+        "en": "Custom Pricing"
+      },
+      "contactForQuote": {
+        "en": "Contact us for a custom quote"
+      },
+      "customPricingShort": {
+        "en": "Custom Quote"
+      },
+      "delivery": {
+        "cms": {
+          "en": "1 or 2 Weeks"
+        },
+        "web": {
+          "en": "2-3 Weeks"
+        },
+        "ui-ux": {
+          "en": "3-5 Weeks"
+        },
+        "fullstack": {
+          "en": "4-6 Weeks"
+        },
+        "pwa": {
+          "en": "4-6 Weeks"
+        },
+        "ecommerce": {
+          "en": "8-14 Weeks"
+        },
+        "modernization": {
+          "en": "12-24 Weeks (project dependent)"
+        },
+        "maintenance": {
+          "en": "Ongoing"
+        },
+        "default": {
+          "en": "2-4 Weeks"
+        }
+      },
+      "notFound": {
+        "en": "Service Not Found"
+      },
+      "notFoundDesc": {
+        "en": "The service you're looking for doesn't exist or has been moved."
+      },
+      "back": {
+        "en": "Back to Services"
+      },
+      "contact": {
+        "en": "Contact for this Service"
+      },
+      "service_come": {
+        "en": "Services Coming Soon"
+      },
+      "service_comePara": {
+        "en": "I'm currently updating my service offerings. Please check back soon or contact me directly for project inquiries."
+      },
+      "contactMe": {
+        "en": "Contact Me"
+      }
+    },
+    "workflow": {
+      "badge": {
+        "en": "Engineered Methodology"
+      },
+      "title": {
+        "en": "How We Turn Ideas Into Resilient Solutions"
+      },
+      "subtitle": {
+        "en": "A clear, structured, and transparent process that keeps you in complete control from day one to launch."
+      },
+      "steps": [
+        {
+          "step": "01",
+          "title": {
+            "en": "Discovery & Architecture"
+          },
+          "description": {
+            "en": "Deep dive into your business goals, target audience, technical specifications, and system roadmap."
+          }
+        },
+        {
+          "step": "02",
+          "title": {
+            "en": "Precision Engineering"
+          },
+          "description": {
+            "en": "Clean, test-driven development using modern frameworks, semantic architecture, and responsive design tokens."
+          }
+        },
+        {
+          "step": "03",
+          "title": {
+            "en": "Performance & Security"
+          },
+          "description": {
+            "en": "Rigorous cross-device QA, Core Web Vitals speed tuning, and comprehensive security hardening."
+          }
+        },
+        {
+          "step": "04",
+          "title": {
+            "en": "Deployment & Handover"
+          },
+          "description": {
+            "en": "Seamless production launch on cloud/VPS, complete source code handover, and ongoing guidance."
+          }
+        }
+      ]
+    },
+    "faqs": {
+      "badge": {
+        "en": "Common Inquiries"
+      },
+      "title": {
+        "en": "Frequently Asked Questions"
+      },
+      "subtitle": {
+        "en": "Clear answers to essential questions about collaboration, code ownership, and delivery."
+      },
+      "items": [
+        {
+          "question": {
+            "en": "What is needed from me to get started?"
+          },
+          "answer": {
+            "en": "An overview of your goals, target audience, and any existing design references. Even if you only have an early idea, we will map out the complete technical requirements together during the discovery call."
+          }
+        },
+        {
+          "question": {
+            "en": "Do I get 100% ownership of the source code?"
+          },
+          "answer": {
+            "en": "Yes, absolutely. Upon completion, full intellectual property and ownership of all repository code, database schemas, and assets are transferred directly to you with zero vendor lock-in."
+          }
+        },
+        {
+          "question": {
+            "en": "How does project pricing and milestone billing work?"
+          },
+          "answer": {
+            "en": "Projects are delivered on clear, transparent milestone deliverables (e.g. deposit, development milestone, and final deployment). Maintenance operates on a predictable monthly retainer with zero hidden fees."
+          }
+        },
+        {
+          "question": {
+            "en": "Do you provide post-launch support and warranty?"
+          },
+          "answer": {
+            "en": "Yes. Every project includes a dedicated complimentary post-launch support period to monitor real-world traffic, resolve edge-case issues, and ensure peak performance."
+          }
+        }
+      ]
+    },
+    "benefits": {
+      "items": [
+        {
+          "icon": "CheckCircle",
+          "title": {
+            "en": "Quality Guarantee"
+          },
+          "description": {
+            "en": "Premium quality work with attention to detail"
+          }
+        },
+        {
+          "icon": "Clock",
+          "title": {
+            "en": "On-Time Delivery"
+          },
+          "description": {
+            "en": "Projects delivered within agreed timelines"
+          }
+        },
+        {
+          "icon": "Shield",
+          "title": {
+            "en": "Secure & Reliable"
+          },
+          "description": {
+            "en": "Enterprise-grade security and reliability"
+          }
+        },
+        {
+          "icon": "Award",
+          "title": {
+            "en": "Industry Best Practices"
+          },
+          "description": {
+            "en": "Following modern development standards"
+          }
+        },
+        {
+          "icon": "Users",
+          "title": {
+            "en": "Client Collaboration"
+          },
+          "description": {
+            "en": "Transparent communication throughout"
+          }
+        },
+        {
+          "icon": "TrendingUp",
+          "title": {
+            "en": "Scalable Solutions"
+          },
+          "description": {
+            "en": "Future-proof and scalable architectures"
+          }
+        }
+      ]
+    },
+    "testimonials": {
+      "items": [
+        {
+          "name": {
+            "en": "Senthuran Mohan"
+          },
+          "role": {
+            "en": "Student"
+          },
+          "content": {
+            "en": "The DocFin Management System significantly simplified the way I manage my academic documents and financial records. Everything is organized in one place, making it easy to track submissions, fees, and important information without relying on paperwork."
+          },
+          "rating": 5
+        },
+        {
+          "name": {
+            "en": "Yogesh Warma Sivakumar"
+          },
+          "role": {
+            "en": "Engineer"
+          },
+          "content": {
+            "en": "The Financial Management System was designed with exceptional attention to detail. Managing income, expenses, and multiple accounts became effortless, and the dashboard provides a clear overview of financial activities. A well-engineered and highly practical solution."
+          },
+          "rating": 5
+        },
+        {
+          "name": {
+            "en": "Mohan Ramasamy"
+          },
+          "role": {
+            "en": "YouTuber"
+          },
+          "content": {
+            "en": "From professional video editing to developing a customized Blog Management System, the quality of work has always been outstanding. The platform made publishing content easier, while the creative support helped improve the overall presentation of my brand."
+          },
+          "rating": 4
+        },
+        {
+          "name": {
+            "en": "Suriya"
+          },
+          "role": {
+            "en": "Founder, Suriya Creative Studio"
+          },
+          "content": {
+            "en": "The studio website exceeded our expectations in both design and functionality. The modern user interface, responsive layout, and attention to detail perfectly represent our brand and services. A highly professional development experience from start to finish."
+          },
+          "rating": 4
+        }
+      ]
+    },
+    "list": [],
+    "prevTestimonial": {
+      "en": "Previous testimonial"
+    },
+    "nextTestimonial": {
+      "en": "Next testimonial"
+    },
+    "goToTestimonial": {
+      "en": "Go to testimonial {index}"
+    }
+  },
+  "experience": {
+    "badge": {
+      "en": "Career Milestones"
+    },
+    "title": {
+      "en": "Experience"
+    },
+    "subtitle": {
+      "en": "My professional journey and growth"
+    },
+    "currentLabel": {
+      "en": "Current"
+    },
+    "role": {
+      "en": "Role"
+    },
+    "projects": {
+      "en": "Projects"
+    },
+    "satisfaction": {
+      "en": "Satisfaction"
+    },
+    "keyHighlights": {
+      "title": {
+        "en": "Key Highlights"
+      }
+    },
+    "highlight1": {
+      "en": "I have worked on diverse projects across multiple domains, collaborating effectively with cross-functional teams to deliver high-quality solutions on time, while continuously learning and adapting to new technologies."
+    },
+    "items": [
+      {
+        "duration": {
+          "en": "2024"
+        },
+        "role": {
+          "en": "Project Team Lead"
+        },
+        "company": {
+          "en": "Doc2U"
+        },
+        "description": {
+          "en": "Led the project team for Doc2U, a teleconsultation platform with appointment booking and role-specific portals for patients, doctors, and administrators."
+        }
+      },
+      {
+        "duration": {
+          "en": "2023"
+        },
+        "role": {
+          "en": "Cloud Computing Intern"
+        },
+        "company": {
+          "en": "Cloud Bees Tech"
+        },
+        "description": {
+          "en": "Worked with cloud environments and wrote Python automation scripts."
+        },
+        "technologies": {
+          "en": "Python, AWS, Azure, Google Cloud"
+        }
+      },
+      {
+        "duration": {
+          "en": "2022"
+        },
+        "role": {
+          "en": "Web Development Intern"
+        },
+        "company": {
+          "en": "EISYSTEMS Services"
+        },
+        "description": {
+          "en": "Gained hands-on experience with HTML and Python web development."
+        },
+        "technologies": {
+          "en": "HTML, Python"
+        }
+      }
+    ]
+  },
+  "achievements": {
+    "title": {
+      "en": "Achievements"
+    },
+    "toptitle": {
+      "en": "Recent Achievements"
+    },
+    "subtitle": {
+      "en": "Recognitions and accomplishments"
+    },
+    "items": []
+  },
+  "contact": {
+    "title": {
+      "en": "Contact Me"
+    },
+    "getInTouch": {
+      "en": "Get In Touch"
+    },
+    "subtitle": {
+      "en": "For AI/ML roles or engineering inquiries, reach out by email."
+    },
+    "selected-services": {
+      "en": "Selected Service"
+    },
+    "contactInfo": {
+      "en": "Contact Information"
+    },
+    "email": {
+      "en": "Email"
+    },
+    "custom-email": {
+      "en": "sainathreddy2126@gmail.com"
+    },
+    "inquiryTitle": {
+      "en": "Hiring and project inquiries"
+    },
+    "inquiryDescription": {
+      "en": "Tell me about the role or project and what you’d like to discuss."
+    },
+    "inquirySubject": {
+      "en": "Portfolio inquiry"
+    },
+    "emailSainath": {
+      "en": "Email Sainath"
+    },
+    "location": {
+      "en": "Location"
+    },
+    "address": {
+      "en": "Hyderabad, India"
+    },
+    "hours": {
+      "en": "Working Hours"
+    },
+    "hoursDetail": {
+      "en": "Mon - Sat, 9AM - 6PM"
+    },
+    "connectWithMe": {
+      "en": "Connect With Me"
+    },
+    "linkedin": {
+      "en": "LinkedIn"
+    },
+    "linkedinLink": {
+      "en": "https://www.linkedin.com/in/sainath-reddy-g-3263b324b/"
+    },
+    "github": {
+      "en": "GitHub"
+    },
+    "githubLink": {
+      "en": "https://github.com/Sainath-777"
+    },
+    "twitter": {
+      "en": "Twitter"
+    },
+    "twitterLink": {
+      "en": ""
+    },
+    "portfolio": {
+      "en": "Portfolio"
+    },
+    "portfolioLink": {
+      "en": "/"
+    },
+    "quickResponse": {
+      "en": "Quick Response"
+    },
+    "typicallyReplies": {
+      "en": "Typically replies within 24 hours"
+    },
+    "sendMessage": {
+      "en": "Send a Message"
+    },
+    "fillOutForm": {
+      "en": "The inquiry form is available for preview. Please use email to reach me."
+    },
+    "regarding": {
+      "en": "Regarding"
+    },
+    "yourName": {
+      "en": "Your Name *"
+    },
+    "emailAddress": {
+      "en": "Email Address *"
+    },
+    "yourMessage": {
+      "en": "Your Message *"
+    },
+    "illGetBack": {
+      "en": "I'll get back to you within 24 hours."
+    },
+    "pleaseTryAgain": {
+      "en": "Please try again or contact via WhatsApp."
+    },
+    "privacyNote": {
+      "en": "Your information is secure. I'll never share your details with anyone else."
+    },
+    "preferQuickChat": {
+      "en": "Prefer a quick chat?"
+    },
+    "whatsappChat": {
+      "en": "Chat on WhatsApp"
+    },
+    "topic": {
+      "en": "Topic:"
+    },
+    "professionalNetworks": {
+      "en": "Professional Networks"
+    },
+    "dispatching": {
+      "en": "Dispatching message..."
+    },
+    "badge": {
+      "en": "Start A Conversation"
+    },
+    "sendButton": {
+      "en": "Form unavailable in preview"
+    },
+    "copyEmail": {
+      "en": "Copy Email"
+    },
+    "emailCopied": {
+      "en": "Copied to clipboard!"
+    },
+    "availability": {
+      "en": "Available for new projects"
+    },
+    "guaranteesTitle": {
+      "en": "Direct Client Guarantees"
+    },
+    "guarantee1Title": {
+      "en": "12–24h Response"
+    },
+    "guarantee1Desc": {
+      "en": "Prompt technical evaluation and consultation."
+    },
+    "guarantee2Title": {
+      "en": "Direct Collaboration"
+    },
+    "guarantee2Desc": {
+      "en": "Direct engineer communication with zero middlemen."
+    },
+    "guarantee3Title": {
+      "en": "Strict Confidentiality"
+    },
+    "guarantee3Desc": {
+      "en": "Your idea and data are kept 100% confidential."
+    },
+    "receiptTitle": {
+      "en": "Inquiry Transmitted Successfully"
+    },
+    "receiptSubtitle": {
+      "en": "Thank you for getting in touch! I have received your project details and will review them promptly."
+    },
+    "sendAnother": {
+      "en": "Send Another Inquiry"
+    },
+    "exploreServices": {
+      "en": "Explore Services"
+    },
+    "projectType": {
+      "en": "Project Category"
+    },
+    "contactDesc": {
+      "en": "Connect directly with me for web engineering, system architecture, and related services."
+    },
+    "turnaroundTime": {
+      "en": "Within 12–24 Hours"
+    },
+    "categories": [
+      {
+        "id": "fullstack",
+        "title": {
+          "en": "Full-Stack Web App"
+        }
+      },
+      {
+        "id": "custom-website",
+        "title": {
+          "en": "Custom Website & CMS"
+        }
+      },
+      {
+        "id": "ecommerce",
+        "title": {
+          "en": "E-Commerce Solution"
+        }
+      },
+      {
+        "id": "api-backend",
+        "title": {
+          "en": "API & Cloud Architecture"
+        }
+      },
+      {
+        "id": "seo-speed",
+        "title": {
+          "en": "Performance & SEO Audit"
+        }
+      },
+      {
+        "id": "maintenance",
+        "title": {
+          "en": "Maintenance & Support"
+        }
+      },
+      {
+        "id": "general",
+        "title": {
+          "en": "General Inquiry"
+        }
+      }
+    ],
+    "generalInquiry": {
+      "en": "General Inquiry"
+    },
+    "rateLimitWait": {
+      "en": "Too many requests. Please wait {seconds} seconds before sending another message."
+    },
+    "rateLimitHourly": {
+      "en": "Hourly submission limit reached. For urgent inquiries, please contact directly via WhatsApp or email."
+    },
+    "botDetected": {
+      "en": "Automated submission detected. Please fill out the form manually."
+    }
+  },
+  "contactForm": {
+    "name": {
+      "en": "Your Name"
+    },
+    "namePlaceholder": {
+      "en": "Enter your name"
+    },
+    "email": {
+      "en": "Your Email"
+    },
+    "emailPlaceholder": {
+      "en": "Enter your email"
+    },
+    "phone": {
+      "en": "Phone / WhatsApp (Optional)"
+    },
+    "phonePlaceholder": {
+      "en": "+91 98765 43210"
+    },
+    "company": {
+      "en": "Company / Organization (Optional)"
+    },
+    "companyPlaceholder": {
+      "en": "e.g. ASU Studio / Startup"
+    },
+    "message": {
+      "en": "Your Message"
+    },
+    "messagePlaceholder": {
+      "en": "Tell us about your project..."
+    },
+    "send": {
+      "en": "Send Message"
+    },
+    "sending": {
+      "en": "Sending..."
+    },
+    "success": {
+      "en": "Message sent successfully!"
+    },
+    "redirect": {
+      "en": "You'll be redirected shortly..."
+    },
+    "error": {
+      "en": "Failed to send message. Please try again."
+    },
+    "tryWhatsapp": {
+      "en": "You can also contact us via WhatsApp."
+    },
+    "whatsapp": {
+      "en": "Contact via WhatsApp"
+    }
+  },
+  "notFound": {
+    "badge": {
+      "en": "Error 404 • Destination Not Found"
+    },
+    "title": {
+      "en": "Lost in the Digital Expanse"
+    },
+    "description": {
+      "en": "The page you are looking for might have been relocated, renamed, or never existed in the first place."
+    },
+    "quickNavTitle": {
+      "en": "Explore Key Portals"
+    },
+    "homeBtn": {
+      "en": "Return Home"
+    },
+    "projectsBtn": {
+      "en": "Explore Projects"
+    },
+    "servicesBtn": {
+      "en": "View Services"
+    },
+    "contactBtn": {
+      "en": "Contact Me"
+    }
+  },
+  "errorPage": {
+    "badge": {
+      "en": "System Alert • Runtime Exception"
+    },
+    "title": {
+      "en": "Something Went Wrong"
+    },
+    "description": {
+      "en": "An unexpected error occurred while rendering this page. You can attempt to refresh the segment or head back to safety."
+    },
+    "digestLabel": {
+      "en": "Error Digest"
+    },
+    "retryBtn": {
+      "en": "Try Again"
+    },
+    "homeBtn": {
+      "en": "Return Home"
+    }
+  }
+}

@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-drift: drift 18s ease-in-out infinite;
+  --animate-pulse-slow: pulseSlow 5s ease-in-out infinite;
+  --animate-contact-sent: contact-sent 240ms ease-out both;
+  --animate-contact-check: contact-check 380ms ease-out 100ms both;
+
+  /* Reference Design Tokens */
+  --color-royal-navy: #021C49;
+  --color-deep-navy: #031334;
+  --color-warm-ivory: #F3E8DC;
+  --color-soft-ivory: #FAF6F0;
+  --color-champagne-gold: #D4B98C;
+  --color-muted-gold: #B99A68;
+
+  @keyframes contact-sent {
+    from {
+      opacity: 0;
+      transform: translateY(8px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes contact-check {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+}
+
+@keyframes float {
+
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+
+  50% {
+    transform: translateY(-10px) rotate(1deg);
+  }
+}
+
+@keyframes drift {
+
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+
+  33% {
+    transform: translate(25px, -20px) scale(1.05);
+  }
+
+  66% {
+    transform: translate(-20px, 15px) scale(0.95);
+  }
+}
+
+@keyframes pulseSlow {
+
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marqueeReverse {
+  0% {
+    transform: translateX(-50%);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* Responsive Skills Marquee Animation Speed (Equal Identical Speed for Both Rows) */
+.skills-marquee {
+  animation: marquee 22s linear infinite;
+}
+
+.skills-marquee-reverse {
+  animation: marqueeReverse 22s linear infinite;
+}
+
+@media (min-width: 768px) {
+  .skills-marquee {
+    animation-duration: 40s;
+  }
+
+  .skills-marquee-reverse {
+    animation-duration: 40s;
+  }
+}
+
+/* =========================================
+   BASE & ROYAL NAVY + WARM IVORY THEME
+   ========================================= */
+:root {
+  --bg-page: #F3E8DC;
+  --bg-page-subtle: #FAF6F0;
+  --bg-surface: #FFFFFF;
+  --bg-surface-elevated: #FAF6F0;
+  --text-primary: #021C49;
+  --text-secondary: #2D3748;
+  --text-muted: #64748B;
+  --primary: #021C49;
+  --primary-hover: #031334;
+  --primary-text: #FFFFFF;
+  --accent-gold: #D4B98C;
+  --accent-gold-muted: #B99A68;
+  --border-subtle: rgba(2, 28, 73, 0.10);
+  --border-card: rgba(2, 28, 73, 0.08);
+  --border-hover: rgba(212, 185, 140, 0.60);
+  --scrollbar-bg: #F3E8DC;
+  --scrollbar-thumb: #D4B98C;
+  --scrollbar-thumb-hover: #B99A68;
+}
+
+html.dark {
+  --bg-page: #031334;
+  --bg-page-subtle: #021C49;
+  --bg-surface: #021C49;
+  --bg-surface-elevated: #06265E;
+  --text-primary: #FAF6F0;
+  --text-secondary: #F3E8DC;
+  --text-muted: #94A3B8;
+  --primary: #D4B98C;
+  --primary-hover: #B99A68;
+  --primary-text: #031334;
+  --accent-gold: #D4B98C;
+  --accent-gold-muted: #B99A68;
+  --border-subtle: rgba(212, 185, 140, 0.15);
+  --border-card: rgba(212, 185, 140, 0.12);
+  --border-hover: rgba(212, 185, 140, 0.45);
+  --scrollbar-bg: #031334;
+  --scrollbar-thumb: #021C49;
+  --scrollbar-thumb-hover: #D4B98C;
+}
+
+html,
+body {
+  overflow-x: clip;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  scroll-behavior: smooth;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+html.dark body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+}
+
+@media (max-width: 768px) {
+
+  html,
+  body {
+    touch-action: pan-y;
+    overscroll-behavior-x: none;
+  }
+}
+
+
+/* =========================================
+   SCROLLBAR (CHAMPAGNE GOLD & NAVY)
+   ========================================= */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--scrollbar-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 9999px;
+  border: 2px solid var(--scrollbar-bg);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+html,
+body {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-bg);
+}
+
+/* =========================================
+   FONTS
+   ========================================= */
+@font-face {
+  font-family: "Recoleta";
+  font-display: swap;
+  src: url("/fonts/English.woff2") format("woff2");
+}
+
+.english-text {
+  font-family: "Recoleta", var(--font-sans);
+}
+
+@font-face {
+  font-family: "MyTamilFont";
+  src: url("/fonts/TamilFont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.tamil-text {
+  font-family: "MyTamilFont", sans-serif;
+}
+
+@font-face {
+  font-family: "tamil-elcot";
+  src: url("/fonts/TamilFont.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.tamil-elcot {
+  font-family: "MyTamilFont", sans-serif;
+  line-height: 1.5;
+}
+
+
+.pointer-overlay {
+  --color-accent: #087e9b;
+}
+
+html.dark .pointer-overlay {
+  --color-accent: #25d9f5;
+}
+
+.pointer-effect {
+  position: absolute;
+  border-radius: 50%;
+  translate: -50% -50%;
+  opacity: 0;
+}
+
+.pointer-effect--ripple {
+  width: 35px;
+  height: 35px;
+  border: 1.5px solid var(--color-accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--color-accent) 65%, transparent);
+}
+
+/* =========================================
+   ACCESSIBILITY
+   ========================================= */
+@media (prefers-reduced-motion: reduce), (hover: none) and (pointer: coarse) {
+  .pointer-overlay {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

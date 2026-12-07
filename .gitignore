@@ -1,5 +1,47 @@
-# Logs
-logs
+# ==============================================================================
+# .gitignore - G Sainath Reddy Portfolio
+# Tech Stack: Next.js 16 (Turbopack) | React 19 | Tailwind CSS | Vitest | Node
+# ==============================================================================
+
+# ------------------------------------------------------------------------------
+# Dependencies
+# ------------------------------------------------------------------------------
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/sdks
+!.yarn/versions
+
+# ------------------------------------------------------------------------------
+# Build & Output Artifacts
+# ------------------------------------------------------------------------------
+/.next/
+/out/
+/build/
+/dist/
+/dist-ssr/
+/.turbo/
+.playwright-mcp/
+*.tsbuildinfo
+next-env.d.ts
+
+# ------------------------------------------------------------------------------
+# Environment Variables & Secrets
+# (Never commit credentials or API keys)
+# ------------------------------------------------------------------------------
+.env*
+
+# Always track example configuration template
+!.env.example
+
+# ------------------------------------------------------------------------------
+# Logs & Debugging
+# ------------------------------------------------------------------------------
+logs/
 *.log
 npm-debug.log*
 yarn-debug.log*
@@ -7,18 +49,85 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
-node_modules
-dist
-dist-ssr
-*.local
+# ------------------------------------------------------------------------------
+# Testing & Code Coverage
+# ------------------------------------------------------------------------------
+/coverage/
+/.nyc_output/
+/.vitest/
 
-# Editor directories and files
+# ------------------------------------------------------------------------------
+# Deployment & Hosting Platforms
+# ------------------------------------------------------------------------------
+/.vercel/
+/.netlify/
+/.serverless/
+
+# ------------------------------------------------------------------------------
+# Python (Optimization & Media Processing Scripts)
+# ------------------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*$py.class
+/.venv/
+/venv/
+/env/
+
+# ------------------------------------------------------------------------------
+# IDE & Code Editor Artifacts
+# ------------------------------------------------------------------------------
 .vscode/*
 !.vscode/extensions.json
-.idea
-.DS_Store
+!.vscode/settings.json
+!.vscode/launch.json
+.idea/
+*.sublime-project
+*.sublime-workspace
 *.suo
 *.ntvs*
 *.njsproj
 *.sln
 *.sw?
+*.swp
+*.swo
+
+# ------------------------------------------------------------------------------
+# Operating System Files
+# ------------------------------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+ehthumbs_vista.db
+[Dd]esktop.ini
+$RECYCLE.BIN/
+*.lnk
+
+# Linux
+*~
+.fuse_hidden*
+.directory
+.Trash-*
+
+# ------------------------------------------------------------------------------
+# Temporary, Cache & Backup Files
+# ------------------------------------------------------------------------------
+*.bak
+*.tmp
+*.temp
+
+# ------------------------------------------------------------------------------
+# Internal Audits & Private Review Reports
+# ------------------------------------------------------------------------------
+AUDIT_REPORT.md
+*AUDIT*.md
+*.md
+!/README.md

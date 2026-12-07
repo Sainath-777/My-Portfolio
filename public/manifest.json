@@ -1,0 +1,9 @@
+{
+  "name": "G Sainath Reddy",
+  "short_name": "G Sainath Reddy",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3E8DC",
+  "theme_color": "#031334",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}
