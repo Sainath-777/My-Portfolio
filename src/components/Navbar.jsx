@@ -15,8 +15,7 @@ import {
   Briefcase,
 
   Mail,
-
-
+  Terminal,
   Menu,
   X,
   Sun,
@@ -148,6 +147,7 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
     { to: "/#skills", label: txt("nav.skills"), icon: Code2 },
     { to: "/#experience", label: txt("nav.experience"), icon: Briefcase },
     { to: "/#education", label: txt("nav.education"), icon: GraduationCap },
+    { to: "/terminal", label: "Terminal", icon: Terminal },
     { to: "/contact", label: txt("nav.contact"), icon: Mail }
   ];
 

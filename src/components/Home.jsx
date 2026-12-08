@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { ArrowDown, ChevronRight, FileText, Terminal } from "lucide-react";
 import useT from "../i18n/useT";
 
@@ -95,6 +96,9 @@ export default function Home() {
             <a href="/Sainath_Resume.pdf" className="inline-flex min-h-11 items-center gap-2 rounded-lg px-4 font-semibold underline underline-offset-4">
               <FileText size={16} aria-hidden="true" /> {txt("home.resume")}
             </a>
+            <Link href="/terminal" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-royal-navy/15 bg-soft-ivory px-4 font-mono text-sm font-semibold text-royal-navy hover:border-muted-gold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-royal-navy dark:border-champagne-gold/25 dark:bg-deep-navy dark:text-champagne-gold dark:hover:border-champagne-gold dark:focus-visible:outline-champagne-gold">
+              <Terminal size={15} aria-hidden="true" /> Terminal
+            </Link>
           </div>
         </div>
       </div>

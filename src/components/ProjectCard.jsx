@@ -1,8 +1,10 @@
 "use client";
 
+import { useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, ExternalLink, Github } from "lucide-react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import useT from "../i18n/useT";
 
 const imageSizes = {
@@ -14,8 +16,25 @@ const imageSizes = {
 
 const dateFormat = new Intl.DateTimeFormat("en-US", { month: "short", year: "numeric", timeZone: "UTC" });
 
+const subscribeNoop = () => () => {};
+const useIsHydrated = () => useSyncExternalStore(subscribeNoop, () => true, () => false);
+
 export default function ProjectCard({ project, viewMode = "grid", showExternalLinks = true }) {
   const txt = useT();
+  const cardRef = useRef(null);
+  const isHydrated = useIsHydrated();
+  const prefersReducedMotion = useReducedMotion();
+  const shouldAnimate = isHydrated && prefersReducedMotion === false;
+  const { scrollYProgress } = useScroll({
+    target: cardRef,
+    offset: ["start end", "end start"],
+  });
+
+  const y = useTransform(scrollYProgress, [0, 0.28, 0.72, 1], [44, 0, 0, -28]);
+  const scale = useTransform(scrollYProgress, [0, 0.28, 0.72, 1], [0.88, 1, 1, 0.9]);
+  const rotateX = useTransform(scrollYProgress, [0, 0.28, 0.72, 1], [6, 0, 0, -4.5]);
+  const opacity = useTransform(scrollYProgress, [0, 0.24, 0.76, 1], [0.2, 1, 1, 0.24]);
+
   if (!project) return null;
 
   const { slug, cover, image, date, archiveYear, github, categoryContext } = project;
@@ -37,7 +56,21 @@ export default function ProjectCard({ project, viewMode = "grid", showExternalLi
     : list && imageSrc ? "md:flex-row md:items-center" : "";
 
   return (
-    <article className={"group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#021C49]/15 bg-white hover:border-[#B99A68] focus-within:border-[#B99A68] motion-safe:transition-colors dark:border-[#D4B98C]/25 dark:bg-[#021C49] dark:hover:border-[#D4B98C] dark:focus-within:border-[#D4B98C] " + layout}>
+    <motion.article
+      ref={cardRef}
+      style={
+        shouldAnimate
+          ? {
+              transformPerspective: 1100,
+              y,
+              scale,
+              rotateX,
+              opacity,
+            }
+          : undefined
+      }
+      className={"group relative flex min-w-0 flex-col overflow-hidden rounded-2xl border border-[#021C49]/15 bg-white hover:border-[#B99A68] focus-within:border-[#B99A68] motion-safe:transition-colors motion-safe:will-change-transform dark:border-[#D4B98C]/25 dark:bg-[#021C49] dark:hover:border-[#D4B98C] dark:focus-within:border-[#D4B98C] " + layout}
+    >
       {imageSrc && (
         <div className={"relative aspect-video w-full shrink-0 overflow-hidden bg-[#FAF6F0] " +
           (list ? "md:m-4 md:w-56 md:rounded-lg" : "border-b border-[#021C49]/10 dark:border-[#D4B98C]/20") +
@@ -94,6 +127,6 @@ export default function ProjectCard({ project, viewMode = "grid", showExternalLi
           )}
         </div>
       </div>
-    </article>
+    </motion.article>
   );
 }

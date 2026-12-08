@@ -19,7 +19,8 @@ import {
   GraduationCap,
   Trophy,
   Wrench,
-  Clock
+  Clock,
+  Terminal
 } from "lucide-react";
 import FooterClock from "./FooterClock";
 
@@ -33,6 +34,7 @@ export default function Footer() {
     { label: txt("nav.skills"), to: "/#skills", icon: Code2 },
     { label: txt("nav.experience"), to: "/#experience", icon: Briefcase },
     { label: txt("nav.education"), to: "/#education", icon: GraduationCap },
+    { label: "Terminal", to: "/terminal", icon: Terminal },
     { label: txt("nav.contact"), to: "/contact", icon: MessageSquare },
   ];
 

@@ -85,6 +85,7 @@ export function getCanonicalPath(pathname) {
   const clean = decoded.length > 1 ? decoded.replace(/\/$/, "") : decoded;
 
   if (clean === "/projects" || clean === "/திட்டங்கள்") return "/projects";
+  if (clean === "/terminal") return "/terminal";
   if (clean === "/services" || clean === "/சேவைகள்") return "/services";
   if (clean === "/contact" || clean === "/தொடர்பு") return "/contact";
   if (clean === "/" || clean === "") return "/";

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import content from "../i18n/content.json";
@@ -44,16 +44,31 @@ const itemVariants = {
   },
 };
 
+const reducedContainerVariants = {
+  hidden: { opacity: 1 },
+  show: { opacity: 1 },
+};
+
+const reducedItemVariants = {
+  hidden: { opacity: 1, y: 0, scale: 1 },
+  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0 } },
+};
+
 /**
  * Recreates the v1 animated 8-column skill tile grid with full-color
  * brand icons, staggered scroll reveal, and hover lift/scale motion.
  */
+const subscribeNoop = () => () => {};
+const useIsHydrated = () => useSyncExternalStore(subscribeNoop, () => true, () => false);
+
 export default function Skills() {
   const txt = useT();
 
   const skillsRef = useRef(null);
-  const inView = useInView(skillsRef, { once: true, margin: "-80px" });
+  const inView = useInView(skillsRef, { once: true, margin: "-40px" });
+  const isHydrated = useIsHydrated();
   const prefersReducedMotion = useReducedMotion();
+  const shouldReduceMotion = isHydrated && Boolean(prefersReducedMotion);
 
   const skills = content.skills.skillList;
   if (!Array.isArray(skills) || skills.length === 0) return null;
@@ -80,9 +95,9 @@ export default function Skills() {
 
       <motion.ul
         role="list"
-        variants={prefersReducedMotion ? undefined : containerVariants}
-        initial={prefersReducedMotion ? false : "hidden"}
-        animate={prefersReducedMotion ? undefined : inView ? "show" : "hidden"}
+        variants={shouldReduceMotion ? reducedContainerVariants : containerVariants}
+        initial={shouldReduceMotion ? false : "hidden"}
+        animate={shouldReduceMotion ? "show" : inView ? "show" : "hidden"}
         className="grid grid-cols-3 gap-3.5 sm:grid-cols-4 sm:gap-4 md:grid-cols-6 lg:grid-cols-8"
       >
         {skills.map(({ name, focus, desc }) => {
@@ -96,11 +111,11 @@ export default function Skills() {
           return (
             <motion.li
               key={enName}
-              variants={prefersReducedMotion ? undefined : itemVariants}
-              whileHover={prefersReducedMotion ? undefined : { y: -6, scale: 1.05 }}
-              transition={{ type: "spring", stiffness: 360, damping: 24 }}
+              variants={shouldReduceMotion ? reducedItemVariants : itemVariants}
+              whileHover={shouldReduceMotion ? undefined : { y: -6, scale: 1.05 }}
+              transition={shouldReduceMotion ? { duration: 0 } : { type: "spring", stiffness: 360, damping: 24 }}
               title={titleHint}
-              className="group flex cursor-default flex-col items-center justify-center rounded-xl border border-royal-navy/10 bg-white p-4 shadow-sm transition-colors hover:border-muted-gold dark:border-champagne-gold/20 dark:bg-royal-navy dark:hover:border-champagne-gold"
+              className="group flex cursor-default flex-col items-center justify-center rounded-xl border border-royal-navy/10 bg-white p-4 shadow-sm transition-[border-color,box-shadow] hover:border-muted-gold hover:shadow-md dark:border-champagne-gold/20 dark:bg-royal-navy dark:hover:border-champagne-gold dark:hover:shadow-champagne-gold/10"
             >
               {enName === "Pinecone" ? (
                 <svg
