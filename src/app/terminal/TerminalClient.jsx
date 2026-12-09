@@ -30,9 +30,9 @@ function TerminalBlock({ block, onRunCommand, onCopyEmail, copiedEmail }) {
     case "heading":
       return (
         <div className="space-y-0.5">
-          <div className="font-semibold text-royal-navy dark:text-champagne-gold">{block.title}</div>
+          <div className="font-semibold text-champagne-gold dark:text-royal-navy">{block.title}</div>
           {block.subtitle && (
-            <div className="text-xs text-royal-navy/75 dark:text-soft-ivory/75">{block.subtitle}</div>
+            <div className="text-xs text-soft-ivory/75 dark:text-royal-navy/75">{block.subtitle}</div>
           )}
         </div>
       );
@@ -40,24 +40,24 @@ function TerminalBlock({ block, onRunCommand, onCopyEmail, copiedEmail }) {
     case "text": {
       const toneClass =
         block.tone === "error"
-          ? "text-red-700 dark:text-red-300"
+          ? "text-red-300 dark:text-red-700"
           : block.tone === "accent"
-            ? "text-muted-gold dark:text-champagne-gold"
+            ? "text-champagne-gold dark:text-muted-gold"
             : block.tone === "muted"
-              ? "text-royal-navy/70 dark:text-soft-ivory/70"
-              : "text-royal-navy/90 dark:text-soft-ivory/90";
+              ? "text-soft-ivory/70 dark:text-royal-navy/70"
+              : "text-soft-ivory/90 dark:text-royal-navy/90";
       return <p className={`leading-relaxed ${toneClass}`}>{block.text}</p>;
     }
 
     case "keyValue":
       return (
         <div className="space-y-1.5">
-          {block.title && <div className="font-semibold text-royal-navy dark:text-champagne-gold">{block.title}</div>}
+          {block.title && <div className="font-semibold text-champagne-gold dark:text-royal-navy">{block.title}</div>}
           <dl className="grid gap-1 sm:grid-cols-[minmax(11rem,auto)_1fr] sm:gap-x-4">
             {block.entries.map((entry) => (
               <div key={entry.key} className="contents">
-                <dt className="font-semibold text-muted-gold dark:text-champagne-gold">{entry.key}</dt>
-                <dd className="text-royal-navy/85 dark:text-soft-ivory/85">{entry.value}</dd>
+                <dt className="font-semibold text-champagne-gold dark:text-muted-gold">{entry.key}</dt>
+                <dd className="text-soft-ivory/85 dark:text-royal-navy/85">{entry.value}</dd>
               </div>
             ))}
           </dl>
@@ -67,8 +67,8 @@ function TerminalBlock({ block, onRunCommand, onCopyEmail, copiedEmail }) {
     case "list":
       return (
         <div className="space-y-1">
-          {block.title && <div className="font-semibold text-royal-navy dark:text-champagne-gold">{block.title}</div>}
-          <ul className="space-y-0.5 text-royal-navy/85 dark:text-soft-ivory/85">
+          {block.title && <div className="font-semibold text-champagne-gold dark:text-royal-navy">{block.title}</div>}
+          <ul className="space-y-0.5 text-soft-ivory/85 dark:text-royal-navy/85">
             {block.items.map((item, idx) => (
               <li key={idx}>{item}</li>
             ))}
@@ -79,23 +79,23 @@ function TerminalBlock({ block, onRunCommand, onCopyEmail, copiedEmail }) {
     case "projects":
       return (
         <div className="space-y-2">
-          {block.title && <div className="font-semibold text-royal-navy dark:text-champagne-gold">{block.title}</div>}
+          {block.title && <div className="font-semibold text-champagne-gold dark:text-royal-navy">{block.title}</div>}
           <div className="space-y-2">
             {block.items.map((project) => (
               <div
                 key={project.slug}
-                className="flex flex-col gap-1 rounded-lg border border-royal-navy/10 bg-soft-ivory/70 p-2.5 dark:border-champagne-gold/20 dark:bg-deep-navy/70 sm:flex-row sm:items-center sm:justify-between"
+                className="flex flex-col gap-1 rounded-lg border border-champagne-gold/20 bg-deep-navy/70 p-2.5 dark:border-royal-navy/10 dark:bg-soft-ivory/70 sm:flex-row sm:items-center sm:justify-between"
               >
                 <div className="min-w-0">
-                  <div className="font-semibold text-royal-navy dark:text-soft-ivory">{project.title}</div>
-                  <div className="text-xs text-royal-navy/75 dark:text-soft-ivory/75">
+                  <div className="font-semibold text-soft-ivory dark:text-royal-navy">{project.title}</div>
+                  <div className="text-xs text-soft-ivory/75 dark:text-royal-navy/75">
                     {project.category} · {project.shortDesc}
                   </div>
                 </div>
                 <button
                   type="button"
                   onClick={() => onRunCommand(`project ${project.slug}`)}
-                  className="shrink-0 self-start rounded-md border border-royal-navy/15 px-2.5 py-1 text-xs font-semibold text-royal-navy hover:border-muted-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-navy dark:border-champagne-gold/30 dark:text-champagne-gold dark:hover:border-champagne-gold dark:focus-visible:outline-champagne-gold sm:self-center cursor-pointer"
+                  className="shrink-0 self-start rounded-md border border-champagne-gold/30 px-2.5 py-1 text-xs font-semibold text-champagne-gold hover:border-champagne-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold dark:border-royal-navy/15 dark:text-royal-navy dark:hover:border-muted-gold dark:focus-visible:outline-royal-navy sm:self-center cursor-pointer"
                 >
                   project {project.slug}
                 </button>
@@ -108,12 +108,12 @@ function TerminalBlock({ block, onRunCommand, onCopyEmail, copiedEmail }) {
     case "badges":
       return (
         <div className="space-y-1.5">
-          {block.title && <div className="font-semibold text-royal-navy dark:text-champagne-gold">{block.title}</div>}
+          {block.title && <div className="font-semibold text-champagne-gold dark:text-royal-navy">{block.title}</div>}
           <div className="flex flex-wrap gap-1.5">
             {block.items.map((item) => (
               <span
                 key={item}
-                className="rounded-md border border-royal-navy/15 bg-soft-ivory px-2 py-0.5 text-xs font-medium text-royal-navy dark:border-champagne-gold/25 dark:bg-deep-navy dark:text-soft-ivory"
+                className="rounded-md border border-champagne-gold/25 bg-deep-navy px-2 py-0.5 text-xs font-medium text-soft-ivory dark:border-royal-navy/15 dark:bg-soft-ivory dark:text-royal-navy"
               >
                 {item}
               </span>
@@ -125,13 +125,13 @@ function TerminalBlock({ block, onRunCommand, onCopyEmail, copiedEmail }) {
     case "timeline":
       return (
         <div className="space-y-2">
-          {block.title && <div className="font-semibold text-royal-navy dark:text-champagne-gold">{block.title}</div>}
+          {block.title && <div className="font-semibold text-champagne-gold dark:text-royal-navy">{block.title}</div>}
           <div className="space-y-2">
             {block.items.map((item, idx) => (
               <div key={idx} className="space-y-0.5 border-l-2 border-champagne-gold/60 pl-3">
-                <div className="text-xs font-semibold text-muted-gold dark:text-champagne-gold">{item.period}</div>
-                <div className="font-semibold text-royal-navy dark:text-soft-ivory">{item.heading}</div>
-                <div className="text-xs text-royal-navy/80 dark:text-soft-ivory/80">{item.detail}</div>
+                <div className="text-xs font-semibold text-champagne-gold dark:text-muted-gold">{item.period}</div>
+                <div className="font-semibold text-soft-ivory dark:text-royal-navy">{item.heading}</div>
+                <div className="text-xs text-soft-ivory/80 dark:text-royal-navy/80">{item.detail}</div>
               </div>
             ))}
           </div>
@@ -142,22 +142,22 @@ function TerminalBlock({ block, onRunCommand, onCopyEmail, copiedEmail }) {
       return (
         <div className="space-y-2">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="font-semibold text-royal-navy dark:text-champagne-gold">Email:</span>
-            <a href={`mailto:${block.email}`} className="underline underline-offset-4">
+            <span className="font-semibold text-champagne-gold dark:text-royal-navy">Email:</span>
+            <a href={`mailto:${block.email}`} className="text-soft-ivory underline underline-offset-4 dark:text-royal-navy">
               {block.email}
             </a>
             <button
               type="button"
               onClick={() => onCopyEmail(block.email)}
-              className="inline-flex items-center gap-1 rounded-md border border-royal-navy/15 px-2 py-0.5 text-xs font-semibold hover:border-muted-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-navy dark:border-champagne-gold/30 dark:text-champagne-gold dark:focus-visible:outline-champagne-gold cursor-pointer"
+              className="inline-flex items-center gap-1 rounded-md border border-champagne-gold/30 px-2 py-0.5 text-xs font-semibold text-champagne-gold hover:border-champagne-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold dark:border-royal-navy/15 dark:text-royal-navy dark:hover:border-muted-gold dark:focus-visible:outline-royal-navy cursor-pointer"
             >
               {copiedEmail ? <Check size={12} aria-hidden="true" /> : <Copy size={12} aria-hidden="true" />}
               {copiedEmail ? "Copied" : "Copy"}
             </button>
           </div>
           {block.location && (
-            <div className="text-royal-navy/85 dark:text-soft-ivory/85">
-              <span className="font-semibold text-royal-navy dark:text-champagne-gold">Location:</span> {block.location}
+            <div className="text-soft-ivory/85 dark:text-royal-navy/85">
+              <span className="font-semibold text-champagne-gold dark:text-royal-navy">Location:</span> {block.location}
             </div>
           )}
           <div className="flex flex-wrap gap-3 pt-1">
@@ -168,7 +168,7 @@ function TerminalBlock({ block, onRunCommand, onCopyEmail, copiedEmail }) {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs font-semibold underline underline-offset-4 hover:text-muted-gold dark:hover:text-champagne-gold"
+                  className="text-xs font-semibold text-soft-ivory underline underline-offset-4 hover:text-champagne-gold dark:text-royal-navy dark:hover:text-muted-gold"
                 >
                   {link.label} ↗
                 </a>
@@ -176,7 +176,7 @@ function TerminalBlock({ block, onRunCommand, onCopyEmail, copiedEmail }) {
                 <Link
                   key={link.label}
                   href={link.href}
-                  className="text-xs font-semibold underline underline-offset-4 hover:text-muted-gold dark:hover:text-champagne-gold"
+                  className="text-xs font-semibold text-soft-ivory underline underline-offset-4 hover:text-champagne-gold dark:text-royal-navy dark:hover:text-muted-gold"
                 >
                   {link.label}
                 </Link>
@@ -196,7 +196,7 @@ function TerminalBlock({ block, onRunCommand, onCopyEmail, copiedEmail }) {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-xs font-semibold underline underline-offset-4 hover:text-muted-gold dark:hover:text-champagne-gold"
+                className="text-xs font-semibold text-soft-ivory underline underline-offset-4 hover:text-champagne-gold dark:text-royal-navy dark:hover:text-muted-gold"
               >
                 {link.label} ↗
               </a>
@@ -204,7 +204,7 @@ function TerminalBlock({ block, onRunCommand, onCopyEmail, copiedEmail }) {
               <Link
                 key={link.label}
                 href={link.href}
-                className="text-xs font-semibold underline underline-offset-4 hover:text-muted-gold dark:hover:text-champagne-gold"
+                className="text-xs font-semibold text-soft-ivory underline underline-offset-4 hover:text-champagne-gold dark:text-royal-navy dark:hover:text-muted-gold"
               >
                 {link.label}
               </Link>
@@ -367,14 +367,14 @@ export default function TerminalClient() {
         <section
           aria-label="Interactive developer terminal"
           onClick={() => inputRef.current?.focus()}
-          className={`flex flex-col overflow-hidden rounded-2xl border border-royal-navy/15 bg-white shadow-xl dark:border-champagne-gold/25 dark:bg-royal-navy ${
+          className={`flex flex-col overflow-hidden rounded-2xl border border-champagne-gold/25 bg-royal-navy text-soft-ivory shadow-xl dark:border-royal-navy/15 dark:bg-white dark:text-royal-navy ${
             fullWindow ? "flex-1 min-h-[calc(100dvh-2rem)]" : "h-[28rem] sm:h-[32rem]"
           }`}
         >
           {/* Window Chrome */}
-          <div className="flex min-h-11 items-center justify-between gap-2 border-b border-royal-navy/10 bg-soft-ivory px-3.5 py-2 font-mono text-xs text-royal-navy/80 dark:border-champagne-gold/20 dark:bg-deep-navy dark:text-soft-ivory/80 sm:px-5">
+          <div className="flex min-h-11 items-center justify-between gap-2 border-b border-champagne-gold/20 bg-deep-navy px-3.5 py-2 font-mono text-xs text-soft-ivory/80 dark:border-royal-navy/10 dark:bg-soft-ivory dark:text-royal-navy/80 sm:px-5">
             <div className="flex shrink-0 items-center gap-1.5">
-              <span className="size-2.5 rounded-full bg-royal-navy/50 dark:bg-soft-ivory/50" aria-hidden="true" />
+              <span className="size-2.5 rounded-full bg-soft-ivory/50 dark:bg-royal-navy/50" aria-hidden="true" />
               <button
                 type="button"
                 onClick={(e) => {
@@ -383,7 +383,7 @@ export default function TerminalClient() {
                 }}
                 aria-label="Minimize terminal"
                 title="Minimize terminal"
-                className="size-2.5 rounded-full bg-muted-gold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-navy"
+                className="size-2.5 rounded-full bg-muted-gold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold dark:focus-visible:outline-royal-navy"
               />
               <button
                 type="button"
@@ -393,7 +393,7 @@ export default function TerminalClient() {
                 }}
                 aria-label={fullWindow ? "Restore terminal window" : "Expand terminal to full window"}
                 title={fullWindow ? "Restore terminal window" : "Expand terminal to full window"}
-                className="size-2.5 rounded-full bg-champagne-gold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-navy"
+                className="size-2.5 rounded-full bg-champagne-gold cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold dark:focus-visible:outline-royal-navy"
               />
             </div>
 
@@ -407,7 +407,7 @@ export default function TerminalClient() {
                   execute("reset");
                   inputRef.current?.focus();
                 }}
-                className="inline-flex items-center gap-1 rounded-md border border-royal-navy/15 px-2 py-1 text-[11px] font-semibold hover:border-muted-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-navy dark:border-champagne-gold/25 dark:hover:border-champagne-gold dark:focus-visible:outline-champagne-gold cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-md border border-champagne-gold/25 px-2 py-1 text-[11px] font-semibold hover:border-champagne-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold dark:border-royal-navy/15 dark:hover:border-muted-gold dark:focus-visible:outline-royal-navy cursor-pointer"
                 aria-label="Reset terminal"
               >
                 <RotateCcw size={12} aria-hidden="true" />
@@ -420,7 +420,7 @@ export default function TerminalClient() {
                   setFullWindow((v) => !v);
                   inputRef.current?.focus();
                 }}
-                className="inline-flex items-center gap-1 rounded-md border border-royal-navy/15 px-2 py-1 text-[11px] font-semibold hover:border-muted-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-royal-navy dark:border-champagne-gold/25 dark:hover:border-champagne-gold dark:focus-visible:outline-champagne-gold cursor-pointer"
+                className="inline-flex items-center gap-1 rounded-md border border-champagne-gold/25 px-2 py-1 text-[11px] font-semibold hover:border-champagne-gold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne-gold dark:border-royal-navy/15 dark:hover:border-muted-gold dark:focus-visible:outline-royal-navy cursor-pointer"
                 aria-label={fullWindow ? "Exit full window" : "Full window"}
               >
                 {fullWindow ? <Minimize2 size={12} aria-hidden="true" /> : <Maximize2 size={12} aria-hidden="true" />}
@@ -439,8 +439,8 @@ export default function TerminalClient() {
             {entries.map((entry) => (
               <div key={entry.id} className="space-y-2">
                 {entry.command && (
-                  <div className="flex items-center gap-2 font-semibold text-royal-navy dark:text-soft-ivory">
-                    <span className="text-muted-gold dark:text-champagne-gold">➜ ~</span>
+                  <div className="flex items-center gap-2 font-semibold text-soft-ivory dark:text-royal-navy">
+                    <span className="text-champagne-gold dark:text-muted-gold">➜ ~</span>
                     <span>{entry.command}</span>
                   </div>
                 )}
@@ -465,9 +465,9 @@ export default function TerminalClient() {
           {/* Command Prompt Input */}
           <form
             onSubmit={handleSubmit}
-            className="flex items-center gap-2 border-t border-royal-navy/10 bg-soft-ivory/60 px-4 py-3 font-mono text-xs dark:border-champagne-gold/20 dark:bg-deep-navy/60 sm:px-5 sm:text-sm"
+            className="flex items-center gap-2 border-t border-champagne-gold/20 bg-deep-navy/60 px-4 py-3 font-mono text-xs dark:border-royal-navy/10 dark:bg-soft-ivory/60 sm:px-5 sm:text-sm"
           >
-            <span className="shrink-0 font-semibold text-muted-gold dark:text-champagne-gold" aria-hidden="true">
+            <span className="shrink-0 font-semibold text-champagne-gold dark:text-muted-gold" aria-hidden="true">
               ➜ ~
             </span>
             <input
@@ -481,7 +481,7 @@ export default function TerminalClient() {
               autoCapitalize="off"
               autoComplete="off"
               spellCheck={false}
-              className="min-w-0 flex-1 bg-transparent text-royal-navy placeholder:text-royal-navy/50 focus:outline-none dark:text-soft-ivory dark:placeholder:text-soft-ivory/50"
+              className="min-w-0 flex-1 bg-transparent text-soft-ivory placeholder:text-soft-ivory/50 focus:outline-none dark:text-royal-navy dark:placeholder:text-royal-navy/50"
             />
           </form>
         </section>
