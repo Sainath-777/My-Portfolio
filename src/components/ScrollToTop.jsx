@@ -1,28 +1,13 @@
 "use client";
 
-import { useEffect, useState, useRef } from "react";
-import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUp } from "lucide-react";
-import { getCanonicalPath } from "../lib/slugs";
 import useT from "../i18n/useT";
 
 export default function ScrollToTop() {
   const txt = useT();
-  const pathname = usePathname();
   const [visible, setVisible] = useState(false);
-  const prevCanonicalRef = useRef(getCanonicalPath(pathname));
-
-  // Scroll to top ONLY on genuine route change (not on language alias switch of same page)
-  useEffect(() => {
-    const currentCanonical = getCanonicalPath(pathname);
-    if (prevCanonicalRef.current !== currentCanonical) {
-      prevCanonicalRef.current = currentCanonical;
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-    }
-  }, [pathname]);
 
   // Track scroll position to show/hide sticky floating button
   useEffect(() => {

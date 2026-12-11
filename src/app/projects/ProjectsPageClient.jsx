@@ -37,61 +37,26 @@ export default function ProjectsPage() {
   const txt = useT();
   const reduceMotion = useReducedMotion();
 
-  // Force scroll to top on page load
-  useEffect(() => {
-    const forceScrollToTop = () => {
-      window.scrollTo(0, 0);
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-    };
-
-    forceScrollToTop();
-    const timeout1 = setTimeout(forceScrollToTop, 0);
-    const timeout2 = setTimeout(forceScrollToTop, 50);
-    const timeout3 = setTimeout(forceScrollToTop, 100);
-
-    return () => {
-      clearTimeout(timeout1);
-      clearTimeout(timeout2);
-      clearTimeout(timeout3);
-    };
-  }, []);
-
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
-  const [sortBy, setSortBy] = useState("newest");
+  const [sortBy, setSortBy] = useState("recommended");
   const [viewMode, setViewMode] = useState("grid");
   const [page, setPage] = useState(1);
 
   const filteredProjects = useMemo(() => {
     const query = search.trim().toLowerCase();
-    return projects
-      .filter(project => {
-        const group = projectCategory(project);
-        if (category !== "All" && group !== category) return false;
-        const fields = [project.title, project.description, project.shortDesc, group, project.categoryContext];
-        return fields.some(field => (field?.en || field || "").toLowerCase().includes(query));
-      })
-      .sort((a, b) => {
-        switch (sortBy) {
-          case "newest":
-            return new Date(b.date || 0) - new Date(a.date || 0);
-          case "oldest":
-            return new Date(a.date || 0) - new Date(b.date || 0);
-          case "featured":
-            return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
-          case "name-asc":
-            const titleA = typeof a.title === 'object' ? a.title.en : a.title;
-            const titleB = typeof b.title === 'object' ? b.title.en : b.title;
-            return titleA.localeCompare(titleB);
-          case "name-desc":
-            const titleA2 = typeof a.title === 'object' ? a.title.en : a.title;
-            const titleB2 = typeof b.title === 'object' ? b.title.en : b.title;
-            return titleB2.localeCompare(titleA2);
-          default:
-            return 0;
-        }
-      });
+    const matches = projects.filter(project => {
+      const group = projectCategory(project);
+      if (category !== "All" && group !== category) return false;
+      const fields = [project.title, project.description, project.shortDesc, group, project.categoryContext];
+      return fields.some(field => (field?.en || field || "").toLowerCase().includes(query));
+    });
+    if (sortBy === "recommended") return matches;
+
+    const direction = sortBy === "name-asc" ? 1 : -1;
+    return matches.sort((a, b) =>
+      direction * (a.title.en ?? a.title).localeCompare(b.title.en ?? b.title, "en")
+    );
   }, [search, category, sortBy]);
 
   const totalPages = Math.max(1, Math.ceil(filteredProjects.length / ITEMS_PER_PAGE));
@@ -107,14 +72,12 @@ export default function ProjectsPage() {
   // Auto Scroll Function for Pagination
   const handlePageChange = (newPage) => {
     setPage(newPage);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0 });
   };
 
   const categories = [["All", projects.length], ...categoryCounts];
   const sortOptions = [
-    { key: "newest", label: txt("projects.ui.sort.newest") },
-    { key: "oldest", label: txt("projects.ui.sort.oldest") },
-    { key: "featured", label: txt("projects.ui.sort.featured") },
+    { key: "recommended", label: txt("projects.ui.sort.recommended") },
     { key: "name-asc", label: txt("projects.ui.sort.nameAsc") },
     { key: "name-desc", label: txt("projects.ui.sort.nameDesc") },
   ];

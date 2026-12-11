@@ -32,7 +32,6 @@ import {
 export default function ProjectDetail() {
   const { slug } = useParams();
   const canonicalSlug = toEnglishProjectSlug(slug);
-  const prevSlugRef = useRef(canonicalSlug);
   const txt = useT();
   const topRef = useRef(null);
 
@@ -43,13 +42,6 @@ export default function ProjectDetail() {
   // Keep sharing links in sync with project navigation.
   useEffect(() => {
     setCurrentUrl(typeof window !== "undefined" ? window.location.href : "");
-
-    if (prevSlugRef.current !== canonicalSlug) {
-      prevSlugRef.current = canonicalSlug;
-      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-    }
   }, [canonicalSlug]);
 
   // Copy Link Handler
@@ -103,8 +95,7 @@ export default function ProjectDetail() {
     return item;
   };
 
-  const rawProjects = content.projects.projectList;
-  const projects = [...rawProjects].sort((a, b) => new Date(b.date) - new Date(a.date));
+  const projects = content.projects.projectList;
   const index = projects.findIndex(p => p.slug === canonicalSlug || p.slug === slug);
   const project = projects[index];
 
@@ -260,7 +251,7 @@ export default function ProjectDetail() {
                     </p>
                   </div>
 
-                  {caseStudySections.map(({ id, title, body, workflow, figure }) => (
+                  {caseStudySections.map(({ id, title, body, source, workflow, figure }) => (
                     <section key={id} aria-labelledby={`case-${id}`} className="mb-8 border-t border-[#021C49]/10 pt-5 dark:border-[#D4B98C]/20 sm:mb-10 sm:pt-6">
                       <h2 id={`case-${id}`} className="mb-3 text-xl font-bold text-[#021C49] dark:text-[#FAF6F0] sm:text-2xl">
                         {title.en}
@@ -268,6 +259,12 @@ export default function ProjectDetail() {
                       <p className="text-base leading-relaxed text-[#021C49]/80 dark:text-[#FAF6F0]/80 sm:text-lg">
                         {body.en}
                       </p>
+                      {source && (
+                        <a href={source.href} className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-sm font-semibold underline decoration-muted-gold underline-offset-4 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4">
+                          <Code size={17} aria-hidden="true" />
+                          {source.label}
+                        </a>
+                      )}
                       {figure && (
                         <figure className="mt-5">
                           <Image

@@ -22,6 +22,14 @@ import {
   Moon
 } from "lucide-react";
 
+function NavLink({ pathname, href, ...props }) {
+  if (pathname === "/" && (href === "/" || href.startsWith("/#"))) {
+    // Native fragments preserve browser history and respect the CSS motion preference.
+    return <a href={href === "/" ? "#top" : href.slice(1)} {...props} />;
+  }
+  return <Link href={href} {...props} />;
+}
+
 export default function Navbar({ dark: propDark, setDark: propSetDark }) {
   const txt = useT();
   const pathname = usePathname();
@@ -122,22 +130,6 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
     return () => window.removeEventListener("scroll", handleScrollSpy);
   }, [pathname]);
 
-  // Smooth scroll handler for anchor landing
-  useEffect(() => {
-    if (pathname === "/" && typeof window !== "undefined" && window.location.hash) {
-      const id = window.location.hash.slice(1);
-      const timer = setTimeout(() => {
-        const el = document.getElementById(id);
-        if (el) {
-          const yOffset = -70;
-          const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-          window.scrollTo({ top: y, behavior: "smooth" });
-        }
-      }, 120);
-      return () => clearTimeout(timer);
-    }
-  }, [pathname]);
-
   // 1. All Section IDs of the Index page
   const sectionNavItems = [
     { to: "/", label: txt("nav.home"), icon: Home },
@@ -163,31 +155,7 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
     );
   };
 
-  const handleNavClick = (e, to) => {
-    setOpen(false);
-
-    if (pathname === "/") {
-      if (to === "/") {
-        e.preventDefault();
-        window.scrollTo({ top: 0, behavior: "smooth" });
-        setActiveSection("/");
-        if (window.location.hash) {
-          window.history.pushState(null, "", "/");
-        }
-      } else if (to.startsWith("/#")) {
-        e.preventDefault();
-        const id = to.slice(2);
-        const el = document.getElementById(id);
-        if (el) {
-          const yOffset = -70;
-          const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
-          window.scrollTo({ top: y, behavior: "smooth" });
-          setActiveSection(to);
-          window.history.pushState(null, "", "#" + id);
-        }
-      }
-    }
-  };
+  const closeMenu = () => setOpen(false);
 
   const springConfig = { type: "spring", stiffness: 350, damping: 28 };
 
@@ -200,9 +168,10 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
         <div className="max-w-7xl mx-auto flex items-center justify-between">
 
           {/* Logo Pill */}
-          <Link
+          <NavLink
+            pathname={pathname}
             href="/"
-            onClick={(e) => handleNavClick(e, "/")}
+            onClick={closeMenu}
             data-magnetic
             className={`pointer-events-auto flex items-center gap-2.5 px-3.5 py-2 rounded-full transition-all duration-300 ${scrolled
               ? "bg-white dark:bg-[#021C49] border border-[#021C49]/10 dark:border-[#D4B98C]/20 shadow-sm"
@@ -221,7 +190,7 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
             >
               {txt("site.title")}
             </span>
-          </Link>
+          </NavLink>
 
           {/* Center Navigation Pill (Desktop: Homepage sections and project index) */}
           <nav
@@ -234,12 +203,13 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
             {sectionNavItems.map(({ to, label }) => {
               const active = isItemActive(to);
               return (
-                <Link
+                <NavLink
                   key={to}
+                  pathname={pathname}
                   href={to}
-                  onClick={(e) => handleNavClick(e, to)}
+                  onClick={closeMenu}
                   data-magnetic
-                  aria-current={!to.includes("#") && active ? "page" : undefined}
+                  aria-current={active ? (to.includes("#") ? "location" : "page") : undefined}
                   aria-label={to.startsWith("/#") ? `${label} ${"section"}` : label}
                   className={`relative px-2.5 xl:px-3 py-1.5 rounded-full text-[11px] xl:text-xs font-medium transition-colors ${active
                     ? "text-[#021C49] dark:text-[#031334] font-semibold"
@@ -254,7 +224,7 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
                     />
                   )}
                   <span className="relative z-10">{label}</span>
-                </Link>
+                </NavLink>
               );
             })}
 
@@ -350,10 +320,12 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
                 {sectionNavItems.map(({ to, label, icon: IconComponent }) => {
                   const active = isItemActive(to);
                   return (
-                    <Link
+                    <NavLink
                       key={to}
+                      pathname={pathname}
                       href={to}
-                      onClick={(e) => handleNavClick(e, to)}
+                      onClick={closeMenu}
+                      aria-current={active ? (to.includes("#") ? "location" : "page") : undefined}
                       aria-label={to.startsWith("/#") ? `${label} ${"section"}` : label}
                       className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl text-xs font-medium transition-colors ${active
                         ? "bg-[#D4B98C]/20 text-[#021C49] dark:text-[#D4B98C] font-semibold border border-[#D4B98C]/40"
@@ -362,7 +334,7 @@ export default function Navbar({ dark: propDark, setDark: propSetDark }) {
                     >
                       <IconComponent size={15} />
                       <span className="truncate">{label}</span>
-                    </Link>
+                    </NavLink>
                   );
                 })}
               </div>

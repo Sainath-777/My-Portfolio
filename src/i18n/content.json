@@ -537,14 +537,8 @@
         "en": "Filter projects by category"
       },
       "sort": {
-        "newest": {
-          "en": "Newest First"
-        },
-        "oldest": {
-          "en": "Oldest First"
-        },
-        "featured": {
-          "en": "Featured"
+        "recommended": {
+          "en": "Recommended order"
         },
         "nameAsc": {
           "en": "Name (A-Z)"
@@ -723,111 +717,6 @@
     },
     "projectList": [
       {
-        "slug": "doc2u",
-        "title": {
-          "en": "Doc2U"
-        },
-        "category": {
-          "en": "Applied Engineering"
-        },
-        "shortDesc": {
-          "en": "I led the team behind a teleconsultation platform for doctor discovery, appointment booking, and practice management."
-        },
-        "description": {
-          "en": "Doc2U set out to connect tasks often handled separately: finding a doctor, booking a visit, and keeping track of the schedule and invoice that follow. The case study traces the booking workflow described in the June 2026 technical handover."
-        },
-        "caseStudySections": [
-          {
-            "id": "contribution",
-            "title": {
-              "en": "My role"
-            },
-            "body": {
-              "en": "I led the Doc2U project team. The booking and architecture details below describe the team’s handover implementation."
-            }
-          },
-          {
-            "id": "architecture",
-            "title": {
-              "en": "One API for web and Android"
-            },
-            "body": {
-              "en": "A shared Express API sits between the public website, the Android app, and the patient, doctor, and admin portals. Each portal uses the same API boundary, with access scoped to the user’s role. PostgreSQL stores the records, and shared Zod schemas define the shape of requests and responses."
-            }
-          },
-          {
-            "id": "booking",
-            "title": {
-              "en": "From booking to invoice"
-            },
-            "body": {
-              "en": "The handover traces POST /api/appointments from patient authorization and booking validation to three records in PostgreSQL. The client refreshes appointment and invoice data after the API responds."
-            },
-            "figure": {
-              "src": "/projects/doc2u/booking-records.webp",
-              "width": 1080,
-              "height": 678,
-              "alt": "A booking request passes a patient-role check and field validation before the system writes an appointment, linked invoice, and audit event.",
-              "caption": "Booking and billing records in the documented Doc2U handover."
-            }
-          },
-          {
-            "id": "security-tradeoff",
-            "title": {
-              "en": "Session security across clients"
-            },
-            "body": {
-              "en": "The documented design moved browser tokens into HttpOnly cookies, which keep browser JavaScript from reading them. Android clients could send a bearer token. Supporting both meant maintaining separate rules for how credentials are sent. The migration also upgraded older password hashes on successful sign-in, allowing users to keep their existing passwords."
-            }
-          },
-          {
-            "id": "verification",
-            "title": {
-              "en": "What the handover verified"
-            },
-            "body": {
-              "en": "The June 2026 review records 14 passing checks across functionality, role-based access, security, and Android integration. Those are handover QA results."
-            }
-          }
-        ],
-        "live": "https://doc2you.in/",
-        "status": "",
-        "tech": [
-          "TypeScript",
-          "Node.js",
-          "Express",
-          "PostgreSQL",
-          "Drizzle ORM",
-          "Zod",
-          "React",
-          "Vite",
-          "Tailwind CSS",
-          "shadcn/ui",
-          "TanStack Query",
-          "Wouter",
-          "JWT",
-          "Argon2id / bcrypt",
-          "Pino",
-          "pnpm",
-          "AWS (hosting target)"
-        ],
-        "skills": [
-          "Role-based access control (RBAC)",
-          "REST API design",
-          "JWT cookie authentication",
-          "Schema validation",
-          "Relational data modeling",
-          "Password hash migration",
-          "Rate limiting and audit logging",
-          "Web and Android API integration",
-          "Technical team leadership"
-        ],
-        "cover": {
-          "src": "/projects/doc2u/cover.png",
-          "alt": "Doc2U doctor-search interface alongside a summary of the booking backend."
-        }
-      },
-      {
         "slug": "documind-enterprise",
         "title": {
           "en": "DocuMind Enterprise"
@@ -850,6 +739,10 @@
             },
             "body": {
               "en": "I built the hybrid retrieval pipeline and streaming query endpoint in FastAPI. The pipeline combines PostgreSQL full-text search and Pinecone vector search, then uses a reranker to select the passages that go into the answer prompt."
+            },
+            "source": {
+              "label": "Read the retrieval code",
+              "href": "https://github.com/Sainath-777/documind-enterprise/blob/b8d8dcd970aee245a1b825e2c622dc503eae0b9c/documind/app/services/retrieval/hybrid_fusion.py#L23"
             }
           },
           {
@@ -980,6 +873,111 @@
         }
       },
       {
+        "slug": "doc2u",
+        "title": {
+          "en": "Doc2U"
+        },
+        "category": {
+          "en": "Applied Engineering"
+        },
+        "shortDesc": {
+          "en": "I led the team behind a teleconsultation platform for doctor discovery, appointment booking, and practice management."
+        },
+        "description": {
+          "en": "Doc2U set out to connect tasks often handled separately: finding a doctor, booking a visit, and keeping track of the schedule and invoice that follow. The case study traces the booking workflow described in the June 2026 technical handover."
+        },
+        "caseStudySections": [
+          {
+            "id": "contribution",
+            "title": {
+              "en": "My role"
+            },
+            "body": {
+              "en": "I led the Doc2U project team and built FastAPI endpoints for the platform. The booking workflow below comes from the team’s June 2026 handover and follows its Express API."
+            }
+          },
+          {
+            "id": "architecture",
+            "title": {
+              "en": "One API for web and Android"
+            },
+            "body": {
+              "en": "A shared Express API sits between the public website, the Android app, and the patient, doctor, and admin portals. Each portal uses the same API boundary, with access scoped to the user’s role. PostgreSQL stores the records, and shared Zod schemas define the shape of requests and responses."
+            }
+          },
+          {
+            "id": "booking",
+            "title": {
+              "en": "From booking to invoice"
+            },
+            "body": {
+              "en": "The handover traces POST /api/appointments from patient authorization and booking validation to three records in PostgreSQL. The client refreshes appointment and invoice data after the API responds."
+            },
+            "figure": {
+              "src": "/projects/doc2u/booking-records.webp",
+              "width": 1080,
+              "height": 678,
+              "alt": "A booking request passes a patient-role check and field validation before the system writes an appointment, linked invoice, and audit event.",
+              "caption": "Booking and billing records in the documented Doc2U handover."
+            }
+          },
+          {
+            "id": "security-tradeoff",
+            "title": {
+              "en": "Session security across clients"
+            },
+            "body": {
+              "en": "The documented design moved browser tokens into HttpOnly cookies, which keep browser JavaScript from reading them. Android clients could send a bearer token. Supporting both meant maintaining separate rules for how credentials are sent. The migration also upgraded older password hashes on successful sign-in, allowing users to keep their existing passwords."
+            }
+          },
+          {
+            "id": "verification",
+            "title": {
+              "en": "What the handover verified"
+            },
+            "body": {
+              "en": "The June 2026 review records 14 passing checks across functionality, role-based access, security, and Android integration. Those are handover QA results."
+            }
+          }
+        ],
+        "live": "https://doc2you.in/",
+        "status": "",
+        "tech": [
+          "TypeScript",
+          "Node.js",
+          "Express",
+          "PostgreSQL",
+          "Drizzle ORM",
+          "Zod",
+          "React",
+          "Vite",
+          "Tailwind CSS",
+          "shadcn/ui",
+          "TanStack Query",
+          "Wouter",
+          "JWT",
+          "Argon2id / bcrypt",
+          "Pino",
+          "pnpm",
+          "AWS (hosting target)"
+        ],
+        "skills": [
+          "Role-based access control (RBAC)",
+          "REST API design",
+          "JWT cookie authentication",
+          "Schema validation",
+          "Relational data modeling",
+          "Password hash migration",
+          "Rate limiting and audit logging",
+          "Web and Android API integration",
+          "Technical team leadership"
+        ],
+        "cover": {
+          "src": "/projects/doc2u/cover.png",
+          "alt": "Doc2U doctor-search interface alongside a summary of the booking backend."
+        }
+      },
+      {
         "slug": "dermproto-edl",
         "title": {
           "en": "DermProto-EDL"
@@ -1002,6 +1000,10 @@
             },
             "body": {
               "en": "I built the few-shot classification pipeline and compared variations of the model across research datasets. I kept the DINOv2 backbone frozen and trained a 257-parameter head, so each experiment could change how the model combines evidence without retraining the image encoder."
+            },
+            "source": {
+              "label": "Read the calibration evaluation code",
+              "href": "https://github.com/Sainath-777/dermproto-edl/blob/19d880f1f77a003678c703005c059c99a2d59415/src/evaluate.py#L23"
             }
           },
           {
