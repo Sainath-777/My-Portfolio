@@ -12,7 +12,7 @@ export default function Projects() {
   const txt = useT();
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-20 sm:px-6 md:pb-28 lg:px-8">
+    <section id="projects" aria-labelledby="projects-title" className="mx-auto max-w-7xl scroll-mt-24 px-4 pb-12 sm:px-6 md:pb-16 lg:px-8">
       <header className="mb-6 sm:mb-8">
         <h2 id="projects-title" className="text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
           {txt("projects.title")}

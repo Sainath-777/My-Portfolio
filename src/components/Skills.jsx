@@ -81,7 +81,7 @@ function Diagram({ id }) {
 
 export default function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-20 sm:px-6 md:pb-28 lg:px-8">
+    <section id="skills" aria-labelledby="skills-title" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-12 sm:px-6 md:pb-16 lg:px-8">
       <h2 id="skills-title" className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">{content.skills.title.en}</h2>
       <fieldset className={styles.board}>
         <legend className="sr-only">Explore skills by field</legend>

@@ -62,12 +62,12 @@
   min-width: 0;
   border-top: 1px solid var(--edge);
   margin-top: .2rem;
-  padding: clamp(.45rem, 2vw, 1.55rem);
+  padding: clamp(.45rem, 1.65vw, 1.25rem);
   padding-bottom: 0;
 }
 
 .control:checked + .tab + .panel { display: block; }
-.feature { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); gap: clamp(1rem, 2.5vw, 2.25rem); }
+.feature { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.4fr); gap: clamp(.85rem, 2vw, 1.6rem); }
 .figure {
   --signal: #8edbd4;
   display: flex;
@@ -123,7 +123,7 @@
 .mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: .6rem; color: var(--accent); }
 .mark[data-logo] { background: #fffdfa; }
 .mark[data-logo="pinecone-white"] { background: #172f41; }
-.details { margin-top: 1.15rem; border-top: 1px solid var(--edge); }
+.details { margin-top: .85rem; border-top: 1px solid var(--edge); }
 .details summary { display: flex; align-items: center; gap: .55rem; min-height: 46px; cursor: pointer; font-weight: 600; list-style: none; }
 .details summary::-webkit-details-marker { display: none; }
 .details summary svg:last-child { margin-left: auto; }
@@ -132,6 +132,17 @@
 .examples a { display: inline-flex; align-items: center; gap: .25rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
 .examples dt { margin: .7rem 0 .15rem; color: var(--accent); font-size: .78rem; font-weight: 600; }
 .examples dd { margin: 0; font-size: .91rem; line-height: 1.55; }
+
+@media (min-width: 1000px) {
+  .tile {
+    display: grid;
+    grid-template-columns: 36px minmax(0, 1fr);
+    align-items: center;
+    gap: .55rem;
+    min-height: 64px;
+    padding: .65rem 1.25rem .65rem .6rem;
+  }
+}
 
 @media (max-width: 720px) {
   .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -157,8 +168,8 @@
   .tileArrow { transition: transform .14s ease-out; }
   .tile:focus-visible .tileArrow { transform: translate(1px,-1px); }
   .tile .mark { animation: settle-mark .32s ease-out backwards; }
-  .tile:nth-child(3n + 2) .mark { animation-delay: 55ms; }
-  .tile:nth-child(3n) .mark { animation-delay: 110ms; }
+  .tiles > li:nth-child(3n + 2) .mark { animation-delay: 55ms; }
+  .tiles > li:nth-child(3n) .mark { animation-delay: 110ms; }
   .mark > *, .tab svg, .figureTitle svg, .details summary svg:last-child { transition: transform .18s ease-out; }
   .control:focus-visible + .tab svg { transform: translateY(-2px); }
   .figure:focus-visible .figureTitle svg { transform: translate(2px,-2px); }
@@ -170,6 +181,12 @@
 
 .signal { opacity: 0; stroke: #ffde9f; stroke-width: 2.7px; stroke-dasharray: .08 1; stroke-linecap: round; }
 
+@keyframes turn-mark {
+  from { rotate: var(--entry-angle, -11deg); translate: 0 4px; }
+  75% { rotate: 2deg; translate: 0 0; }
+  to { rotate: 0deg; translate: 0 0; }
+}
+
 @keyframes follow-path {
   0% { opacity: 0; stroke-dashoffset: .08; }
   15%, 80% { opacity: 1; }
@@ -177,6 +194,15 @@
 }
 @media (prefers-reduced-motion: no-preference) {
   @supports (animation-timeline: view()) {
+    /* Each row settles as it enters the reading area. The links and text stay still. */
+    .tiles > li { view-timeline-name: --skill-entry; }
+    .tiles > li:nth-child(3n + 2) { --entry-angle: 9deg; --entry-end: 19%; }
+    .tiles > li:nth-child(3n) { --entry-end: 22%; }
+    .mark > * {
+      animation: turn-mark linear both;
+      animation-timeline: --skill-entry;
+      animation-range: entry 0% cover var(--entry-end, 16%);
+    }
     .diagram { view-timeline-name: --skill-diagram; }
     .signal {
       animation: follow-path linear both;
