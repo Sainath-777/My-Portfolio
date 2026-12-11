@@ -292,7 +292,7 @@ export function runTerminalCommand(rawInput, { history = [], now = new Date() } 
       const catalog = new Map();
       for (const group of content.skills.groups) {
         const labels = [...group.highlights, ...group.examples.flatMap(example => example.items)];
-        for (const label of labels) catalog.set(label, group.title);
+        for (const label of labels) catalog.set(label, [catalog.get(label), group.role, group.title].filter(Boolean).join(" "));
       }
       for (const skill of content.skills.skillList) {
         const name = en(skill.name);

@@ -46,9 +46,12 @@
 }
 
 .tab svg { flex: none; }
+.tab span { padding-block: .32rem; line-height: 1.25; }
+.tab small { display: block; margin-top: .15rem; font-size: .72rem; font-weight: 400; }
 .control:checked + .tab { background: var(--ink); color: var(--paper); }
 .control:focus-visible + .tab,
 .figure:focus-visible,
+.tile:focus-visible,
 .details summary:focus-visible,
 .examples a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
@@ -93,6 +96,8 @@
 .palette { align-self: center; min-width: 0; padding-block: .4rem; }
 .tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .55rem; margin-top: .85rem; }
 .tile {
+  position: relative;
+  height: 100%;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -100,12 +105,21 @@
   gap: .5rem;
   padding: .7rem .8rem;
   border-radius: .7rem;
-  background: var(--wash);
+  border: 1px solid transparent;
+  background: linear-gradient(155deg, color-mix(in srgb, var(--paper) 46%, var(--wash)), var(--wash) 65%);
+  box-shadow: inset 0 1px color-mix(in srgb, var(--ink) 7%, transparent);
+  touch-action: manipulation;
   color: var(--ink);
   font-size: .9rem;
   line-height: 1.25;
 }
 
+.tileArrow { position: absolute; right: .5rem; top: .55rem; color: var(--accent); opacity: .7; }
+.tile:focus-visible, .tile:active { border-color: var(--accent); }
+.tile:active { background: var(--wash); box-shadow: inset 0 1px 3px color-mix(in srgb, var(--ink) 17%, transparent); }
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--edge)); }
+}
 .mark { display: grid; place-items: center; width: 36px; height: 36px; border-radius: .6rem; color: var(--accent); }
 .mark[data-logo] { background: #fffdfa; }
 .mark[data-logo="pinecone-white"] { background: #172f41; }
@@ -116,7 +130,8 @@
 .details[open] summary svg:last-child { transform: rotate(180deg); }
 .examples { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; padding: .3rem 0 1.15rem; }
 .examples a { display: inline-flex; align-items: center; gap: .25rem; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
-.examples p { margin-top: .3rem; font-size: .9rem; line-height: 1.55; }
+.examples dt { margin: .7rem 0 .15rem; color: var(--accent); font-size: .78rem; font-weight: 600; }
+.examples dd { margin: 0; font-size: .91rem; line-height: 1.55; }
 
 @media (max-width: 720px) {
   .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -126,7 +141,8 @@
   .diagram { height: 110px; }
   .tiles { gap: .35rem; }
   .tile { padding: .55rem; font-size: .82rem; }
-  .tab { font-size: .92rem; }
+  .tab { gap: .35rem; font-size: .91rem; }
+  .tab small { font-size: .68rem; }
 }
 @media (max-width: 360px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
@@ -136,6 +152,10 @@
 @media (prefers-reduced-motion: no-preference) {
   .trace { animation: trace-path .72s ease-out both; }
   .diagram .dot { animation: light-node .4s .22s ease-out both; }
+  .tile { transition: transform .14s ease-out, border-color .14s ease-out; }
+  .tile:active { transform: scale(.975); }
+  .tileArrow { transition: transform .14s ease-out; }
+  .tile:focus-visible .tileArrow { transform: translate(1px,-1px); }
   .tile .mark { animation: settle-mark .32s ease-out backwards; }
   .tile:nth-child(3n + 2) .mark { animation-delay: 55ms; }
   .tile:nth-child(3n) .mark { animation-delay: 110ms; }

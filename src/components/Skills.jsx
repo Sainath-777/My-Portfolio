@@ -3,17 +3,18 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   ArrowUpRight, BookOpen, Boxes, Braces, Cable, ChevronDown, Database, Focus,
-  GitMerge, Layers3, Network, PanelsTopLeft, Radio, ScanEye, Search, Waypoints,
+  ChartNoAxesColumn, CircleCheck, ClipboardCheck, Gauge, GitMerge, Layers3, ListOrdered,
+  Network, PanelsTopLeft, Radio, ScanEye, Search, ShieldCheck, SlidersHorizontal, Waypoints,
 } from "lucide-react";
 import content from "../i18n/content.json";
 import styles from "./Skills.module.css";
 
 const projects = new Map(content.projects.projectList.map(project => [project.slug, project]));
 const groups = {
-  retrieval: { icon: Waypoints, short: "Retrieval", extra: "Redis", caption: "Two searches feed one ranked list.", project: "documind-enterprise" },
-  modeling: { icon: ScanEye, short: "ML & vision", extra: "TensorFlow", caption: "A query image compared with class prototypes.", project: "dermproto-edl" },
-  systems: { icon: Database, short: "Backend & data", extra: "Node.js", caption: "One booking connects three records.", project: "doc2u" },
-  applications: { icon: PanelsTopLeft, short: "Applications", extra: "NetworkX", caption: "Retrieved records become an explorable graph.", project: "rag-clinical-decision-support" },
+  retrieval: { icon: Waypoints, short: "Retrieval & RAG", caption: "Two searches feed one ranked list.", project: "documind-enterprise" },
+  modeling: { icon: ScanEye, short: "Models & vision", caption: "A query image compared with class prototypes.", project: "dermproto-edl" },
+  systems: { icon: Database, short: "APIs & databases", caption: "One booking connects three records.", project: "doc2u" },
+  applications: { icon: PanelsTopLeft, short: "Interfaces & visualization", caption: "Retrieved records become an explorable graph.", project: "rag-clinical-decision-support" },
 };
 
 const logos = {
@@ -27,10 +28,15 @@ const glyphs = {
   "Few-shot episodic learning": Layers3, "Uncertainty quantification": Focus,
   "REST API design": Cable, "Server-sent events (SSE)": Radio, "Node.js": Braces,
   Gradio: PanelsTopLeft, NetworkX: Network,
+  "Cohere Rerank": ListOrdered, SentenceTransformers: Network, RAGAS: ClipboardCheck,
+  YOLOv5: Focus, "Transfer learning": Waypoints, "Calibration analysis (ECE)": Gauge,
+  SQLAlchemy: Database, "Role-based access control (RBAC)": ShieldCheck, "Schema validation": CircleCheck,
+  Plotly: ChartNoAxesColumn, "TanStack Query": GitMerge, "Tailwind CSS": SlidersHorizontal,
 };
 const shortNames = {
   "Hybrid retrieval (vector and full-text)": "Hybrid retrieval",
   "Reciprocal rank fusion (RRF)": "Rank fusion (RRF)",
+  "Role-based access control (RBAC)": "Role-based access control",
 };
 
 function Diagram({ id }) {
@@ -79,14 +85,24 @@ export default function Skills() {
       <h2 id="skills-title" className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">{content.skills.title.en}</h2>
       <fieldset className={styles.board}>
         <legend className="sr-only">Explore skills by field</legend>
-        {content.skills.groups.map(({ id, title, highlights, examples }, index) => {
-          const { icon: Icon, short, extra, caption, project: slug } = groups[id];
+        {content.skills.groups.map(({ id, title, role, highlights, examples }, index) => {
+          const { icon: Icon, short, caption, project: slug } = groups[id];
           const featured = projects.get(slug);
-          const skills = [...highlights, extra];
+          const evidence = examples.map(({ project: projectSlug, items }) => {
+            const project = projects.get(projectSlug);
+            const selected = new Set([...highlights, ...items]);
+            return {
+              project,
+              tools: project.tech.filter(skill => selected.has(skill)),
+              methods: project.skills.filter(skill => selected.has(skill)),
+            };
+          });
           return (
             <Fragment key={id}>
               <input type="radio" id={`field-${id}`} name="skill-field" aria-controls={`panel-${id}`} defaultChecked={index === 0} className={styles.control} />
-              <label htmlFor={`field-${id}`} className={styles.tab}><Icon size={19} aria-hidden="true" />{short}</label>
+              <label htmlFor={`field-${id}`} className={styles.tab}><Icon size={19} aria-hidden="true" />
+                <span>{role}<small>{short}</small></span>
+              </label>
               <article id={`panel-${id}`} aria-labelledby={`title-${id}`} className={styles.panel}>
                 <div className={styles.feature}>
                   <Link href={`/projects/${slug}`} className={styles.figure}>
@@ -97,15 +113,20 @@ export default function Skills() {
                   <div className={styles.palette}>
                     <h3 id={`title-${id}`} className="text-xl font-bold sm:text-2xl">{title}</h3>
                     <ul role="list" className={styles.tiles}>
-                      {skills.map(skill => {
+                      {highlights.map(skill => {
                         const logo = logos[skill];
                         const Glyph = glyphs[skill] || Boxes;
+                        const { project } = evidence.find(({ tools, methods }) => tools.includes(skill) || methods.includes(skill));
                         return (
-                          <li key={skill} className={styles.tile}>
-                            <span className={styles.mark} data-logo={logo}>
-                              {logo ? <Image src={`/skills/${logo}.svg`} alt="" width={28} height={28} unoptimized /> : <Glyph size={25} strokeWidth={1.7} aria-hidden="true" />}
-                            </span>
-                            <span>{shortNames[skill] || skill}</span>
+                          <li key={skill}>
+                            <Link href={`/projects/${project.slug}`} className={styles.tile} prefetch={false}
+                              aria-label={`${skill} in ${project.title.en}`} title={`See ${skill} in ${project.title.en}`}>
+                              <span className={styles.mark} data-logo={logo}>
+                                {logo ? <Image src={`/skills/${logo}.svg`} alt="" width={28} height={28} unoptimized /> : <Glyph size={25} strokeWidth={1.7} aria-hidden="true" />}
+                              </span>
+                              <span>{shortNames[skill] || skill}</span>
+                              <ArrowUpRight className={styles.tileArrow} size={13} aria-hidden="true" />
+                            </Link>
                           </li>
                         );
                       })}
@@ -115,16 +136,15 @@ export default function Skills() {
                 <details className={styles.details}>
                   <summary><BookOpen size={16} aria-hidden="true" />Skills by project<ChevronDown size={16} aria-hidden="true" /></summary>
                   <ul className={styles.examples}>
-                    {examples.map(({ project: projectSlug, items }) => {
-                      const project = projects.get(projectSlug);
-                      const matched = highlights.filter(skill => project.tech.includes(skill) || project.skills.includes(skill));
-                      return (
-                        <li key={projectSlug}>
-                          <Link href={`/projects/${projectSlug}`}>{project.title.en}{project.archiveYear && ` · ${project.archiveYear} archive`} <ArrowUpRight size={14} aria-hidden="true" /></Link>
-                          <p>{[...matched, ...items].join(" · ")}</p>
-                        </li>
-                      );
-                    })}
+                    {evidence.map(({ project, tools, methods }) => (
+                      <li key={project.slug}>
+                        <Link href={`/projects/${project.slug}`}>{project.title.en}{project.archiveYear && ` · ${project.archiveYear} archive`} <ArrowUpRight size={14} aria-hidden="true" /></Link>
+                        <dl>
+                          {tools.length > 0 && <><dt>Tools</dt><dd>{tools.join(" · ")}</dd></>}
+                          {methods.length > 0 && <><dt>Methods</dt><dd>{methods.join(" · ")}</dd></>}
+                        </dl>
+                      </li>
+                    ))}
                   </ul>
                 </details>
               </article>

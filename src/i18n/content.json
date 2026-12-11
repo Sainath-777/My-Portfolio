@@ -256,29 +256,44 @@
           "Reciprocal rank fusion (RRF)",
           "Cross-encoder reranking",
           "Pinecone",
-          "FAISS"
+          "FAISS",
+          "Redis",
+          "Cohere Rerank",
+          "SentenceTransformers",
+          "RAGAS"
         ],
         "examples": [
           {
             "project": "documind-enterprise",
             "items": [
-              "Cohere Rerank",
-              "Redis",
               "LangChain Text Splitters",
               "Prompt grounding and citations",
-              "Multi-tenant data isolation"
+              "Multi-tenant data isolation",
+              "Google Gemini",
+              "Groq (Llama 3.1)",
+              "PyMuPDF",
+              "Langfuse",
+              "LLM-as-a-judge evaluation"
             ]
           },
           {
             "project": "rag-clinical-decision-support",
             "items": [
-              "SentenceTransformers",
-              "RAGAS",
               "Candidate-constrained prompting",
-              "Retrieval and faithfulness evaluation"
+              "Retrieval and faithfulness evaluation",
+              "Dense vector retrieval",
+              "Hybrid similarity and term-overlap scoring",
+              "Confidence score normalization",
+              "XML knowledge base curation",
+              "Semantic caching",
+              "Ranking signal explanations",
+              "Groq (Llama 3.1)",
+              "Langfuse",
+              "PyMuPDF"
             ]
           }
-        ]
+        ],
+        "role": "AI engineering"
       },
       {
         "id": "modeling",
@@ -289,7 +304,11 @@
           "DINOv2",
           "Few-shot episodic learning",
           "Uncertainty quantification",
-          "OpenCV"
+          "OpenCV",
+          "TensorFlow",
+          "YOLOv5",
+          "Transfer learning",
+          "Calibration analysis (ECE)"
         ],
         "examples": [
           {
@@ -297,22 +316,29 @@
             "items": [
               "Prototype-based classification",
               "Evidential deep learning",
-              "Calibration analysis (ECE)",
               "Ablation study design",
               "Albumentations",
-              "Weights & Biases"
+              "Weights & Biases",
+              "ResNet-18",
+              "PyYAML",
+              "Cross-dataset evaluation under distribution shift",
+              "Selective prediction",
+              "Image preprocessing and augmentation"
             ]
           },
           {
             "project": "real-time-face-detection",
             "items": [
-              "YOLOv5",
-              "TensorFlow",
               "Real-time video frame processing",
-              "Confidence thresholding"
+              "Confidence thresholding",
+              "Webcam capture",
+              "Face detection",
+              "Bounding-box visualization",
+              "Computer vision prototyping"
             ]
           }
-        ]
+        ],
+        "role": "ML engineering"
       },
       {
         "id": "systems",
@@ -323,29 +349,40 @@
           "FastAPI",
           "PostgreSQL",
           "REST API design",
-          "Server-sent events (SSE)"
+          "Server-sent events (SSE)",
+          "Node.js",
+          "SQLAlchemy",
+          "Role-based access control (RBAC)",
+          "Schema validation"
         ],
         "examples": [
           {
             "project": "documind-enterprise",
             "items": [
               "Async Python concurrency",
-              "SQLAlchemy",
               "Alembic",
-              "Query-keyed chunk caching"
+              "Query-keyed chunk caching",
+              "Rate limiting and quota tracking"
             ]
           },
           {
             "project": "doc2u",
             "items": [
-              "Node.js",
               "Express",
               "Drizzle ORM",
-              "Role-based access control (RBAC)",
-              "JWT cookie authentication"
+              "JWT cookie authentication",
+              "Zod",
+              "JWT",
+              "Argon2id / bcrypt",
+              "Pino",
+              "Relational data modeling",
+              "Password hash migration",
+              "Rate limiting and audit logging",
+              "Web and Android API integration"
             ]
           }
-        ]
+        ],
+        "role": "Backend engineering"
       },
       {
         "id": "applications",
@@ -356,23 +393,28 @@
           "React",
           "Next.js 16",
           "Streamlit",
-          "Gradio"
+          "Gradio",
+          "NetworkX",
+          "Plotly",
+          "TanStack Query",
+          "Tailwind CSS"
         ],
         "examples": [
           {
             "project": "doc2u",
             "items": [
-              "TanStack Query",
               "Vite",
-              "Tailwind CSS"
+              "shadcn/ui",
+              "Wouter",
+              "pnpm"
             ]
           },
           {
             "project": "rag-clinical-decision-support",
             "items": [
-              "NetworkX",
-              "Plotly",
-              "Knowledge graph visualization"
+              "Knowledge graph visualization",
+              "PyVis",
+              "fpdf2"
             ]
           },
           {
@@ -387,10 +429,12 @@
             "project": "documind-enterprise",
             "items": [
               "Zustand",
-              "Docker"
+              "Docker",
+              "shadcn/ui"
             ]
           }
-        ]
+        ],
+        "role": "Web & data apps"
       }
     ],
     "skillList": [
