@@ -1,159 +1,137 @@
-"use client";
-
-import { useRef, useSyncExternalStore } from "react";
+import { Fragment } from "react";
 import Image from "next/image";
-import { motion, useInView, useReducedMotion } from "framer-motion";
+import Link from "next/link";
+import {
+  ArrowUpRight, BookOpen, Boxes, Braces, Cable, ChevronDown, Database, Focus,
+  GitMerge, Layers3, Network, PanelsTopLeft, Radio, ScanEye, Search, Waypoints,
+} from "lucide-react";
 import content from "../i18n/content.json";
-import useT from "../i18n/useT";
+import styles from "./Skills.module.css";
 
-const SKILL_ICONS = {
-  Python: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg",
-  FastAPI: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/fastapi/fastapi-original.svg",
-  PostgreSQL: "/skills/postgresql.svg",
-  Redis: "/skills/redis.svg",
-  LangChain: "/skills/langchain.svg",
-  OpenCV: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/opencv/opencv-original.svg",
-  TensorFlow: "/skills/tensorflow.svg",
-  Git: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/git/git-original.svg",
-  Docker: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg",
-  "Next.js": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nextjs/nextjs-original.svg",
-  React: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
-  "Hugging Face": "https://huggingface.co/front/assets/huggingface_logo-noborder.svg",
-  "Scikit-learn": "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/scikitlearn/scikitlearn-original.svg",
-  MongoDB: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg",
-  Flask: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flask/flask-original.svg",
+const projects = new Map(content.projects.projectList.map(project => [project.slug, project]));
+const groups = {
+  retrieval: { icon: Waypoints, short: "Retrieval", extra: "Redis", caption: "Two searches feed one ranked list.", project: "documind-enterprise" },
+  modeling: { icon: ScanEye, short: "ML & vision", extra: "TensorFlow", caption: "A query image compared with class prototypes.", project: "dermproto-edl" },
+  systems: { icon: Database, short: "Backend & data", extra: "Node.js", caption: "One booking connects three records.", project: "doc2u" },
+  applications: { icon: PanelsTopLeft, short: "Applications", extra: "NetworkX", caption: "Retrieved records become an explorable graph.", project: "rag-clinical-decision-support" },
 };
 
-const INVERT_IN_DARK = new Set(["Flask", "Next.js", "LangChain", "Pinecone"]);
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.04 },
-  },
+const logos = {
+  Pinecone: "pinecone-white", Redis: "redis", PyTorch: "pytorch", OpenCV: "opencv",
+  TensorFlow: "tensorflow", Python: "python", FastAPI: "fastapi", PostgreSQL: "postgresql",
+  TypeScript: "typescript", React: "react", "Next.js 16": "nextjs", Streamlit: "streamlit",
+};
+const glyphs = {
+  "Hybrid retrieval (vector and full-text)": Search, "Reciprocal rank fusion (RRF)": GitMerge,
+  "Cross-encoder reranking": Layers3, FAISS: Boxes, DINOv2: ScanEye,
+  "Few-shot episodic learning": Layers3, "Uncertainty quantification": Focus,
+  "REST API design": Cable, "Server-sent events (SSE)": Radio, "Node.js": Braces,
+  Gradio: PanelsTopLeft, NetworkX: Network,
+};
+const shortNames = {
+  "Hybrid retrieval (vector and full-text)": "Hybrid retrieval",
+  "Reciprocal rank fusion (RRF)": "Rank fusion (RRF)",
 };
 
-const itemVariants = {
-  hidden: { opacity: 0, y: 16, scale: 0.96 },
-  show: {
-    opacity: 1,
-    y: 0,
-    scale: 1,
-    transition: { duration: 0.35, ease: [0.22, 1, 0.36, 1] },
-  },
-};
-
-const reducedContainerVariants = {
-  hidden: { opacity: 1 },
-  show: { opacity: 1 },
-};
-
-const reducedItemVariants = {
-  hidden: { opacity: 1, y: 0, scale: 1 },
-  show: { opacity: 1, y: 0, scale: 1, transition: { duration: 0 } },
-};
-
-/**
- * Recreates the v1 animated 8-column skill tile grid with full-color
- * brand icons, staggered scroll reveal, and hover lift/scale motion.
- */
-const subscribeNoop = () => () => {};
-const useIsHydrated = () => useSyncExternalStore(subscribeNoop, () => true, () => false);
+function Diagram({ id }) {
+  const card = (x, y, w, h) => <rect x={x} y={y} width={w} height={h} rx="6" className={styles.plate} />;
+  const dot = (x, y, r = 4) => <circle cx={x} cy={y} r={r} className={styles.dot} />;
+  const text = (x, y, value) => <text x={x} y={y} className={styles.diagramText}>{value}</text>;
+  const paths = {
+    retrieval: "M51 65 H66 Q72 65 72 59 V39 Q72 33 78 33 H93 M51 65 H66 Q72 65 72 71 V91 Q72 97 78 97 H93 M157 33 H170 Q176 33 176 39 V59 Q176 65 182 65 H208 M157 97 H170 Q176 97 176 91 V71 Q176 65 182 65 H208",
+    modeling: "M134 72 L67 45 M134 72 L210 89",
+    systems: "M88 65 H134 M134 65 V33 Q134 27 140 27 H176 M134 65 H176 M134 65 V97 Q134 103 140 103 H176",
+    applications: "M68 42 H83 Q90 42 90 49 V59 Q90 65 97 65 H123 M68 65 H123 M68 88 H83 Q90 88 90 82 V71 Q90 65 97 65 H123 M130 65 H160 M185 65 L217 35 M185 65 L232 73 M185 65 L208 98 M185 65 L167 92",
+  };
+  return (
+    <svg viewBox="0 0 266 132" className={styles.diagram} aria-hidden="true" fill="none">
+      <path d={paths[id]} className={styles.track} />
+      <path d={paths[id]} className={styles.trace} pathLength="1" />
+      <path d={paths[id]} className={styles.signal} pathLength="1" />
+      {id === "retrieval" && <>
+        {card(9, 51, 43, 28)}{text(30, 69, "Query")}
+        {card(92, 19, 66, 28)}{text(125, 37, "Vector")}
+        {card(92, 83, 66, 28)}{text(125, 101, "Keyword")}
+        {card(207, 40, 48, 50)}<path d="M217 53h26m-26 11h20m-20 11h13" className={styles.ink} />
+      </>}
+      {id === "modeling" && <>
+        <g className={styles.contour}><ellipse cx="67" cy="45" rx="44" ry="29"/><ellipse cx="210" cy="89" rx="39" ry="26"/></g>
+        {[[46,40],[73,28],[90,52],[58,60],[192,83],[218,75],[226,102],[200,105]].map(([cx,cy])=><circle key={cx} cx={cx} cy={cy} r="3" className={styles.sample}/>)}
+        {dot(67,45,5)}{dot(210,89,5)}<path d="m134 65 7 7-7 7-7-7z" className={styles.query}/>{text(134,99,"Query")}
+      </>}
+      {id === "systems" && <>
+        {card(13, 50, 76, 30)}{text(51,69,"Booking")}{dot(134,65)}
+        {[[27,"Visit"],[65,"Invoice"],[103,"Audit"]].map(([y,label])=><g key={label}>{card(176,y-13,70,26)}{text(211,y+4,label)}</g>)}
+      </>}
+      {id === "applications" && <>
+        {card(15,23,54,83)}<path d="M25 42h31m-31 22h31m-31 23h31" className={styles.ink}/>
+        {dot(129,65)}{card(157,13,98,103)}
+        <path d="M185 65 L217 35 M185 65 L232 73 M185 65 L208 98 M185 65 L167 92" className={styles.ink}/>
+        {dot(185,65,8)}{dot(217,35)}{dot(232,73)}{dot(208,98)}{dot(167,92)}
+      </>}
+    </svg>
+  );
+}
 
 export default function Skills() {
-  const txt = useT();
-
-  const skillsRef = useRef(null);
-  const inView = useInView(skillsRef, { once: true, margin: "-40px" });
-  const isHydrated = useIsHydrated();
-  const prefersReducedMotion = useReducedMotion();
-  const shouldReduceMotion = isHydrated && Boolean(prefersReducedMotion);
-
-  const skills = content.skills.skillList;
-  if (!Array.isArray(skills) || skills.length === 0) return null;
-
-
   return (
-    <section
-      id="skills"
-      ref={skillsRef}
-      aria-labelledby="skills-title"
-      className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-20 sm:px-6 md:pb-28 lg:px-8"
-    >
-      <header className="mb-10 max-w-2xl text-left sm:mb-12">
-        <h2
-          id="skills-title"
-          className="mb-3 text-3xl font-bold tracking-tight text-royal-navy dark:text-soft-ivory sm:text-4xl lg:text-5xl"
-        >
-          {txt("skills.title")}
-        </h2>
-        <p className="text-base leading-relaxed text-royal-navy/80 dark:text-soft-ivory/80 sm:text-lg">
-          {txt("skills.subtitle")}
-        </p>
-      </header>
-
-      <motion.ul
-        role="list"
-        variants={shouldReduceMotion ? reducedContainerVariants : containerVariants}
-        initial={shouldReduceMotion ? false : "hidden"}
-        animate={shouldReduceMotion ? "show" : inView ? "show" : "hidden"}
-        className="grid grid-cols-3 gap-3.5 sm:grid-cols-4 sm:gap-4 md:grid-cols-6 lg:grid-cols-8"
-      >
-        {skills.map(({ name, focus, desc }) => {
-          const enName = name.en;
-          const label = enName;
-          const detail = focus ?? desc;
-          const titleHint = detail ? detail.en : label;
-          const iconSrc = SKILL_ICONS[enName];
-          const shouldInvert = INVERT_IN_DARK.has(enName);
-
+    <section id="skills" aria-labelledby="skills-title" className="mx-auto max-w-7xl scroll-mt-20 px-4 pb-20 sm:px-6 md:pb-28 lg:px-8">
+      <h2 id="skills-title" className="mb-6 text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">{content.skills.title.en}</h2>
+      <fieldset className={styles.board}>
+        <legend className="sr-only">Explore skills by field</legend>
+        {content.skills.groups.map(({ id, title, highlights, examples }, index) => {
+          const { icon: Icon, short, extra, caption, project: slug } = groups[id];
+          const featured = projects.get(slug);
+          const skills = [...highlights, extra];
           return (
-            <motion.li
-              key={enName}
-              variants={shouldReduceMotion ? reducedItemVariants : itemVariants}
-              whileHover={shouldReduceMotion ? undefined : { y: -6, scale: 1.05 }}
-              transition={shouldReduceMotion ? { duration: 0 } : { type: "spring", stiffness: 360, damping: 24 }}
-              title={titleHint}
-              className="group flex cursor-default flex-col items-center justify-center rounded-xl border border-royal-navy/10 bg-white p-4 shadow-sm transition-[border-color,box-shadow] hover:border-muted-gold hover:shadow-md dark:border-champagne-gold/20 dark:bg-royal-navy dark:hover:border-champagne-gold dark:hover:shadow-champagne-gold/10"
-            >
-              {enName === "Pinecone" ? (
-                <svg
-                  viewBox="0 0 24 24"
-                  aria-hidden="true"
-                  className="mb-2.5 h-9 w-9 text-royal-navy transition-transform duration-300 group-hover:scale-110 dark:text-champagne-gold"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.75"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                >
-                  <path d="M12 2.5 18 7.5 12 12.5 6 7.5Z" />
-                  <path d="M6 12.5 12 17.5 18 12.5" />
-                  <path d="M7.5 16.5 12 21.5 16.5 16.5" />
-                </svg>
-              ) : (
-                iconSrc && (
-                  <Image
-                    src={iconSrc}
-                    alt=""
-                    width={36}
-                    height={36}
-                    unoptimized
-                    loading="lazy"
-                    className={`mb-2.5 h-9 w-9 object-contain transition-transform duration-300 group-hover:scale-110 ${
-                      shouldInvert ? "dark:invert" : ""
-                    }`}
-                  />
-                )
-              )}
-              <span className="text-center font-mono text-[11px] leading-tight text-royal-navy/75 transition-colors group-hover:text-royal-navy dark:text-soft-ivory/80 dark:group-hover:text-soft-ivory">
-                {label}
-              </span>
-            </motion.li>
+            <Fragment key={id}>
+              <input type="radio" id={`field-${id}`} name="skill-field" aria-controls={`panel-${id}`} defaultChecked={index === 0} className={styles.control} />
+              <label htmlFor={`field-${id}`} className={styles.tab}><Icon size={19} aria-hidden="true" />{short}</label>
+              <article id={`panel-${id}`} aria-labelledby={`title-${id}`} className={styles.panel}>
+                <div className={styles.feature}>
+                  <Link href={`/projects/${slug}`} className={styles.figure}>
+                    <span className={styles.figureTitle}>{featured.title.en}<ArrowUpRight size={17} aria-hidden="true" /></span>
+                    <Diagram id={id} />
+                    <span className={styles.caption}>{caption}</span>
+                  </Link>
+                  <div className={styles.palette}>
+                    <h3 id={`title-${id}`} className="text-xl font-bold sm:text-2xl">{title}</h3>
+                    <ul role="list" className={styles.tiles}>
+                      {skills.map(skill => {
+                        const logo = logos[skill];
+                        const Glyph = glyphs[skill] || Boxes;
+                        return (
+                          <li key={skill} className={styles.tile}>
+                            <span className={styles.mark} data-logo={logo}>
+                              {logo ? <Image src={`/skills/${logo}.svg`} alt="" width={28} height={28} unoptimized /> : <Glyph size={25} strokeWidth={1.7} aria-hidden="true" />}
+                            </span>
+                            <span>{shortNames[skill] || skill}</span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
+                </div>
+                <details className={styles.details}>
+                  <summary><BookOpen size={16} aria-hidden="true" />Skills by project<ChevronDown size={16} aria-hidden="true" /></summary>
+                  <ul className={styles.examples}>
+                    {examples.map(({ project: projectSlug, items }) => {
+                      const project = projects.get(projectSlug);
+                      const matched = highlights.filter(skill => project.tech.includes(skill) || project.skills.includes(skill));
+                      return (
+                        <li key={projectSlug}>
+                          <Link href={`/projects/${projectSlug}`}>{project.title.en}{project.archiveYear && ` · ${project.archiveYear} archive`} <ArrowUpRight size={14} aria-hidden="true" /></Link>
+                          <p>{[...matched, ...items].join(" · ")}</p>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </details>
+              </article>
+            </Fragment>
           );
         })}
-      </motion.ul>
+      </fieldset>
     </section>
   );
 }

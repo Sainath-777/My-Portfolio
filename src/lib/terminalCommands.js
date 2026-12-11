@@ -289,12 +289,18 @@ export function runTerminalCommand(rawInput, { history = [], now = new Date() } 
     }
 
     case "skills": {
-      const skills = content.skills?.skillList || [];
-      const filtered = argLower
-        ? skills.filter((s) =>
-            `${en(s.name)} ${en(s.focus)} ${en(s.desc)}`.toLowerCase().includes(argLower)
-          )
-        : skills;
+      const catalog = new Map();
+      for (const group of content.skills.groups) {
+        const labels = [...group.highlights, ...group.examples.flatMap(example => example.items)];
+        for (const label of labels) catalog.set(label, group.title);
+      }
+      for (const skill of content.skills.skillList) {
+        const name = en(skill.name);
+        catalog.set(name, [catalog.get(name), en(skill.focus), en(skill.desc)].filter(Boolean).join(" "));
+      }
+      const filtered = Array.from(catalog.keys()).filter(name =>
+        !argLower || `${name} ${catalog.get(name)}`.toLowerCase().includes(argLower)
+      );
 
       if (filtered.length === 0) {
         return {
@@ -309,7 +315,7 @@ export function runTerminalCommand(rawInput, { history = [], now = new Date() } 
           {
             kind: "badges",
             title: arg ? `Skills matching "${arg}" (${filtered.length})` : `Technical Skills (${filtered.length})`,
-            items: filtered.map((s) => en(s.name)),
+            items: filtered,
           },
         ],
       };

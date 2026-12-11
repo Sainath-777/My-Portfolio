@@ -241,11 +241,158 @@
       "en": "Technical skills"
     },
     "subtitle": {
-      "en": "Tools I use for machine learning, retrieval, and Python backends."
+      "en": "The tools and methods I used across five projects. Open a group to see where I applied them."
     },
     "toptitle": {
       "en": "Technical skills"
     },
+    "groups": [
+      {
+        "id": "retrieval",
+        "title": "Search & retrieval",
+        "description": "Finding relevant passages, reranking them, and tracing an answer back to its source.",
+        "highlights": [
+          "Hybrid retrieval (vector and full-text)",
+          "Reciprocal rank fusion (RRF)",
+          "Cross-encoder reranking",
+          "Pinecone",
+          "FAISS"
+        ],
+        "examples": [
+          {
+            "project": "documind-enterprise",
+            "items": [
+              "Cohere Rerank",
+              "Redis",
+              "LangChain Text Splitters",
+              "Prompt grounding and citations",
+              "Multi-tenant data isolation"
+            ]
+          },
+          {
+            "project": "rag-clinical-decision-support",
+            "items": [
+              "SentenceTransformers",
+              "RAGAS",
+              "Candidate-constrained prompting",
+              "Retrieval and faithfulness evaluation"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "modeling",
+        "title": "Machine learning & vision",
+        "description": "Learning from small image datasets and measuring when a prediction is uncertain.",
+        "highlights": [
+          "PyTorch",
+          "DINOv2",
+          "Few-shot episodic learning",
+          "Uncertainty quantification",
+          "OpenCV"
+        ],
+        "examples": [
+          {
+            "project": "dermproto-edl",
+            "items": [
+              "Prototype-based classification",
+              "Evidential deep learning",
+              "Calibration analysis (ECE)",
+              "Ablation study design",
+              "Albumentations",
+              "Weights & Biases"
+            ]
+          },
+          {
+            "project": "real-time-face-detection",
+            "items": [
+              "YOLOv5",
+              "TensorFlow",
+              "Real-time video frame processing",
+              "Confidence thresholding"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "systems",
+        "title": "Backend & data systems",
+        "description": "Building APIs for document queries and appointment booking, with access scoped to each user.",
+        "highlights": [
+          "Python",
+          "FastAPI",
+          "PostgreSQL",
+          "REST API design",
+          "Server-sent events (SSE)"
+        ],
+        "examples": [
+          {
+            "project": "documind-enterprise",
+            "items": [
+              "Async Python concurrency",
+              "SQLAlchemy",
+              "Alembic",
+              "Query-keyed chunk caching"
+            ]
+          },
+          {
+            "project": "doc2u",
+            "items": [
+              "Node.js",
+              "Express",
+              "Drizzle ORM",
+              "Role-based access control (RBAC)",
+              "JWT cookie authentication"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "applications",
+        "title": "Web apps & research tools",
+        "description": "Building the interfaces people use to explore documents, manage appointments, and inspect model output.",
+        "highlights": [
+          "TypeScript",
+          "React",
+          "Next.js 16",
+          "Streamlit",
+          "Gradio"
+        ],
+        "examples": [
+          {
+            "project": "doc2u",
+            "items": [
+              "TanStack Query",
+              "Vite",
+              "Tailwind CSS"
+            ]
+          },
+          {
+            "project": "rag-clinical-decision-support",
+            "items": [
+              "NetworkX",
+              "Plotly",
+              "Knowledge graph visualization"
+            ]
+          },
+          {
+            "project": "dermproto-edl",
+            "items": [
+              "NumPy",
+              "pandas",
+              "Matplotlib"
+            ]
+          },
+          {
+            "project": "documind-enterprise",
+            "items": [
+              "Zustand",
+              "Docker"
+            ]
+          }
+        ]
+      }
+    ],
     "skillList": [
       {
         "name": {
